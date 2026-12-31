@@ -32,6 +32,11 @@ jobs:
       - name: Run hygiene and OPSEC gatekeeper
         shell: bash
         run: bash scripts/verify_opsec_and_hygiene.sh
+      - name: Run fast stdlib Order-20 Condition E verifiers
+        shell: bash
+        run: |
+          python3 -B verifiers/order20_condition_e/verify_order20_shores.py
+          python3 -B verifiers/order20_condition_e/verify_order20_hard3_enum.py
 
   latex:
     name: LaTeX manuscript build (TeX Live / pdflatex + bibtex)
@@ -125,17 +130,23 @@ jobs:
               print("Warnings or errors detected in Audit.lean output.", file=sys.stderr)
               sys.exit(1)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = re.findall(r"^\s*#print\s+axioms\s+(\S+)", Path("Audit.lean").read_text(encoding="utf-8"), re.M)
+          if len(expected) != 160 or len(set(expected)) != 160:
+              print(f"Expected 160 unique #print axioms lines in Audit.lean, found {len(expected)} ({len(set(expected))} unique).", file=sys.stderr)
+              sys.exit(1)
           entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]", text, re.S)
           no_ax = re.findall(r"'([^']+)' does not depend on any axioms", text)
-          total = len(entries) + len(no_ax)
-          if total != 113:
-              print(f"Expected 113 audited theorems, found {total}.", file=sys.stderr)
+          audited = [name for name, _ in entries] + no_ax
+          if len(audited) != len(expected) or set(audited) != set(expected):
+              missing = sorted(set(expected) - set(audited))
+              extra = sorted(set(audited) - set(expected))
+              print(f"Audited declaration set mismatch: len={len(audited)}/{len(expected)}, missing={missing[:5]}, extra={extra[:5]}", file=sys.stderr)
               sys.exit(1)
           for name, ax_str in entries:
               axs = {a.strip() for a in ax_str.split(",") if a.strip()}
               if not axs.issubset(allowed):
                   print(f"Unexpected axiom(s) in {name}: {sorted(axs)}", file=sys.stderr)
                   sys.exit(1)
-          print(f"Verified all {total} audited theorems depend strictly on {sorted(allowed)}.")
+          print(f"Verified all {len(audited)} audited theorems match Audit.lean and depend strictly on {sorted(allowed)}.")
           PY
           rm -f build.out audit.out

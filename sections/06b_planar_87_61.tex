@@ -1,0 +1,743 @@
+\section{Asymmetric couplings on planar supports}\label{sec:plane-couplings}
+
+\begin{theorem}\label{thm:plane-improved}
+Let $x\in\sep(n)$ be half-integral with planar support. There is a random
+tour $W$ supported on the support of $x$ such that, for every edge $e$,
+\[
+       \E W_e\le\frac{87}{61}x_e
+           =\left(\frac{10}{7}-\frac1{427}\right)x_e .
+\]
+\end{theorem}
+
+The earlier proof of the planar $10/7$ bound used Guenin's
+edge-colouring theorem~\cite{Gue05}. Here the only matching or colouring
+theorem needed is Edmonds' description of the perfect matching
+polytope~\cite{Edm65}. We distinguish the crossing pairing of a plane
+star from its two noncrossing pairings. This distinction survives a
+four-cut split and lets us charge less for a passage between opposite
+labels than for a turn.
+
+\subsection{Plane stars and four-cuts}
+Draw the labels of $H(x)$ in parallel above each support edge. By
+Lemma~\ref{lem:support} this gives a plane quartic multigraph with
+minimum cut four. A four-cut is a bond, since each component on either
+shore needs four exits. Its dual is a simple circuit. Indeed the dual
+set is even by parity along face boundaries, and any simple circuit in
+it separates a cut, hence the whole bond. The order along this circuit
+gives the same cyclic order up to reversal at the two contraction
+vertices. All surviving rotations are preserved. Thus the splitting of
+Section~\ref{subsec:decomposition} ends in plane doubled triangles and
+plane atoms. The latter have order at least six.
+
+Write $P(z,t)$ for the complement-invariant law on the even subsets of
+a star for which the probabilities of odd parity on a block are $z,z,t$
+in the two noncrossing pairings and the crossing pairing, respectively.
+In the notation of Section~\ref{subsec:star-laws} the class masses, in
+order starting with class zero, are
+\[
+             1-z-t/2,\qquad t/2,\qquad t/2,\qquad z-t/2 .
+\]
+Indeed a pair gives odd parity in each of the other two pairings.
+These equations determine the law whenever the masses are nonnegative,
+since each mass is divided equally between complements. Each label is
+fair.
+
+Use a rooted certificate $(A,D)$ as in Definition~\ref{def:certificate},
+with the star law replaced at \emph{every} vertex by $P(z,t)$ and
+$\Pr(\ell\in D)\le\beta=(1-z)/4$ off the root. Here $A$ is even,
+$D\subseteq E(H-r)$, and $A\cup D$ connects all vertices after deletion
+of $r$. We use two copies of each label of $D$.
+
+\begin{lemma}\label{lem:plane-assembly}
+If the terminal pieces have these certificates at every choice of root,
+then $H(x)$ has a random tour of ratio $2-z$.
+\end{lemma}
+\begin{proof}
+At a split root the first daughter at the prescribed root on its shore
+and the second at its contraction vertex. Sample the common four bits
+once and then sample the two conditional certificates independently.
+The two laws agree on these bits by the rotation property and uniqueness
+of $P(z,t)$. Keep the common base labels once and all purchases. Only
+the first daughter can buy a common label. Every surviving star keeps
+its law, and the graph off the root stays connected since a connected
+shore replaces the first contraction vertex with the prescribed
+incident multiset. This proves the assertion about certificates by
+induction, interchanging the daughters as necessary.
+
+At the last root keep its base labels and, if the star is empty, double
+one uniformly chosen incident label. This gives a connected spanning
+even multiset. The maximum load is at most
+\[
+ \max\left\{\tfrac12+2\beta,\ \tfrac12+(1-z-t/2)/4\right\}=1-z/2 .
+\]
+\end{proof}
+
+\subsection{Two independent cuts}
+
+\begin{lemma}[Two-thirds even-subgraph law]\label{lem:plane-edmonds}
+Every loopless bridgeless multigraph $K$ has a random even set
+containing each label with probability $2/3$.
+\end{lemma}
+\begin{proof}
+Discard isolated vertices. Every remaining vertex has degree $d\ge2$.
+Replace it by a cycle of length $d$, allowing a digon, and attach each
+port at a different cycle vertex. The resulting cubic graph is
+bridgeless. The new edges lie on cycles, and a bridge among the old
+labels would remain a bridge on contracting the cycles. Every odd shore
+therefore has odd boundary of size at least three. By
+Edmonds~\cite{Edm65}, $\one/3$ is a convex combination of perfect
+matchings. Take the complement of a matching with these marginals
+and restrict to the old labels. The degree at the contracted cycle is
+$2d$ less twice the number of retained cycle edges, hence even.
+\end{proof}
+
+Let $H$ be a terminal piece. Its dual $Q$ is bipartite since every
+simple dual circuit crosses an even cut. It has neither a loop nor a
+parallel pair by the cut bound. The graph $H-v$ is connected for every
+$v$, since two components would require eight labels at $v$. Hence
+face boundaries are cycles, possibly digons, and the four sectors at
+$v$ are distinct. In each quadrangle of $Q$ join the two black corners
+and, in a separate drawing, the two white corners. The diagonal graphs
+$G_B,G_W$ are connected because $H$ is connected. Consecutive vertices
+of a walk in $H$ give diagonals sharing a corner of each colour. The
+faces of one drawing surround the vertices of the other, with one
+crossing of dual edges per quadrangle. Thus the two graphs are dual,
+loopless and consequently bridgeless.
+
+Apply Lemma~\ref{lem:plane-edmonds} to $G_W$. Its even set gives a cut
+of $G_B$, since it meets every primal cycle evenly. Use either of the
+two complementary black bit functions giving this cut with equal
+probability. Independently obtain white bits in the same way, reversing
+the roles. Denote by $Z_E$ the law selecting a label of $H$ when the
+two incident bits differ. More generally we allow any independent cut
+laws of marginal $2/3$ with these fair flips. Around a star the
+differences telescope, and flipping the black bits complements the
+set. Writing $b,w,b',w'$ for the sector bits, the block parities are
+\[
+ b\oplus b',\qquad w\oplus w',\qquad
+ (b\oplus b')\oplus(w\oplus w').
+\]
+The first two are independent of mean $2/3$, giving $P(2/3,4/9)$.
+In particular the empty and full patterns each have probability
+$1/18$, each consecutive pair has probability $1/9$, and each
+opposite pair has probability $2/9$.
+
+On a triangle of either diagonal graph let $p_i$ be the probability
+that bit $i$ differs from both others. Then
+\[
+        p_0+p_1=p_1+p_2=p_2+p_0=2/3 .
+\]
+Thus $p_0=p_1=p_2=1/3$ uniquely. Constant triples have zero mass
+and the fair flip makes the six nonconstant triples equiprobable.
+
+\begin{remark}
+The four-colour theorem gives an alternative $36$-outcome law $Z$ with
+identical local triangle statistics by taking the membership bits of
+independent uniform two-subsets of the four colour names in fixed proper
+colourings of the two diagonal graphs, whereas $Z_E$ requires only
+Edmonds~\cite{Edm65}.
+\end{remark}
+
+For $0\le\lambda\le1$ put $F_\lambda=(1-\lambda)U+\lambda Z_E$.
+By Lemma~\ref{lem:local} its parameters are
+\begin{equation}\label{eq:plane-mixture}
+ z=\tfrac12+\lambda/6,\qquad t=\tfrac12-\lambda/18,\qquad
+ \beta=\tfrac18-\lambda/24 .
+\end{equation}
+On a doubled triangle each link is consecutive at either end, as the
+third vertex lies on one side of the digon. The link off the root is
+empty with probability $(1-z)/2$ by complementation. In that event
+buy a uniform label of the link, giving the required marginal $\beta$.
+
+On an atom take a connected partition $P$, put $J=H/P$, $p=|P|$,
+$m=|\delta P|$, and write $D_L=\E_L(\kappa(P,A)-1)$ for a law $L$.
+We will prove, with $F=F_{27/61}$,
+\begin{equation}\label{eq:plane-full}
+                 D_F\le\beta(m-4)\qquad(p\ge3).
+\end{equation}
+Indeed adding the root as a singleton to a nontrivial partition off
+the root adds four crossing labels. Deleting it changes the component
+count by $-1,0$ or at most $1$ at degrees $0,2,4$, respectively,
+since each piece left by an active root receives a positive even
+number of its labels. Empty and full have equal probability, so
+\eqref{eq:plane-full} implies \eqref{eq:rooted}. The one-part case is
+automatic. Proposition~\ref{prop:completion} on $H-r$ gives the
+purchases with the stated marginals.
+
+\subsection{The cut-law estimate}
+Use the lights and heavy vertices of Section~\ref{subsec:quotients}.
+Put
+\[
+ L=53/18,\qquad B(d)=d+\tfrac12-\eta_d/36,\qquad
+ \eta_8=7,\quad\eta_d=d+1\quad(d\ne8).
+\]
+\begin{proposition}\label{prop:plane-cut}
+For every choice of the independent cut laws above and $p\ge3$,
+\begin{equation}\label{eq:plane-cut}
+       12D_{Z_E}\le Ll+\sum_{\text{heavy }v}B(d_v)-41/6 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first coarsen the partition for this estimate alone. The uniform
+estimate will be applied to the original quotient.
+Use either of the following mergers whenever the resulting order is at least three.
+\begin{enumerate}
+\item Merge a connected set of $q\ge2$ heavies spanning $a\ge3(q-1)$ labels.
+\item Merge a light and a heavy sharing $a\ge3$ labels or sharing two labels
+consecutive at the light.
+\end{enumerate}
+Delete the internal labels. The resulting vertex is heavy. For the first
+merger, fix a spanning tree on the merged vertices. Its expected number of
+selected labels is $(q-1)/2$, and those labels form a forest. Thus the
+expected increase in component excess on undoing the merger is at most
+$(q-1)/2$. Indeed identifying the $q$ vertices decreases the component count
+by at most $q-1$ minus the number of selected tree labels. Write
+\[
+                 B(d)=(35d+17+2\one_{d=8})/36 .
+\]
+The degree-eight terms of the original heavies only increase the gain. Only
+the merged vertex can contribute $-2/36$. The gain on the right of
+\eqref{eq:plane-cut} on undoing is at least
+\[
+ \frac{70a+17(q-1)-2}{36}\ge\frac{227(q-1)-2}{36}>6(q-1),
+\]
+which pays the cost. For the second merger the gain is at least
+$L+[35(2a-4)-2]/36$. The excess increases by at most the indicator of missing
+all mutual labels. With $a=2$ this probability is $1/6$, and with $a\ge3$ it
+is $1/18$, by evenness at the light. Again the gain suffices.
+
+Repeat until no such step remains. At order at least four all multiplicities
+are now at most two, and two labels from a light to the same heavy are
+opposite in the rotation. We will also use the exclusion of larger first-type
+mergers when at least two vertices lie outside the proposed group.
+
+At order three there are at most two lights by simplicity. With two, each active light
+reaches the heavy and $D_{Z_E}\le2/18$. With one, the heavies share at least
+four labels by summing their degrees. Charge the empty light and the event of
+missing all heavy-heavy labels, giving $D_{Z_E}\le1/18+1/2$. With none, a
+fixed two-edge tree retains one edge in expectation, giving $D_{Z_E}\le1$.
+Substitution of $B(6)=6+11/36,\ L=53/18$ proves \eqref{eq:plane-cut} in all
+three cases.
+
+Suppose from now on that $p\ge4$ and no merger applies. We count
+in units of one twelfth of a component. The rotations at surviving
+lights are those of the atom. All selections are projections of the
+original sample, including after a merger.
+
+\subsubsection*{Charges and two exceptional events}
+
+A selected light of degree two is a \emph{turn} if its labels are consecutive
+and a \emph{crossing} if they are opposite. A \emph{diamond edge} is a
+light-light edge $xy$ with two distinct common light neighbours $a,b$ in the
+atom. Every triangle in a plane atom is facial. Otherwise the three vertices
+would supply at least eight exits into the two sides, with only six available.
+There cannot be a $K_4$, since it would have a proper four-cut. In particular
+the two triangles at a diamond edge are facial, the other two vertices are
+nonadjacent, and there are no further common neighbours. A facial triangle
+cannot have all labels selected under $Z_E$. The three other faces across its
+sides are pairwise adjacent in the opposite diagonal graph, so the triangle
+law excludes equal bits on them in every outcome of positive probability.
+
+Call a light \emph{special} if it is incident with at least three triangular
+faces all of whose vertices are lights. For a turn at $y$ count a mark for
+each unselected diamond edge $yx$ whose other endpoint $x$ is a crossing.
+Write $j\le2$ for the mark count. Give each light the indicated charge.
+\[
+\begin{array}{c|c}
+\text{light status}&\text{charge}\\ \hline
+\text{isolated}&12\\
+\text{full}&1-\one_{\text{special}}\\
+\text{turn}&3-j/2\\
+\text{crossing}&2
+\end{array}
+\]
+A heavy with $u$ unused incidences receives
+\[
+ h(u)=\min\{12,\ 2u+\tfrac{11}{18}\gamma(u)\},\qquad
+ \gamma(0)=1,\quad\gamma(2)=\gamma(4)=1/2,\quad\gamma(u)=0\ (u\ge6).
+\]
+Residual degrees are even. A heavy with $u\ge6$ pays a whole component on its own.
+
+Add two event charges.
+\begin{enumerate}
+\item Add two for each diamond edge whose two triangles have their four
+perimeter edges as an entire selected component, with the common edge absent.
+\item Add one for an isolated light surrounded by a selected component that is
+a simple five-cycle of lights, with the four spokes going to four distinct
+crossings on that cycle in a disc otherwise empty of the quotient. Count at
+most once per centre. Its neighbours determine the surrounding component if
+present.
+\end{enumerate}
+
+Let $T$ be total charge. We claim
+\begin{equation}\label{eq:plane-mean}
+ \E_{Z_E} T\le L l+\sum B(d).
+\end{equation}
+For $d=6,8$ pairing complementary outcomes gives mean heavy charge at most
+$d+11/36$, since $\gamma(u)+\gamma(d-u)\le1$. This is at most $B(d)$. For
+$d=10$ the sum of the two $\gamma$-values is at most $1/2$ unless one residual
+is zero, when the cap more than offsets the extra. The mean is at most
+$10+11/72<10+7/36=B(10)$. For $d\ge12$ the cap suffices.
+
+Here is the exact mark calculation. At a diamond edge $xy$ let $b,w$ be the
+two triangular faces and write the incident dual quadrangles in either
+direction as
+\[
+ b,w,b_1,w_1,\qquad b,w,b_2,w_2 .
+\]
+The two quadrangles at the other corners are $b,w_1,b_3,w_2$ and $w,b_1,w_3,b_2$. Hence
+$b,b_1,b_2$ and $w,w_1,w_2$ form triangles in the respective diagonal graphs.
+The event that $x$ crosses with $xy$ absent has probability $2/9$. Given this,
+the bits of $b,w$ agree, and $b_1,w_1$ have opposite bit to them. Given the
+common bit, the triangle law makes the remaining bits at $b_2,w_2$ independent
+and fair. Their conditional law is independent of that common bit.
+Consequently at $y$ we have isolation, crossing and turn with probabilities
+$1/4,1/4,1/2$. Each direction thus gives a mark with probability $1/9$. The probability that both ends cross with $xy$ absent is $1/18$.
+This is necessary for the first event charge, since the two perimeter
+labels flank the absent label at each end. The expected discounts of the two directions therefore pay the entire
+first event charge.
+
+A centre for the second event is special. Exactly three sectors are
+triangular. One cycle vertex has no spoke, so exactly one sector is a
+quadrilateral. Triangles of lights here are actual triangles in the atom,
+hence facial there. The event probability is at most $1/18$ per special light
+and the full-star discount returns $1/18$ per special light. The mean light
+charge per vertex, with all these expenses included in aggregate, is bounded
+by
+\[
+ \frac{12+1+8\cdot3+8\cdot2}{18}
+ =53/18.
+\]
+This proves \eqref{eq:plane-mean}.
+
+\subsubsection*{Components with a large exterior cut}
+
+Fix an outcome. Work with the drawing of a single connected selected component
+$K$, omitting all other vertices and edges. Isolates are paid for. First
+suppose some connected component of the \emph{underlying} graph $J-V(K)$ has
+at least six labels to $K$. We show that $K$ receives at least twelve. Assign the two event
+charges to the perimeter or surrounding component, respectively.
+In particular the extra unit for the second event is assigned to
+the five-cycle, while the centre keeps its twelve units.
+
+Each unused label with both ends in $K$ is called a chord, and contributes a
+packet of two residual incidences in one face of $K$. Each connected component
+of $J-V(K)$ gives one more packet consisting of all its labels to $K$, also in
+one face by connectedness. Each such exterior packet has even size at least
+four. Size four means a single outside light since $K$ has at least two
+vertices. At a crossing the two unused incidences lie in \emph{distinct}
+faces. Indeed a connected even graph has no bridges, so a selected edge
+through this degree-two vertex lies on a simple circuit separating the two
+sides. At a turn they lie in the same face.
+
+Two facts control the discounts.
+\begin{itemize}
+\item At a marked turn $y$ both unused labels are chords. For a mark from $x$,
+the two edges from $x$ to the tips of the diamond are selected. At $y$ exactly
+one of its two edges to those tips is selected, since they flank the absent
+$yx$ and the selected pair is consecutive. Thus $y$ is in the component of
+$x$, and its other unused edge goes to a tip in the same component.
+\item A full special light forces at least three distinct chords. The other
+edge of each of its light triangles is unused by the triangle observation and
+has both ends in the component.
+
+\end{itemize}
+Let $s$ count degree-two lights, $c$ the crossings among them, $f$ the full
+lights and $q$ the heavies of $K$. Put $R=\sum u$ over its heavies and
+$r=2s+R$, its total residual incidence count. We may assume every heavy has
+$u\le4$, else the claim holds. Each degree-two light pays at least $2$. Thus
+for $r\ge12$ the charge is at least $2r-2s\ge r$, giving the claim. For
+$r\le10$ there are at most two chords by the exterior hypothesis. Full lights
+then pay one. Write $\Gamma=\sum\gamma(u)$. Before event charges,
+the total on $K$ is
+\begin{equation}\label{eq:plane-residual}
+ 2r-s-c+f+\tfrac{11}{18}\Gamma-\tfrac12\sum j.
+\end{equation}
+The possible packet sizes are $6$ for $r=6$, $8$ or $6+2$ for $r=8$, and $10$, $8+2$,
+$6+4$ or $6+2+2$ for $r=10$. Call the $f+q$ vertices other than degree-two
+lights the hubs of this component.
+
+\smallskip\noindent\emph{Residual six.}
+
+There is one packet, so $c=0$, with no marks. We need
+\[
+                         f+\tfrac{11}{18}\Gamma\ge s .
+\]
+The case $s=0$ is immediate. Assume $s\ge1$. Each turn sends at most one
+selected label to any particular hub by the merger restrictions. Without hubs
+there would be a selected light triangle.
+
+First suppose all hubs are heavy. Their selected degrees sum to at least
+$6q-R=6(q-1)+2s$, with at most $2s$ incidences going to turns. For $q=1$ the
+capacity at turns is only $s$, impossible. For $q\ge2$ there are at least
+$3(q-1)$ internal heavy labels. Even if this heavy subgraph is disconnected,
+some connected component of order $b\ge2$ spans at least $3(b-1)$ labels, by
+summing over components. There is a turn and an exterior vertex outside it.
+The first merger would apply, a contradiction.
+
+Now $f\ge1$. With at least five hubs, or four hubs including at least two full
+lights, the inequality holds. Indeed $R=0,2,4$ for $s=3,2,1$, so the reduction
+of $\Gamma$ from $q$ is at most $0,1/2,1$, respectively. With four hubs and
+$f=1$ only $s=3$ needs checking. With three hubs only $s=3$ or $s=2,f=1$ needs
+checking.
+
+In these outstanding three- and four-hub cases a full light cannot have a
+doubled edge to a heavy. Such a digon would be opposite at the full light and
+the other two selected labels there would point to opposite sides. All turns
+must lie on the side of the unique exterior packet. On the other side at most
+two further hubs are available. If there is just one, it receives at most one
+label from the full light and at most two from the heavy, but needs selected
+degree at least four. If there are two, we are in the four-hub case, both are
+heavy and each needs six selected incidences. Together they can receive at
+most four mutual incidences, four from the heavy on the digon and one from its
+light. This is insufficient.
+
+With three hubs the number of hub-hub edges is at least $q+3$, by summing
+their degrees, deducting $R$ and at most $2s$ contacts with turns, and
+dividing by two. With $q=1,2$ the maximum is $3,4$, respectively, by the
+preceding exclusion. With $q=0$ the three full lights already pay the bonus.
+
+It remains to exclude $f=1,q=3,s=3$. The hub degree sum is at least 22,
+requiring at least eight hub-hub edges. There are at most five edges among the
+three heavies by the first merger, since six would force a connected triple,
+and at most three to the full light. Equality throughout follows. The heavy
+multiplicities are $2,2,1$, the full light is adjacent to all three, and each
+turn joins two distinct hubs. The hub drawing alone is $K_4$ with two edges
+doubled. Every face is a triangle or digon. Indeed in a plane $K_4$ every face
+is a triangle by Euler's formula, and either added parallel edge splits a
+triangular face into a digon and triangle.
+
+All three paths through turns must be drawn in a single face of this hub
+drawing since every turn sees the unique exterior packet. No two of these
+paths can have the same pair of ends. Otherwise the two paths bound a lens
+inside the face, and the only face that can touch both their interiors is
+between them. The third path cannot touch this face from outside the lens. If
+inside, it must join the same two ends, since no other hub is inside, and
+separates the first two paths. Thus the three paths use the three different
+pairs of a triangular face. Each incident hub receives two new contacts,
+impossible since the full light requires exactly one beyond its three direct
+contacts. If the full light is not a corner of this face it receives no
+contact, which is also impossible since it needs exactly one.
+
+Finally suppose there are at most two hubs. A sole full light would need
+four neighbours among at most three. Two full
+lights suffice for $s\le2$, and for $s=3$ equality in the capacity $2+2s=8$
+would force a selected light triangle. With one heavy and one full light the
+requirement is at least $10-R=4+2s$ and the capacity at most $4+2s$. Equality
+forces a double edge between them and every turn adjacent to both. The full
+light has degree four, so $s=2$. The double edge is opposite at the light and
+separates the two turns into distinct sides of its digon. Both turns have
+residual incidences, contradicting the single packet.
+
+\smallskip\noindent\emph{Residual eight.}
+
+With no chord there is a single packet, no crossing and no discount, so
+$2r-s\ge12$. Otherwise there is a six-packet in a face $F_0$ and one chord.
+There are no marks. If the chord is in $F_0$ again there are no crossings.
+Otherwise $c\le2$. We need the bonuses in \eqref{eq:plane-residual} to cover
+$s+c-4$. For $s\le2$ there is nothing to cover. For $s=3$, $R=2$ and there is
+a heavy. Three or more hubs give $f+\tfrac{11}{18}\Gamma\ge1$, as does a full
+light alone. For $s=4$, $R=0$ and four or more hubs give at least two, as do
+two full lights or one full light and two heavies. Thus the only outstanding
+cases with at least two hubs have $c=2$, with
+\[
+              (s,f,q)=(3,0,2),\ (4,0,2),\ (4,1,1),\ (4,0,3).
+\]
+
+In these cases the chord joins the two crossings. Both crossings see $F_0$ and
+the same second face, that of the chord. The subgraph of selected edges
+directly between hubs is connected. Indeed the minimum selected hub degree
+sums are respectively $10,12,10,18$. Deducting at most $2s$ contacts and
+dividing by two gives at least $2,2,1,5$ direct hub edges respectively, which
+proves connectivity by the bound of two per pair.
+
+Every chain of degree-two lights between hubs, possibly returning to the same
+hub, is an arc inside a face of that connected hub drawing. Here a chain is
+maximal, with its internal vertices all degree-two lights. Two different
+chains cannot border the same two distinct faces of $K$. To prove this, insert
+the first chain and then the second before inserting the rest. The second is
+inside just one face after the first insertion. The first chain already has
+distinct faces on its two sides, since its ends are joined in the connected
+hub drawing, or it is itself a circuit. Further insertions only subdivide
+faces. Thus the second chain cannot see faces on both sides of the first.
+
+The two crossings are therefore on the same chain. They cannot be consecutive,
+since their unselected chord would duplicate a light-light label. Thus at
+least two selected edges run between degree-two lights. This lowers the
+possible hub contacts from $2s$ to $2s-4$, raising the four lower bounds on
+direct hub edges to $4,4,3,7$, respectively. Each exceeds capacity.
+
+Consider the remaining cases with one hub and positive shortfall. For $s=3$ we
+must have $c=2$. For $s=4$ both chord ends are degree-two lights, and each
+must have its other unused incidence in $F_0$, so again $c=2$. Thus
+\emph{every} degree-two light is incident to $F_0$. The selected component
+with the hub removed consists of paths, each forming a circuit through the hub
+on restoration. There are at least two such circuits since the hub has
+selected degree at least four. None can be a digon. Indeed its degree-two
+light would have to be a crossing by the merger restrictions. On the side away
+from $F_0$ there cannot be any other circuit, since its lights must see $F_0$.
+The chord there would have to join the light to the hub, giving a forbidden
+third parallel label. Every circuit thus uses at least two lights. This leaves
+only $s=4$ with two triangles through the hub. The face meeting all four
+lights is their common exterior on the sphere, and each other face is a
+triangle. A chord in either triangle between its two lights would duplicate
+their edge. This is impossible.
+
+With no hub the component is a four-cycle. A chord joins opposite vertices,
+making a diamond, and the two-unit event charge pays the shortfall.
+
+\smallskip\noindent\emph{Residual ten.}
+
+If there is a mark, the two chords share the marked turn and the other ends
+supply at most two crossings, since all other incidences belong to a single
+six-packet. There is only one marked turn, as two distinct light-light chords
+from it go to distinct lights. Hence $s+c+\sum j/2\le5+2+1=8$. This suffices
+in \eqref{eq:plane-residual}.
+
+Otherwise $c\le4$ since at least six incidences are in a single face. Only
+$s=5,c=4$ can need a bonus. Here $R=0$, so a full light or two heavies
+suffice. A sole heavy would give a union of at least three circuits through
+that hub, internally disjoint, by splitting the component at the hub. Each
+circuit uses at least one light. The four crossings each have an incidence in
+the large face and one outside it. The latter four incidences form either a
+single packet of four or two chords. In this bouquet of circuits, two distinct
+faces share degree-two vertices on at most one circuit. To see this, each
+circuit separates its own two sides and has one face along each side away from
+the common hub. Any other circuit lies on just one side of it and cannot
+border both those faces. A single four-packet would therefore require four
+lights on one circuit, leaving only one for at least two other circuits. With
+two chords, each chord joins two lights on a common circuit by the same
+argument. Those lights must be nonadjacent by simplicity. If the circuits are
+distinct they each require at least three lights, and if the same it requires
+four. Both are impossible.
+
+Without hubs this is a five-cycle. Each of four crossings has one unused
+incidence on the side away from the large packet. These exhaust the other four
+incidences. Two chords there would have disjoint ends, impossible since any
+two diagonals of a pentagon with disjoint ends intersect inside the disc. Thus
+the four incidences go to a single outside light. That disc contains only the
+light and its spokes by connectedness and exhaustion of the incidences. The
+second event charge pays the missing unit.
+
+\subsubsection*{The first component and small exteriors}
+
+We prove $\E_{Z_E}(12\kappa-T)\le5$. In a disconnected sample an unpaid
+component must be nontrivial, and by the preceding count all components of its
+underlying exterior are singleton lights. Those lights are selected isolates.
+Thus there is at most one possible exception. Say it has $k\ge1$ such outside
+lights. Its residual count is at least $4k$. A heavy with residual at least
+six already pays twelve. Otherwise at residual at least eight the bound
+$2r-2s\ge r$ gives at least eight, and at residual at least twelve there is no
+deficit. At residual six there is one four-packet and a single chord. There
+are at most two crossings, no marks and no full special light. Consequently
+the charge is at least $12-s-c\ge7$. At residual four all incidences are in a
+single packet, so there are no crossings or marks, and no full special vertex.
+With $s\le1$ the charge is at least seven. With $s=2$ we have $R=0$, and need
+one hub bonus. Without a hub there could only be a light digon. Two hubs
+suffice, and a single full light would also suffice. A single heavy would need
+at least six selected contacts with two turns and can have at most two. Thus
+disconnected deficit is at most five, and is nonpositive if $k\ge3$.
+
+Pair complementary samples. If both samples are disconnected, the joint
+deficit is at most $5+5=10$. In a connected sample a single degree-two light pays at
+least two. If none exists, no full special light is possible, since its forced
+light-light chords have endpoints which cannot be full. Every vertex then pays
+at least $11/18$. Thus the connected deficit is at most ten. This suffices if
+its complement has no deficit. If both are connected, each light has degree
+two in both, paying at least four jointly. Each heavy pays at least twelve
+jointly, by the cap if one residual is at least six and by $2d\ge12$
+otherwise. Thus joint charge is at least $4p\ge16$, enough for joint deficit
+at most ten.
+
+It remains that the sample is connected and its complement is disconnected
+with positive deficit. The complement has the exceptional component and
+$k=1$ or 2 isolated lights. After paying the isolates' twelve units each, the
+joint charges have at least four from every other light and twelve from every
+heavy, as above. This is at least fourteen. Indeed with a heavy there are at
+least $p-k\ge2$ remaining vertices, and without heavies $p\ge6$ by planarity
+and simplicity of the atom. The joint deficit is again at most ten. This
+proves the expected bound. Subtracting twelve and using \eqref{eq:plane-mean}
+gives the stronger constant $-7$ in place of $-41/6$ on quotients of
+order at least four admitting no merger. Undoing the mergers and using
+the order-three check proves \eqref{eq:plane-cut}.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane-improved}]
+For $p\ge4$ Corollary~\ref{cor:uniform-quotient} gives
+\[
+ D_U\le-5/16+3l/16+\sum u_d,\qquad
+ u_d=(d/2-1)/16+2^{\lfloor d/4\rfloor-d}.
+\]
+For even $d\ge6$, $u_d\le(d-1)/32$, with a saving of $1/64$ at $d=8$. Put
+$a=7/3-1/\lambda$. In
+\[
+ \frac{12}{\lambda}\{\beta(m-4)-(1-\lambda)D_U\},
+ \qquad m=2l+\tfrac12\sum d ,
+\]
+the lower bound from this estimate has constant term $-7+9a/4$, light
+coefficient $3-3a/4$, and heavy coefficients at least
+\[
+            d+1/2-3(d+1)a/8 ,
+\]
+with the additional $12(1/\lambda-1)/64$ at degree eight. At $\lambda=27/61$
+we have $a=2/27$. Thus the constant is $-41/6$, the light coefficient is
+$53/18=L$ and the heavy coefficients dominate $B(d)$, including the adjusted
+degree eight. Thus \eqref{eq:plane-cut} gives \eqref{eq:plane-full}.
+Both the light and degree-six comparisons require $a\le2/27$.
+
+For $p=3$, the two-light case has $m\ge7,\ D_U\le2/8,\ D_{Z_E}\le2/18$. The
+one-light case has $m\ge8,\ D_U\le1/8+1/8,\ D_{Z_E}\le1/18+1/2$, by charging
+an isolated light and the absence of three specified heavy-heavy labels, which
+have independent uniform bits under $U$ by the cut bound. With no lights
+$m\ge9,\ D_{Z_E}\le1$, and $D_U\le3/32$ since the excess is at most the number
+of isolates on three vertices and each heavy has isolation probability at most
+$1/32$. In the three rows respectively,
+\[
+ 34D_U+27D_{Z_E}\le
+ \begin{cases}
+ 23/2 & (l=2),\\
+ 47/2 & (l=1),\\
+ 483/16 & (l=0).
+ \end{cases}
+\]
+Each bound is at most $13(m-4)/2$ at the indicated minimum, proving
+\eqref{eq:plane-full}. By \eqref{eq:plane-mixture},
+$(z,t,\beta)=(35/61,29/61,13/122)$. The rooted construction and
+Lemmas~\ref{lem:plane-assembly} and~\ref{lem:loads-to-gap} give the result.
+\end{proof}
+
+\subsection{An obstruction for arbitrary cut laws}
+For the mixture \eqref{eq:plane-mixture}, a guarantee uniform in the
+choice of the two cut laws requires $\lambda\le1/2$ in the rooted
+test and $\lambda\le207/431$ in the full test. We give the examples
+explicitly. Both use cuts from fixed colourings, hence are admissible
+also in the larger class of cut laws.
+
+Take $p\ge3$ internally disjoint paths of length three with the same two ends,
+drawn in cyclic order on the sphere. Denote the resulting bipartite plane
+graph by $S$. Each of its $p$ faces is a hexagon. Fill every face as follows.
+Write its boundary as $v_0,\ldots,v_5$, with $v_0$ black. Insert a concentric
+hexagon $u_0,\ldots,u_5$, the six edges $v_i u_i$, and a new black centre
+joined to $u_0,u_2,u_4$. Indices are cyclic. The resulting simple plane
+bipartite graph $Q$ has six annular and three central quadrangles per old
+face.
+
+All four-cycles are facial. None lies in $S$, whose cycles have length six.
+Entering a patch and leaving it at a different boundary vertex uses at least
+three edges, with equality only through two consecutive ring vertices. Thus a
+four-cycle meeting the boundary and the patch is an annular face. Inside the
+ring a four-cycle must use the centre and a length-two ring arc between its
+neighbours, a central face. Hence $T_p=Q^*$ is a plane atom of order $9p$.
+Indeed it is loopless and quartic, and any primal cut gives an even dual set.
+A nonempty such set has at least four edges, with equality only on a facial
+square isolating one primal vertex. Parallel primal labels would contradict
+this cut property.
+
+On both sides give all old vertices colour 0. In every patch give
+$u_0,u_2,u_4$ the three colours $1,2,3$ in any order, the other ring vertices
+colour 1 and the centre colour 0. Every annular diagonal joins an old vertex
+to a ring vertex. Each central face has diagonals between two differently
+coloured even-index ring vertices and between the centre and an odd-index ring
+vertex. These are proper colourings. For $p\ge3$ one may even vary the
+odd-index ring colours among $1,2,3$ to use all four names on each side.
+
+Contract each patch's nine primal vertices to a part. They form a connected
+set since the annular faces make a cycle of adjacencies and each central face
+meets the annulus. The quotient is a $p$-cycle with each link tripled, with
+$m=3p$. Under $Z$ every crossing label compares the black bit of
+colour zero with the white bit of colour zero. Thus all have the
+same fair bit and
+\[
+                   D_Z=(p-1)/2,\qquad
+      \lim_{p\to\infty}D_Z/(m-4)=1/6 .
+\]
+By Lemma~\ref{lem:projection} the uniform projection has the same
+parity on every link, fair between odd and even, with
+independent uniform patterns of that parity conditional on it. Odd connects
+the cycle. In the even sector the number $B$ of empty links is binomial with
+parameters $p,1/4$, and the excess is $(B-1)_+$. Hence
+\[
+                D_U=p/8-1/2+\tfrac12(3/4)^p .
+\]
+
+For the rooted test delete a vertex corresponding to a central quadrangle and
+leave its eight patch mates together. This is still a connected part and no
+crossing label is deleted. The component count on the quotient is unchanged
+for each sample, and $m'=3p$. In particular
+\[
+ D_{F_\lambda}-\beta m'
+      =\frac{(2\lambda-1)p}{4}-\frac12
+             +\frac{1-\lambda}{2}(3/4)^p .
+\]
+For every $\lambda>1/2$ this is positive for sufficiently large $p$, for
+instance $p=10$ at $3/5$. The full test has the smaller budget $\beta(3p-4)$
+and also fails. At $\lambda=1/2$ the rooted difference stays negative. At
+$p=3$ the \emph{full} test already fails at this weight. We have $D_U=11/128,\
+D_Z=1$, so the full inequality is
+\[
+ \frac{11+117\lambda}{128}\le 5(1/8-\lambda/24)
+ \quad\Longleftrightarrow\quad \lambda\le207/431 .
+\]
+For these partitions the rooted threshold is exact, since the rooted
+difference increases in $\lambda$ and is negative at $1/2$. For the
+full test it remains to check that no $p\ge4$ lowers the threshold
+from $p=3$. At $\lambda=207/431$ the full difference is the rooted
+difference plus $4\beta$. It decreases with $p$ and vanishes at three.
+Thus the corresponding ratios $2-z$ are bounded below by $17/12$
+and $612/431$, respectively. With the analytic bound $u_6 = 5/32$ in place of
+the exact $D_U$, the threshold is $\lambda \le 7/15$, that is, $64/45$.
+This argument leaves open the effect
+of choosing the cut laws to suit the atom.
+
+\subsection{Four thirds}
+\begin{proposition}\label{prop:plane-octahedra}
+The ratio $4/3$ holds for plane decompositions with only octahedra
+and doubled triangles, and for arbitrary decompositions consisting
+solely of doubled triangles.
+\end{proposition}
+\begin{proof}
+Take $\lambda=1$. The dual of the octahedron is the cube and both
+diagonal graphs are $K_4$. Each bit class on each side has size two
+by the triangle law. The dual edges of the unselected crossing labels
+therefore lie in two disjoint copies of $K_{2,2}$. Their cycle-space
+dimension is $\kappa(P,A)-1$. Indeed even dual sets correspond to
+primal cuts, and these cuts are precisely the bit functions constant
+on parts and on selected components, modulo the common flip.
+
+Every cycle in these two copies is a facial square of the cube and
+contributes one to the dimension. The square at a vertex survives
+the crossing restriction exactly when that vertex is a singleton
+part, since a connected nonsingleton part contains a neighbour of
+each vertex in it. Its star is empty with probability $1/18$. Thus
+\[
+ D_{Z_E}=l/18\le(2p-4)/12\le(m-4)/12\qquad(p\ge3).
+\]
+Apply the rooted construction with $\beta=1/12$.
+
+For the second assertion no rotation system is given. At every vertex
+assign odd-block probability $2/3$ to the natural pairing and to one
+chosen transverse pairing, and $4/9$ to the remaining pairing. At a
+join with different natural pairings choose both natural pairings for
+the value $2/3$. When they agree choose the same transverse pairing
+on both sides. These choices are independent at distinct join vertices.
+
+On each doubled triangle use the following two cases. With probability
+$1/3$ take whole links or empty links, starting fairly and changing
+status at two uniformly chosen corners. With probability $2/3$ take
+one label per link. In this case the three odd-block indicators for
+the chosen transverse pairings are successive binary differences of
+the three link choices, each shifted by a fixed bit. Their sum modulo
+two is prescribed, and every triple of this parity has two complementary
+lifts. For even parity take two ones uniformly. For odd parity take
+three ones with probability $1/2$ and each singleton with probability
+$1/6$. Lift fairly. Each indicator has conditional mean $2/3$, and
+the other transverse indicator is its complement in this case. In
+the whole-link case both transverse indicators record a change.
+Thus the required probabilities are $2/3$ and
+$(1/3)(2/3)+(2/3)(1/3)=4/9$. Each link is empty with probability
+$1/6$, so the same purchase rule works. The proof of
+Lemma~\ref{lem:plane-assembly} uses only agreement of the labelled
+star laws and applies at every join.
+\end{proof}

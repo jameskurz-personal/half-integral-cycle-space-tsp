@@ -1,13 +1,16 @@
-\section{Exceptional stars, planar supports and a global bound}\label{sec:atom-tests}
+\section{Exceptional stars and tests for atoms}\label{sec:atom-tests}
 
 A pair-uniform factor law can fail to exist because of a single vertex, as
 Theorem~\ref{thm:apex} shows. In this section we allow an exception at one
 fixed vertex of each atom and compensate for it in the uniform part of the
-mixture. This extends the ratio $\frac{10}7$ to every half-integral point
-with planar support, to apex-over-bipartite atoms, and to all atoms of small
+mixture. This extends the ratio $\frac{10}7$ to planar atoms in mixed
+decompositions, to apex-over-bipartite atoms, and to all atoms of small
 order, and it reduces the ratio $\frac{10}7$ at all half-integral points to a
-question about perfect matchings in atoms of even order. We then prove an
-unconditional bound for all half-integral points and close with open
+question about perfect matchings in atoms of even order. Section~\ref{sec:plane-couplings}
+lowers the planar-support bound to $\frac{87}{61}$ without edge-colouring
+theorems, Section~\ref{sec:further-tests} treats further nonplanar classes and
+order $20$, and Appendix~\ref{sec:weighted-rank} proves the unconditional bound
+$\frac{677}{468}$ for all half-integral points. We close this section with open
 questions.
 
 \subsection{Correcting one star}\label{subsec:one-star}
@@ -238,7 +241,7 @@ one of the following conditions.
 matching $M$ of $H-w$ such that $H-M$ has no bridge.
 \item[(T3)] It is apex-over-bipartite.
 \item[(T4)] It is planar.
-\item[(T5)] It has even order at most $18$ or odd order at most $11$.
+\item[(T5)] It has even order at most $18$ or odd order at most $13$.
 \end{enumerate}
 Then $x$ admits a random tour $W$ with $\mathbb EW_e\le\frac{10}7x_e$ for
 every edge $e$.
@@ -295,11 +298,10 @@ one class. In (T4) every vertex of an odd-order atom may serve as $w$.
 
 \subsection{Planar supports}\label{subsec:planar}
 
-\begin{theorem}\label{thm:planar}
-Let $x\in\mathrm{SEP}(n)$ be a half-integral point whose support is a planar
-graph. Then $x$ admits a random tour $W$ with $\mathbb EW_e\le\frac{10}7x_e$
-for every edge $e$.
-\end{theorem}
+\begin{proposition}\label{prop:planar-atoms}
+If a half-integral point $x\in\mathrm{SEP}(n)$ has planar support, then all atoms in every
+four-cut decomposition of $H(x)$ are planar.
+\end{proposition}
 \begin{proof}
 Drawing parallel labels next to each other shows that $H(x)$ is planar. Let
 $G$ be a planar, $4$-regular and $4$-edge-connected multigraph with a proper
@@ -307,23 +309,28 @@ cut $\delta(X)$ of size four. Both shores induce connected subgraphs, since
 two parts of a shore without edges between them would have at least eight
 edges leaving them. So the graphs $G/\overline X$ and $G/X$ arise by
 contracting connected subgraphs and are planar. By induction all atoms of the
-decomposition are planar, and Theorem~\ref{thm:atom-tests} applies with (T4).
+decomposition are planar.
 \end{proof}
 
-The planar argument uses Guenin's edge-colouring theorem~\cite{Gue05}, cited
-here in manuscript form. It states that a planar $4$-regular multigraph, with
-parallel edges allowed, is $4$-edge-colourable if every cut with an odd number
-of vertices on one side has at least four edges. The published
+So Theorem~\ref{thm:atom-tests} with (T4) gives the ratio $\frac{10}7$ for planar
+supports. Theorem~\ref{thm:plane-improved} gives the smaller ratio $\frac{87}{61}$
+by a different argument that uses neither Guenin's theorem nor the four-colour theorem.
+Condition (T4) is still needed when planar atoms occur together with atoms of other kinds.
+
+Condition (T4) uses Guenin's edge-colouring theorem~\cite{Gue05}, cited
+here in manuscript form. A loopless planar $4$-regular multigraph of even order,
+with parallel edges allowed, is $4$-edge-colourable if every odd-shore cut has
+at least four edges. The published
 papers~\cite{DKK16,CES15} on further cases of Seymour's
 conjecture~\cite{Sey79} credit this case to Guenin.
 
-Theorem~\ref{thm:planar} compares a tour with the value $c\cdot x$ of the
+Theorem~\ref{thm:plane-improved} compares a tour with the value $c\cdot x$ of the
 relaxation. It is of a different kind from the approximation scheme of
 Klein~\cite{Kle08} for shortest path metrics of planar graphs, which compares
 with the cost of an optimal tour and gives no information about the
 integrality gap. The familiar examples whose integrality ratio tends to
-$\frac43$ are half-integral with planar support, so $\frac{10}7$ cannot be
-replaced by a constant below $\frac43$ in Theorem~\ref{thm:planar}. Indeed,
+$\frac43$ are half-integral with planar support, so $\frac{87}{61}$ cannot be
+replaced by a constant below $\frac43$ in Theorem~\ref{thm:plane-improved}. Indeed,
 join two unit-edge triangles at corresponding vertices by three disjoint
 unit-edge paths of length $k\ge2$, assigning weight $1$ to the path edges and
 weight $\frac12$ to the triangle edges; this planar point is feasible in
@@ -447,69 +454,34 @@ edges. So $H-M$ has no bridge. If the matched port is a $V$-port, exchange $u$
 and $v$.
 \end{proof}
 
-By Theorem~\ref{thm:small-orders} a smallest counterexample to
-Conjecture~\ref{conj:bridgeless} has at least $20$ vertices. The companion
+By Theorems~\ref{thm:small-orders} and~\ref{thm:twenty} a smallest counterexample to
+Conjecture~\ref{conj:bridgeless} has at least $22$ vertices. The companion
 paper~\cite[Lemma~6.2 and Section~6.4]{Kur26Cubic} reports a computer search
 over small atoms, exhaustive through order $12$ and extended by the author's
 own runs through order $15$, which found no counterexample to its stronger
 conjecture in even order or to the existence, for each prescribed vertex, of a
 matching missing only it with $3$-edge-connected complement in odd order. We
-mention this as evidence only; no result of this paper depends on a computation.
-
-\subsection{An unconditional bound}\label{subsec:unconditional}
-
-The results so far depend on the atoms. The following bound holds at every
-half-integral point.
-
-\begin{theorem}\label{thm:unrestricted}
-Every loopless $4$-regular $4$-edge-connected multigraph with at least three
-vertices has a random tour with expected multiplicity at most $1041/1438$ on
-each label. Hence every half-integral $x\in\mathrm{SEP}(n)$ admits a random
-tour $W$ with $\mathbb EW_e\le\frac{1041}{719}x_e$ for every edge $e$, where
-$\frac{1041}{719}<1.4479$.
-\end{theorem}
-\begin{proof}
-Every such multigraph is $H(x)$ for a half-integral point $x$, since a pair of
-vertices joined by $k$ labels gives a cut of size $8-2k\ge4$. We give the mixture
-here and the atom estimate in Appendix~\ref{sec:weighted-rank}. Fix a root in an atom and take
-a partition off the root into $k+1\ge2$ connected parts, $t$ of
-them nonsingletons. Put $m_{\rm in}=2k+b$. In the full quotient
-with the root separate there are $k+2-t$ lights and the heavy degrees
-sum to $4t+2b$, so $b\ge t$. For an even law $Y$ write
-\[
- G_Y=k-2\mathbb E_Y(c-1),
-\]
-where $c$ counts projected components off the root. By
-Lemma~\ref{lem:root-deletion} and Lemma~\ref{lem:app-expansion}, using $d/2$
-vertices per heavy and isolation at most $1/32$ there,
-\[
- \mathbb E_U(c-1)\le (3k+1+b)/16-t/32 .
-\]
-Lemma~\ref{lem:rank-input} gives a complement-invariant law $L$
-with stars $S(8/13)$ satisfying
-$1.3G_L\ge .603k+.45-.52t-.023b$. All terminating decimals here
-and in the proof of that lemma denote exact rationals. Use
-\[
-   X=\frac{1.576U+1.3L}{2.876},\qquad
-   z=\frac{.788+.8}{2.876}=\frac{397}{719}.
-\]
-The stars are $S(z)$, and
-\begin{align*}
- 2.876G_X&\ge .985k-.197-.197b+.0985t
-                  +.603k+.45-.52t-.023b\\
-          &\ge1.588k+.253-.6415b\ge1.588k-.644b.
-\end{align*}
-This is $G_X\ge zk-(1-z)b/2$, or
-$\mathbb E_X(c-1)\le(1-z)m_{\rm in}/4$.
-This is the rooted inequality with budget $\beta=\frac{1-z}4$. Since
-$\frac12\le z\le\frac47$, Proposition~\ref{prop:completion} gives every atom a
-rooted $(z,\beta)$-certificate at each vertex, and
-Proposition~\ref{prop:assembly} gives a random tour with load at most
-$\frac12+2\beta=1-\frac z2=\frac{1041}{1438}$ on every label. Apply
-Lemma~\ref{lem:loads-to-gap}.
-\end{proof}
+mention this as evidence only; no result of this paper depends on that search.
 
 \subsection{Open questions}\label{subsec:questions}
+
+\emph{Planar four-thirds.} For a plane atom $H$ with diagonal graphs $G_B,G_W$
+as in Section~\ref{sec:plane-couplings}, let $\Psi(H)$ be the polytope of joint
+distributions on pairs of cuts $(D_B,D_W)$ of $G_B,G_W$ with cut marginals
+$\frac23$ on every edge and joint probability $\frac49$ on each dual crossing
+pair, combined with independent fair flips; every law in $\Psi(H)$ has star
+$P(\frac23,\frac49)$. Does every plane atom $H$ and root $r\in V(H)$ admit a law
+$\nu\in\Psi(H)$ satisfying the rooted inequality $\mathbb E_\nu(c_P-1)\le\frac1{12}m_P$
+for every connected partition $P$ of $V(H)\setminus\{r\}$? By
+Lemma~\ref{lem:plane-assembly} a positive answer gives the ratio $\frac43$ for
+every half-integral point with planar support, again without the four-colour
+theorem. Section~\ref{sec:plane-couplings} shows that arbitrary product laws in
+$\Psi(H)$ cannot even pass $\frac{17}{12}$, because of the family $T_p$. On the
+other hand, floating-point linear-programming column generation over $\Psi(H)$ (recorded
+here as computational evidence only and not used in any proof) matches, to within
+$10^{-12}$, the isolated-vertex lower bound $\frac{n-1}{36(n-2)}$ at every root of $T_3$
+($\frac{13}{450}<\frac1{12}$) and of the $24$-vertex medial graph of the
+cuboctahedron ($\frac{23}{792}<\frac1{12}$).
 
 \emph{Matchings.} Does Conjecture~\ref{conj:bridgeless} hold? By
 Theorem~\ref{thm:matching-conditional} a positive answer gives the ratio

@@ -5,3 +5,5 @@ public import HalfIntegralTSP.PlanarSplitAndOneStar
 public import HalfIntegralTSP.DoubledSquareChain
 public import HalfIntegralTSP.BipartiteTwoOffers
 public import HalfIntegralTSP.FlatSkeletonTenSevenths
+public import HalfIntegralTSP.PlanarEightySevenSixtyFirsts
+public import HalfIntegralTSP.GlobalCornerTransferAndOrder20

@@ -1,0 +1,746 @@
+\section{Further tests for atoms}\label{sec:further-tests}
+
+We say that an even atom satisfies \emph{Condition $E$} if it has a
+perfect matching $M$ such that $H-M$ has no bridge. We call such a
+matching good. The complement may be disconnected. In odd order we
+use the same convention for a matching missing just one vertex.
+By Lemmas~\ref{lem:matching-factor} and~\ref{lem:near-matching},
+a good matching gives (T1) or (T2) of Theorem~\ref{thm:atom-tests}.
+In particular these tests may be used on different atoms of the
+same decomposition.
+
+\subsection{The extension to order twenty}
+
+\begin{theorem}[Finite check at order twenty]\label{thm:twenty}
+Every even atom of order at most $20$ satisfies Condition $E$.
+Consequently, if the even atoms in a four-cut decomposition of $H(x)$
+have order at most $20$ and the odd atoms have order at most $13$,
+there is a random tour with $\E W_e\le(10/7)x_e$ for every edge $e$.
+\end{theorem}
+
+Theorem~\ref{thm:small-orders} proves the assertions through even order
+$18$ and odd order $13$ by hand. Only the extension to order $20$
+uses enumeration. We give the reduction first, then specify the census
+and the two independent checks of the remaining matching patterns
+(archived in \texttt{verifiers/order20\_condition\_e/}).
+
+\begin{lemma}\label{lem:twenty-blocks}
+Suppose $H$ is a counterexample of order $20$. For every perfect
+matching $M$, the graph $G=H-M$ is connected with just one bridge.
+Its shores have orders $7,13$ or $9,11$. Only the smaller shore has
+a Hamilton cycle.
+\end{lemma}
+\begin{proof}
+A perfect matching exists by Lemma~\ref{lem:app-matching} applied
+to $\one/4$. Fix one and delete the bridges of $G$, calling the
+remaining components blocks. Suppose there are at most four bridges
+and every block has a Hamilton cycle. Their union $F$ is a $2$-factor,
+so $N=E(G)\setminus F$ is a perfect matching. A bridge of
+$H-N=F\cup M$ would cut off a union of whole cycles. Only this bridge
+and at most four old bridges could cross that cut in $H$, since all
+other edges of $N$ are internal to blocks. Both shores have at least
+three vertices, a contradiction. This argument also applies to
+disconnected $G$.
+
+At least one bridge exists. Contracting the blocks gives a forest.
+Each leaf represents an odd number of vertices, at least five by
+simplicity and the degree sum. Five is excluded by
+Lemma~\ref{lem:five-shore} and Theorem~\ref{thm:small-orders}.
+Thus there are just two leaves, since $3\cdot7>20$. The nontrivial
+tree is a path. An isolated block is cubic and has even order at
+least six, since a $K_4$ has boundary $4\cdot4-2\cdot6=4$ in $H$.
+An internal block of the path has two vertices of degree two and
+all others of degree three, hence even order at least four. Indeed,
+a nonsingleton bridgeless block has minimum degree two, and a singleton
+would be incident with three bridges.
+
+A disconnected $G$ can therefore have only two end blocks of order
+seven and one cubic component of order six. With at least two bridges
+the only paths, up to reversal, have orders $(7,4,9)$ and $(7,6,7)$.
+All end blocks here have Hamilton cycles by
+Lemma~\ref{lem:hamilton-shore}. The internal block of order four is
+$K_4$ minus an edge. A simple cubic graph of order six is $K_{3,3}$
+or the triangular prism, by taking complements. Each has a Hamilton
+cycle avoiding any specified edge. In $K_{3,3}$ delete a perfect
+matching through that edge. In the prism choose two rungs and join
+their ends by the two-edge path in each triangle. To omit a rung use
+the other two, and to omit a triangle edge use the rungs at its ends.
+
+For an internal block of order six let $u,v$ have degree two. If
+nonadjacent, add $uv$ and use a Hamilton cycle avoiding it. Otherwise
+their other neighbours $x,y$ are distinct, since a common neighbour
+would have a bridge to the remainder. The other four vertices induce
+$K_4-xy$, giving a spanning $y,x$-path which closes through $u,v$.
+The preceding block argument excludes all these cases. With one
+bridge the two orders must be as stated, and the same argument
+excludes a Hamilton cycle in the larger shore.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twenty}]
+Use Lemma~\ref{lem:twenty-blocks}, writing $S_1,S_2$ for the shores
+in increasing order and $b_1b_2$ for the bridge. Write $d_J(C)$ for
+the number of edges of $J$ leaving the vertex set of a cycle $C$.
+Fix a Hamilton cycle $C_1$ in $S_1$. For each $2$-factor of $G[S_2]$
+consisting of an odd cycle $C$ and an even cycle $C'$, put
+\[
+              M'=E(G)\setminus E(C_1\cup C\cup C').
+\]
+This is a perfect matching. Contract the three cycles in $H-M'$.
+The contraction preserves bridges since each contracted edge lies
+on a cycle. A loopless multigraph on three vertices has a bridge
+exactly when some degree is one, since a bridge separates a singleton
+from the other vertices on one side of a cut. The degree at the first cycle is
+$|\delta_M(S_1)|\ge5$, and $d_M(C')$ is even. Consequently
+\begin{equation}\label{eq:twenty-obstruction}
+        H-M'\text{ has a bridge}\quad\Longleftrightarrow\quad d_M(C)=1 .
+\end{equation}
+An isolated contracted vertex causes no difficulty. In a counterexample
+this equality must hold for \emph{every} such $C$.
+
+\smallskip\noindent\emph{Census of shores.}
+Suppress $b_i$ in $G[S_i]$ and mark the new edge. The base is a
+connected bridgeless cubic multigraph. Only the marked edge may have
+a parallel mate, and it has at most one. Conversely subdivision of the
+marked edge recovers the shore. For base order $h$ enumerate connected
+simple cubic graphs with each possible edge marked. For the double
+case enumerate connected simple graphs with two adjacent vertices of
+degree two and the rest of degree three, adding a marked copy of the
+edge between those vertices. This is exhaustive since removing one of
+two parallel copies preserves connectivity. After subdivision discard
+graphs with a bridge and identify isomorphic shores preserving the
+subdivision vertex. At orders $11,13$ discard Hamiltonian shores by
+extending a simple path from the subdivision vertex in every possible
+way and testing closure at full length. The counts, cross-checked by
+simple graph generation and by generation allowing multiplicities, are
+\[
+\begin{array}{c|c|rr|r}
+ |S_i|&h&\text{simple base}&\text{double base}&\text{total}\\ \hline
+ 7&6&3&1&4\\
+ 9&8&14&4&18\\
+ 11&10&2&0&2\\
+ 13&12&11&2&13
+\end{array}
+\]
+Thus there are $18\cdot2+4\cdot13=88$ pairs of shores. The following
+table specifies all the larger shores. Use zero-based graph6 numbering.
+A star means that the encoded simple graph receives a second copy of
+the indicated edge before subdivision. The last two columns give the
+number of two-cycle factors and the minimum of $d_G(C)$ over them.
+To reproduce them, delete from $G[S_2]$ in turn each perfect matching
+of $G[S_2]-b_2$ and keep the results with two components. In computing
+$d_G(C)$ include the bridge precisely when $b_2\in V(C)$.
+
+\begin{center}
+\small
+\begin{tabular}{clcrr}
+\toprule
+$h$&graph6&marked edge&factors&minimum\\
+\midrule
+10&\verb!ICOf@pSb?!&$(0,3)$&4&5\\
+10&\verb!ICQRD_kQ_!&$(2,8)$&4&3\\
+12&\verb!K?AEEDcF@oF?!&$(5,8)$&8&3\\
+12&\verb!K?`@E`gFCKEO!&$(0,4)$&5&3\\
+12&\verb!K?`@E`gFCKEO!&$(0,10)$&6&3\\
+12&\verb!K?`@E`gFCKEO!&$(2,6)$&6&3\\
+12&\verb!K?`@E`gFCKEO!&$(2,8)$&4&5\\
+12&\verb!K?`@EQgLAcAo!&$(3,11)$&6&3\\
+12&\verb!K?`@EQK[?kEO!&$(1,5)$&4&3\\
+12&\verb!K?`@CrGT@KEO!&$(1,5)$&4&3\\
+12&\verb!K?`@CrGT@KEO!&$(3,9)$&4&3\\
+12&\verb!K?`CRAWK`gGg!&$(2,10)$&6&3\\
+12&\verb!K?`CPagWagAg!&$(2,9)$&4&3\\
+12&\verb!K?`@C`oD`WHO!&$(0,7)^*$&4&5\\
+12&\verb!K?`@C`SR@cDO!&$(0,7)^*$&8&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In twelve rows, accounting for $18+11\cdot4=62$ pairs, take $C$
+with $d_G(C)=3$. Equation~\eqref{eq:twenty-obstruction} gives
+$d_H(C)=3+1=4$, impossible for a proper cut.
+
+\smallskip\noindent\emph{The remaining $26$ pairs.}
+For each of the three remaining rows let $\mathcal O$ consist of the
+odd vertex sets from its two-cycle factors. In each case these are
+four distinct five-sets. The finite test uses only $|S_1|$ and the
+larger shore. Let $T$ consist of vertices of $S_2$ matched to $S_1$
+and $N$ of matching edges internal to $S_2$. Necessarily
+\[
+ |T|\text{ odd},\qquad 5\le |T|\le |S_1|,\qquad
+ N\text{ a perfect matching of }\overline{G[S_2\setminus T]} .
+\]
+The lower bound follows from the cut of $S_2$ and the last condition
+from simplicity. A pattern survives only if
+\begin{equation}\label{eq:twenty-pattern}
+       |T\cap O|+|\delta_N(O)|=1\qquad(O\in\mathcal O).
+\end{equation}
+Here $N$ is regarded as a matching on $S_2$ with $T$ uncovered.
+Discarding all constraints inside $S_1$ can only enlarge the list.
+
+The following are the counts of the exhaustive check. For each
+admissible size take every subset $T$ of that size. On the remaining
+set $R$ take its least vertex $a$ and branch once for each
+$b\in R\setminus\{a\}$ nonadjacent to $a$ in $G[S_2]$, appending
+$ab$ and removing $a,b$. At $R=\varnothing$ count one pattern and
+test \eqref{eq:twenty-pattern}. Each matching occurs once, since
+its partner of $a$ determines exactly one branch.
+\[
+\begin{array}{c|c|r|r|r}
+ h&\text{marked edge}&\text{shore pairs}&(T,N)&\text{survivors}\\ \hline
+ 10&(0,3)&18&3\,087&0\\
+ 12&(2,8)&4&56\,952&0\\
+ 12&(0,7)^*&4&56\,950&0
+\end{array}
+\]
+An independent Boolean satisfiability check using PySAT and CaDiCaL
+also returned infeasibility on these three shores. Equivalently, use
+one binary variable for each available matching edge, require exactly
+one incident edge per vertex, at least five edges between the shores
+and exactly one leaving each $O\in\mathcal O$. One may allow every
+edge inside $S_1$ and between the shores, since any admissible $T$
+can be matched injectively into $S_1$ and the remaining even number
+of vertices paired arbitrarily. Thus the explicit enumeration and
+the satisfiability check test the same necessary conditions when
+the internal nonedges of $G[S_2]$ are used. No matching of an atom
+can satisfy them. This proves Condition $E$ at order $20$, and the
+tour assertion follows from Theorems~\ref{thm:small-orders}
+and~\ref{thm:atom-tests} and Lemma~\ref{lem:matching-factor}.
+\end{proof}
+
+\subsection{Independent sets of size \texorpdfstring{$n/2-1$}{n/2-1}}
+
+\begin{theorem}\label{thm:near-bipartite-four}
+Let $H$ be an even atom of order $n$, let $Y$ be independent of size
+$n/2-1$ and put $X=V(H)\setminus Y$. Delete isolated vertices from
+$H[X]$ to obtain $\Gamma$. Then $H$ satisfies Condition $E$ for
+eight of the eleven possible shapes of $\Gamma$. The only possible
+exceptions are
+\[
+       P_4\sqcup K_2,\qquad P_3\sqcup 2K_2,\qquad 4K_2 ,
+\]
+where $P_j$ has $j$ vertices.
+\end{theorem}
+\begin{proof}
+Since $|X|-|Y|=2$, summing degrees shows that $X$ spans four edges,
+and each perfect matching uses exactly one. The uniform quarter
+vector is a mixture of perfect matchings by
+Lemma~\ref{lem:app-matching}. In particular every internal edge
+can be prescribed.
+
+Suppose two internal edges $e,f$ meet. There are disjoint perfect
+matchings through $e$ and $f$, respectively. Indeed condition the
+quarter law on its internal edge. The four conditional marginal
+vectors sum to $\one$, as each condition has probability $1/4$.
+Adding the vectors for $e,f$ gives degrees two, entries in $[0,1]$
+and internal entries one on $e,f$ alone. On the bipartite edges
+the residual degrees are integers. If fractional edges remain, their
+subgraph has minimum positive degree two and contains an even cycle.
+Perturb alternately around it until another entry is integral and
+repeat. In the resulting $2$-factor the two internal edges are
+consecutive on one circuit. Every circuit has even length, since
+it has evenly many internal edges and evenly many edges across the
+bipartition. Alternate on all circuits to obtain the two matchings.
+
+Fix a perfect matching $M$ through $e$ and put $G=H-M$. We describe
+exactly how a bridge can occur. For a shore $S$ of a one-edge cut
+of $G$, write $a=|S\cap X|$, $b=|S\cap Y|$ and let $j$ count
+internal $X$-edges in $S$. Then
+\[
+                     3(a-b)=2j\pm1 ,
+\]
+with plus sign if the exit starts in $X$. Since $0\le j\le3$,
+either $j=1$ with plus sign or $j=2$ with minus sign. In the
+latter case the opposite shore has $j=1$ with plus sign. Thus some
+shore contains exactly one of the three remaining internal edges,
+say $f$, has $a=b+1$ and has all neighbours of $S\cap Y$ inside
+$S$. No perfect matching of $G$ can use $f$, since only $b-1$
+available vertices in $S\cap X$ would remain.
+
+If $\Gamma-e$ is a triangle or claw, a shore containing just one of
+its edges has at least two exits. If it is a three-edge path, the
+middle edge cannot be alone inside. Either end edge alone forces
+the middle edge to be the bridge, so the complementary shore has
+the other end edge alone and also exits from $X$. Thus a perfect
+matching of $G$ through either end edge suffices. If there is an
+adjacent pair and a disjoint edge $h$, a shore containing just one
+of the pair forces its mate to be the bridge. Its complement then
+contains $h$ alone and exits from $X$. A perfect matching of $G$
+through $h$ suffices.
+
+There are eleven simple four-edge graphs without isolates. For
+connected graphs use the three trees on five vertices and the two
+unicyclic graphs on four. For disconnected graphs split the four
+edges as $3+1,2+2,2+1+1$ or $1+1+1+1$. The eight cases settled
+above are as follows.
+\begin{itemize}
+\item In $K_{1,4}$, a triangle with a pendant edge, a claw with one
+edge subdivided, $K_{1,3}\sqcup K_2$ and $K_3\sqcup K_2$, choose
+$e$ leaving a claw or triangle.
+\item In $C_4$ take any $e$, and in $P_5$ take an end edge. The path
+left has an end edge $f$ meeting $e$.
+\item In $2P_3$ take either edge $e$ of one path. Its mate $f$ is
+the disjoint edge of the remaining three.
+\end{itemize}
+In the last two items choose the disjoint matchings through $e,f$
+constructed above. The matching through $e$ is good.
+\end{proof}
+
+\subsection{Factors, Cayley graphs and products}
+
+\begin{proposition}\label{prop:additional-factors}
+An atom has a good matching in each of the following cases.
+\begin{enumerate}
+\item Its labels split into a Hamilton cycle and a $2$-factor with at
+most one odd circuit. In particular this includes Hamilton decompositions.
+\item It is a Cayley graph of a finite abelian group or a nontrivial
+Cartesian product.
+\item Its labels decompose into triangles.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For a decomposition into factors $A,B$, alternate on the even circuits
+of $A$ and, if there is just one odd circuit, match the path left on
+deleting one vertex there. For the resulting matching $M$, contract
+all circuits of $B$ in $H-M$. The bridges of $H-M$ are precisely
+the labels that are bridges in this quotient, since a path through a contracted
+circuit lifts and the circuit edges themselves are on cycles. This
+proves the first assertion when $B$ is Hamiltonian.
+
+\smallskip\noindent\emph{Abelian Cayley graphs.}
+Use additive notation. If the symmetric connection set contains an involution,
+its edges are a perfect matching. The remaining cubic abelian Cayley graph is
+bridgeless. An edge in a direction of order at least three lies on that cyclic
+orbit. An involution edge lies on a square with any other remaining direction,
+using commutativity and distinct directions.
+
+Otherwise the directions are $\pm a,\pm b$. Let $A,B$ be their respective
+orbit factors. The $B$-cycles are indexed cyclically by the cosets of $\langle
+b\rangle$, with addition of $a$ advancing one step, because $a,b$ generate.
+Similarly the $A$-cycles are indexed by steps of $b$.
+
+Let $n$ denote the group order and $q$ the number of $B$-cycles. If the group
+has even order one generator, say $a$, has even order, since the product of
+the two cyclic groups surjects onto the group. Take alternating matchings on
+the $A$-cycles. For $q=1$ the quotient is trivial. For $q=2$ every retained
+edge crosses and there are at least three such labels. If $q\ge3$ is odd, on
+each $A$-cycle the $q$ cyclic boundaries occur in repeated rounds. Its length
+is an even multiple of $q$, so either alternating half visits every boundary.
+If $q\ge4$ is even, each alternating half visits every other boundary. With at
+least two $A$-cycles, keep opposite parities on two of them, covering the
+entire quotient cycle. With only one $A$-cycle, either half gives parallel
+bundles of size $|\langle b\rangle|\ge3$ on alternate boundaries. In every
+case the retained quotient is bridgeless.
+
+Suppose now the order is odd. If one generator, say $a$, is spanning, match
+alternately on $A-w$. When $q>1$ it is odd and the $A$-cycle runs through $q$
+boundaries in $|\langle b\rangle|\ge3$ rounds. Index its edges starting at $w$
+so that the retained indices are $0,2,\ldots,n-1$. Each residue modulo $q$
+occurs, since $2$ is invertible modulo $q$ and $(n+1)/2\ge q$. If $q=1$ the
+intact $B$ suffices.
+
+It remains that both factors have at least three cycles. Let $p$ be the number
+of $A$-cycles, and take representatives $g_i=i b$, $0\le i<p$, all lying on
+the same $B$-cycle $B_0$. Match on each $A$-cycle with its representative
+deleted. Add the edges $g_1g_2,g_3g_4,\ldots,g_{p-2}g_{p-1}$, leaving $g_0$
+free. Every other $B$-cycle is intact. At each representative \emph{both}
+$a$-edges survive.
+
+Index the intact cycles $B_1,\ldots,B_{q-1}$ in order. To check the boundaries
+between them, observe that on any $A$-cycle of length $r$, a multiple of odd
+$q$, retained edge indices from its representative are $0,2,\ldots,r-1$. If
+$r\ge3q$ they cover every residue. If $r=q$, this last argument alone covers
+only alternate boundaries. In this case $A$ and $B$ intersect once per pair of
+orbits, and every retained interior boundary has $p$ parallel links
+upon contraction, since the representatives all start at index zero. Missing
+interior boundaries in this case cause no bridges among intact cycles.
+The deleted $B_0$-edges are pairwise disjoint. Each remaining path
+has two distinct representative endpoints. Both endpoints have
+surviving links to $B_1$ and to $B_{q-1}$. Going out and back via
+either intact cycle puts the path and its endpoint links on cycles.
+Any further link from that path to either neighbour has a return path
+as well. When $r\ge3q$, the consecutive links between intact cycles
+therefore lie on a circuit through the punctured $B_0$. When $r=q$
+the parallel bundles already suffice. This proves bridgelessness.
+
+\smallskip\noindent\emph{Cartesian products.}
+A connected simple nontrivial Cartesian product of degree four has regular
+connected factors, since the degree is the sum of the two degrees at
+independently chosen coordinates. Collect factors into two groups. The
+possibilities are cycles times cycles, covered above, and $K_2\prism D$ for a
+cubic graph $D$. In the latter case $D$ is bridgeless whenever the product is
+an atom, since a bridge would give a two-edge cut across the two layers.
+Delete the matching between layers, leaving two bridgeless copies of $D$.
+
+\smallskip\noindent\emph{Triangle decompositions.}
+Every cut takes zero or two edges of each triangle and any matching
+takes at most one of those two. Deleting any matching leaves at least
+three edges of every proper cut and minimum degree at least three.
+In even order use the quarter law. In odd order smooth a vertex $w$
+by two disjoint new edges on its four neighbours. Every
+cut of $H-w$ with at least two vertices on each shore has at least
+$\max(6-j,2+j)\ge4$ labels, by placing $w$ on either side, where $j$
+counts neighbours on the first shore. Singleton degrees return to
+four. Thus the quarter law on the smoothing misses both new edges
+with probability at least $1/2$, giving a perfect matching of $H-w$.
+\end{proof}
+
+\begin{remark}
+The triangle-free toroidal case is contained in the abelian Cayley
+case. Take a small closed regular neighbourhood of the connected drawing and
+cap its boundary circles by discs. This gives a cellular embedding in an
+orientable surface of genus at most one. Each facial walk has length at least
+four, since there are no loops, immediate reversals at degree four, parallel
+edges or triangles. With $n$ vertices and $2n$ edges there are at most $n$
+faces, so Euler's formula forces genus one and length four everywhere. Each
+such walk is a simple square by the same exclusions.
+
+Give each face the unit Euclidean square metric. Four right angles meet at
+each vertex, so this is locally the Euclidean plane even at the vertices. To
+see the grid directly, start with a square and continue by reflection across
+successive edges in the universal cover. The continuation is independent of
+path. A backtrack cancels and going once around a vertex gives the identity,
+and these moves generate homotopies of dual walks by filling the dual faces.
+The resulting local isometry onto the plane is global on the cover. Indeed any
+line segment lifts by extending through the charts, with no finite obstruction
+since compactness downstairs gives a uniform positive chart radius. The same
+small charts lift homotopies by subdividing the parameter square, so the
+endpoint of a lift depends only on its endpoints in the simply connected plane
+and its starting lift. This constructs the inverse by lifting paths.
+Equivalently one can construct the cover by based paths modulo endpoint-fixed
+homotopy, with charts given by extension in small discs.
+
+Deck transformations therefore act freely by orientation-preserving plane
+isometries preserving the square grid. Any such isometry with a nonidentity
+rotational part has a fixed point, so these are integer translations. The
+vertices downstairs are $\mathbb Z^2/\Lambda$ for the translation subgroup,
+with directions the two unit vectors and their negatives. Simplicity and
+degree four ensure four distinct nonzero directions.  The same face bound
+rules out a triangle-free atom in the projective plane, where capping would
+give Euler characteristic at least one.
+\end{remark}
+
+\subsection{One exceptional vertex and one crossing}
+
+\begin{lemma}\label{lem:deleted-colouring}
+Let $w$ be a vertex of an atom $H$. If $H-w$ has a proper four-edge-colouring,
+then $H$ admits a rooted $(4/7,3/28)$-certificate at every root.
+\end{lemma}
+\begin{proof}
+Restore the four ports in the missing colours at their neighbours.
+For colour $i$ let $p_i$ count its ports. Then
+$|V(H-w)|=2|E_i(H-w)|+p_i$. In even order of $H$ all four counts
+are odd, hence one each. The colouring extends, and a uniform choice
+of two colours gives a pair-uniform factor law. In odd order all
+counts are even. If all ports have one colour, follow it and any
+other colour in $H-w$. There are two paths with the four neighbours
+as their ends. Exchange colours along one path and update the ports.
+In odd order two colours now occur twice each at $w$.
+Apply Lemma~\ref{lem:one-colouring} and
+Propositions~\ref{prop:atom-certificate}
+and~\ref{prop:exceptional-certificate}.
+\end{proof}
+
+\begin{theorem}\label{thm:one-crossing}
+If the simple support of a half-integral $x\in\sep(n)$ has crossing
+number at most one, then $x$ admits a random tour with
+$\E W_e\le(10/7)x_e$ for every edge. Either or both crossed edges
+may have value one.
+\end{theorem}
+
+We allow one crossing in the whole drawing.
+This extension uses Guenin's $r=4$ theorem~\cite{Gue05}, including
+the four-colour theorem at $r=3$. The published accounts
+\cite{DKK16,CEKS15} record the quartic case. A loopless plane quartic
+multigraph of even order with every odd shore of boundary at least
+four has a proper four-edge-colouring. This input is confined here
+to the crossing argument and the planar colouring test.
+
+\begin{lemma}\label{lem:crossing-smooth}
+At a vertex $z$ of a loopless quartic $4$-edge-connected multigraph
+of order at least three, at most one port pairing fails to give a
+loopless $4$-edge-connected smoothing.
+\end{lemma}
+\begin{proof}
+In the punctured graph any proper nonempty shore with $j$ ports has boundary
+at least $\max(j,4-j)$, by putting $z$ on either side. A failed cut must have
+two ports on each side, exactly two old crossings, and no new crossing. A loop
+also gives a failure by the singleton cut of its endpoint. Two distinct failed
+pairings give two two-edge cuts whose four intersections contain one port
+each. Each intersection therefore has boundary at least three in the punctured
+graph. The sum of their boundaries is at most twice the sum of the two cut
+sizes, hence at most eight, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:crossing-labels}
+A loopless quartic $4$-edge-connected multigraph drawn with at most
+one crossing has a proper four-edge-colouring in even order. In odd
+order deletion of any vertex leaves a four-edge-colourable graph.
+\end{lemma}
+\begin{proof}
+Use a drawing with no unnecessary crossings, so a genuine crossing has four
+distinct endpoints. In even order the plane case follows from Guenin. Turn the
+crossing into a new vertex $z$. The graph is still 4-edge-connected, since a
+cut separating original vertices pays at least once per old crossing of the
+cut, and the remaining cut isolates $z$. Of the two noncrossing smoothings at
+least one is admissible by Lemma~\ref{lem:crossing-smooth}. Colour this plane
+smoothing by Guenin.
+
+At the boundary of the crossing disc write the four ends in cyclic order. Up
+to relabelling, their colours are all equal or $1,1,2,2$. Equal colours
+immediately restore the original crossing. Otherwise follow colours 1 and 2 in
+the exterior, retaining the four stubs. The two paths are disjoint and thus
+pair the stubs noncrossingly (alternating endpoints would force intersection
+by plane separation). If they join like colours, exchange along one path to
+make all four equal. If they join unlike colours their pairing is $14\mid23$
+in position notation. Exchanging on the path joining positions 1 and 4 gives
+$2,1,2,1$. In both cases opposite ends now agree. Restore the original edges.
+This argument treats the stubs as edges to boundary leaves, so exchanges
+preserve properness everywhere outside the disc.
+
+In odd order first smooth the prescribed vertex inside a disc small enough to
+avoid the crossing point, choosing an admissible noncrossing pairing by
+Lemma~\ref{lem:crossing-smooth}. The new arcs follow the old edges outside the
+disc. Even if one uses a previously crossed edge, the resulting drawing has at
+most one crossing, and any crossing of adjacent edges can be removed. Apply
+the even case and drop the two new edges.
+\end{proof}
+
+For an odd atom every smoothing is loopless and $4$-edge-connected
+by the cut calculation in Proposition~\ref{prop:additional-factors}.
+Thus one smoothing with at most one crossing suffices, by restricting
+its colouring to the punctured atom.
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-crossing}]
+The point is that a doubled edge can disappear inside a contracted part while
+still forcing a crossing in its drawing. We need two more disc configurations.
+Throughout, the graph outside the disc is drawn in the complementary disc of
+the sphere. A port can be joined directly to another port in the exterior.
+When using two colours there, the paths between boundary leaves give a
+noncrossing pairing of their ends, since all interior incidences of those
+colours have degree two. For a direct exterior edge its two leaves form a path
+by themselves.
+
+\emph{Six ports.} Suppose a simple atom has a plane exterior with six cyclic
+ports $1,\ldots,6$. Inside, positions $1,2,4,5$ are to meet one vertex $w$,
+and positions $3,6$ are to be joined as an edge $e$. If $e$ is incident with
+$w$, the exterior arc joining a port of $w$ to an end of $e$ may be erased and
+the other end attached directly to $w$, giving a plane graph. Otherwise the
+exterior is $H-w-e$ with stubs. For odd order smooth $w$ by joining $12$ and
+$45$ near the boundary. This leaves a planar smoothing since $36$ now fits.
+Apply Lemma~\ref{lem:crossing-labels} and restrict to $H-w$.
+
+In even order insert three vertices taking the respective consecutive groups
+\[
+                    12,\qquad 6,\qquad 345.
+\]
+Join the first and second by two edges, the second and third by one. This is
+drawable in the disc, quartic and of even total order. A cut splitting the
+exterior pays at least two there by the smoothing cut bound and the singleton
+bound three before removing $e$. If it also splits the gadget it pays at least
+one more, hence at least four by parity. If the gadget stays together, putting
+$w$ with it and restoring $e$ costs no more than the new cut. If the exterior
+stays together, every nonempty subset of the gadget has boundary at least four
+by the displayed groups and link counts. Thus Guenin applies.
+
+Remove the gadget, retaining the colours on the six stubs. Each colour occurs
+an odd number of times since the exterior has odd order. There is one triple
+and three singletons. Since $3,4,5$ meet one gadget vertex and $1,2$ another,
+the triple contains $6$, one of $1,2$ and one of $3,4,5$. If it contains $3$
+then the ends of $e$ agree and the other four ports are distinct. Otherwise
+take its colour together with the singleton colour at $3$. In cyclic order on
+these four positions the two ends of $e$ are opposite. Hence the path starting
+at the singleton ends at one of the two other members of the triple. Exchange
+along that path. Now 3 and 6 have the same colour and the four ports of $w$
+are distinct. This colours $H$.
+
+\emph{Eight ports.} Suppose the cyclic groups $A,B,C,D$ each have two ports.
+Opposite groups $A,C$ must meet at $w$, and $B,D$ at a different vertex $z$.
+In odd order smooth $w$ by pairing within $A$ and within $C$. The remaining
+star fits in the disc, so again the smoothing is planar.
+
+In even order insert a square in cyclic order, one vertex per group, receiving
+its two stubs. This adds two vertices net. A possible old edge $wz$ becomes an
+exterior link between adjacent square vertices, since its groups are of
+different types. There is at most one such link by simplicity. Every nonempty
+proper split of the exterior vertex set $H-\{w,z\}$ pays at least two internal
+edges. A singleton has at least two surviving neighbours. For two nonsingleton
+sides, add the two atom bounds and subtract at most eight ports to get twice
+the internal boundary at least four. Splitting the square costs at least two
+more. If it stays together the cut lifts with $w,z$ together. If the exterior
+vertices stay together a subset of one, two, three or four square vertices
+spans at most $0,2,3,5$ labels respectively, including the possible exterior
+link. All these boundaries are at least four. Thus the replacement is plane,
+loopless, quartic, 4-edge-connected and of even order. Apply Guenin.
+
+A colour used once on the square occurs at exactly two adjacent groups of
+exterior ports, hence once at each intended vertex. A colour used twice on the
+square is absent outside at the ports, and a colour unused on the square
+occurs once in each group. The number of doubled colours on the square equals
+the number missing from it. Pair them bijectively. For each such pair of
+colours the exterior has four relevant ends, one per group, all of the same
+colour. A noncrossing pairing of these four joins adjacent groups. Swap on one
+path. Both colours now occur once at each intended vertex. The exchanges use
+disjoint colour pairs, so they do not interfere. This proves the eight-port
+assertion also when an exterior link has no interior vertex.
+
+\emph{Why this exhausts contractions.} In the original drawing there is at
+most one crossing, between two simple support edges. Its multiplicities in the
+labelled graph are one or two, since summing the two degree equalities and
+applying the two-vertex cut gives $x_e\le1$. Each terminal atom is a loopless
+quotient by connected parts of the original labelled graph, as follows by
+composing contractions. Every such part has boundary four. Two labels parallel
+in the original cannot run between distinct parts since the atom is simple.
+
+Within a part, if a crossed support edge can be omitted while keeping the part
+connected, discard that edge there, and contract spanning trees of the parts
+in the now plane drawing. If both crossed edges are internal to the same part,
+simply planarise their mutual crossing inside that part and contract it.
+Otherwise each internal crossed edge still to consider is a bridge of the
+\emph{simple induced part}. If its label multiplicity is $t$ and the part has
+$j$ exits on one side, the two old cut bounds give
+\[
+                      j+t\ge4,\qquad 4-j+t\ge4.
+\]
+Thus $t=2,\ j=2$. It divides the four ports of that part two and two.
+
+Contract spanning trees within all other parts and within each half of such a
+split part, retaining a single drawn arc for the internal doubled connection.
+These contractions are away from the crossing. If neither crossed edge was
+internal, Lemma~\ref{lem:crossing-labels} applies. If one was internal, a thin
+disc around its arc including the two ends and the crossing shows the six
+ports above. If both were internal in different parts, a thin disc around the
+two intersecting arcs and their ends shows precisely the four alternating
+groups of the eight-port case. The cyclic orders follow by tracing the
+boundary of a regular neighbourhood of the planarised cross. All remaining
+exterior arcs are disjoint except at graph vertices. In all cases
+Lemma~\ref{lem:deleted-colouring} gives the certificates.
+Proposition~\ref{prop:assembly} and Lemma~\ref{lem:loads-to-gap} finish the
+proof.
+\end{proof}
+
+\begin{remark}
+The two excluded-minor tests reduce to planar atoms and
+$K_5$. Indeed the clique-sum theorems of Wagner and Hall
+\cite{CE10} give planar pieces and $K_5$ with sums of order at most
+two for $K_{3,3}$-minor-free graphs, and planar pieces and the cubic
+Wagner graph with sums of order at most three for $K_5$-minor-free
+graphs. Edges in the joining cliques may be deleted. An atom stays
+connected after any two vertex deletions. Discarding redundant sums,
+the first case gives a planar atom or $K_5$, and $K_5-w=K_4$
+is three-edge-colourable. In the second case induct on the order
+of the atom. The cubic piece alone cannot contain the atom.
+In a genuine last sum the separator $T$ has size three. No component off $T$
+can be a singleton by simplicity. Each needs six exits and at most twelve are
+available. Thus there are two components $A,B$, exactly six exits each, and no
+edge inside $T$. For $t\in T$ the cut of $A+t$ gives $6+4-2d_A(t)\ge6$, so
+$d_A(t)\le2$, and likewise for $B$. Hence every $t$ sends two edges each way.
+
+Complete $T$ to a triangle separately on the two sides. Each completion is a
+subgraph of the corresponding summand before clique edges were dropped, hence
+still $K_5$-minor-free. Each is simple quartic and an atom. To lift a cut
+place the omitted component with the majority of $T$. Its incidences replace
+the triangle's zero or two crossings by exactly the same number, and
+nonsingleton shores stay nonsingleton. The smaller completions are planar by
+induction. In each, the triangle bounds an empty face on one side since its
+exterior vertex set is connected. Glue along those faces and erase the
+triangle.
+Both exclusions pass from simple support to atoms by contraction.
+Thus these two support classes follow from (T4) and the deletion
+test, with the same colouring input for planar atoms.
+\end{remark}
+
+\subsection{The limit of the deletion test}
+
+\begin{proposition}\label{prop:odd-no-colouring}
+For every odd $k\ge3$ there is an atom of order $3k+36$ in which
+no vertex deletion leaves a four-edge-colourable graph. The family
+starts at order $45$. All these atoms admit good matchings.
+\end{proposition}
+\begin{proof}
+Let $D$ be a simple cubic 3-edge-connected graph. In its line graph $L(D)$,
+vertices are the edges of $D$, with adjacency for a common endpoint. The
+triples at vertices of $D$ give the triangle decomposition and the graph is
+simple quartic. To check the atom condition colour the edges of $D$ according
+to the shores of a line graph cut. Its size is twice the number of vertices
+seeing both colours. Deleting at most two vertices of $D$ leaves a connected
+graph. For one deletion each component would require three exits. For two
+deletions, two components would require that the deleted vertices be
+nonadjacent and each component have three exits. One deleted vertex sends at
+least two links to one of these components, and adding it there gives a cut of
+size at most two, impossible. Thus if at most two vertices see both colours,
+the remaining vertices are all incident only with the same colour by
+connectivity. The other colour can occur only on the edge joining the deleted
+vertices. Thus a proper cut has size at least six.
+
+Identify four colours with the additive group $\F_2^2$. In a
+properly four-edge-coloured line graph take a root vertex $t$ with its
+triangle intact. At each of the three triangle corners sum the two incident
+triangle colours. The three sums are the three different nonzero elements,
+since the three triangle edge colours are distinct. At a corner with all four
+incidences intact and properly coloured, the sum from either of its two
+triangles is identical, since the sum of all four colours is zero. Thus intact
+neighbouring root vertices agree on the colour of their common root edge. This
+gives a proper three-edge-colouring on any intact cubic fragment, allowing the
+three colours on its outgoing stubs to be read at their inner ends. In
+$L(D)-w$ only the two root vertices incident with the root edge $w$ lose their
+triangles. The argument for agreement needs only that the two triangles of the
+common corner are intact.
+
+Use the Petersen graph with outer pentagon $a_i a_{i+1}$, inner pentagram $b_i
+b_{i+2}$ and spokes $a_i b_i$, indices modulo five. It is simple cubic of
+girth five. Indeed each ring is a pentagon, and a short cycle using spokes
+would require two indices consecutive by both step sizes. It is
+3-edge-connected. For smaller shores of at most four vertices the induced
+graph is a forest, and on five vertices it has at most five edges by girth, so
+the degree sum proves the cut bound.
+
+It has no proper three-edge-colouring. A perfect matching uses an odd number
+of spokes. Three spokes would leave two indices adjacent by both step sizes.
+Five leave two odd rings. With just spoke 0, up to rotation, the forced
+further matching edges are $a_1a_2,a_3a_4,b_2b_4,b_1b_3$. The complement
+contains the pentagon $a_0a_1b_1b_4a_4a_0$. In every possible case the
+complement cannot alternate two colours. Delete any Petersen vertex, keeping
+its three stubs. A proper three-edge-colouring of this fragment would use each
+colour on an odd number of its stubs by counting its nine vertices. The three
+colours would extend at the deleted vertex, impossible.
+
+Replace three distinct vertices of a simple cubic 3-edge-connected base graph
+by three disjoint such fragments, joining the old incidences bijectively to
+the stubs. Each replacement preserves simplicity and 3-edge-connectivity. In
+general joining two cubic 3-edge-connected graphs after deleting one vertex
+each has this property. A cut splitting both punctured sides pays at least two
+internal crossings on each, by putting each missing vertex on the side
+minimizing its port crossings (at most one). A cut splitting only one lifts by
+placing the missing vertex with the other graph. Separating the two intact
+sides costs three.
+
+For a base take the prism on two cycles of length $k\ge3$ joined at
+corresponding positions. A cut splitting both rings costs at least four, one
+splitting only one ring pays two there and at least one rung, and separating
+rings costs $k$. After the three replacements the result has $2k+24$ vertices and $3k+36$ edges. Its line
+graph $H$ thus has the parity of $k$. Deleting any line vertex damages at most
+two of the three fragments. The remaining fragment would admit the impossible
+stub colouring above. This excludes four colours at every deletion. For odd
+$k$ this proves the assertion, since the triangle decomposition gives a good
+matching by Proposition~\ref{prop:additional-factors}. Even $k$ likewise gives
+even atoms with no proper four-edge-colouring.
+\end{proof}
+
+Thus the four-colouring test can fail at every possible exceptional
+vertex while the matching test still gives the ratio $10/7$.
+
+\begin{corollary}\label{cor:further-tests}
+In Theorem~\ref{thm:atom-tests} one may also allow, independently
+at each atom, any of the eight shapes of
+Theorem~\ref{thm:near-bipartite-four}, any of the classes of
+Proposition~\ref{prop:additional-factors}, or a proper four-edge-colouring
+after deletion of one vertex. With the finite check of
+Theorem~\ref{thm:twenty} one may further raise the even order in
+\textup{(T5)} to $20$.
+\end{corollary}
+\begin{proof}
+A good matching gives \textup{(T1)} or \textup{(T2)}. For the colouring
+test use Lemma~\ref{lem:deleted-colouring}. All these certificates
+have the common parameters $(4/7,3/28)$, so
+Proposition~\ref{prop:assembly} applies.
+\end{proof}

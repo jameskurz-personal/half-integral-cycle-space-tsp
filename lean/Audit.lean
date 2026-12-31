@@ -4,8 +4,8 @@ import HalfIntegralTSP
 /-!
 # Axiom and Target Audit for `HalfIntegralTSP`
 
-Run `lake build && lake env lean Audit.lean` to verify that all 113 selected
-audited theorems across all 6 modules compile cleanly with zero warnings and
+Run `lake build && lake env lean Audit.lean` to verify that all 160 selected
+audited theorems across all 8 modules compile cleanly with zero warnings and
 depend strictly on standard Lean 4 axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorryAx` and zero custom axioms.
 -/
@@ -134,3 +134,54 @@ depend strictly on standard Lean 4 axioms (`propext`, `Classical.choice`,
 #print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_assembly_half
 #print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_two_parts
 #print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_bundle_merge_pullback
+
+-- Module 7: PlanarEightySevenSixtyFirsts (27 theorems)
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.evenStarSet_basic
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.planeStar_identities
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.planeStar_nonneg
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.mixture_F_identities
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.mixture_F_feasible_and_root_dominance
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.planar_87_61_parameters
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.edmonds_triangle_cut_uniqueness
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.nonconstTriple_triangle_stats
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.diamond_edge_mark_joint_law
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.light_charge_mean_Z_E
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.heavyBudget_eta_form
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.paired_complement_heavy_charge_le_B
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.first_merger_gain
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.second_merger_gain
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.second_merger_cases
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.heavyBudget_ge_six
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.order_three_all_bounds
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.uniformHeavyTerm_le
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.lambda_27_61_coefficient_domination
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.planar_87_61_full_assembly
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_rootedExcess_closed_form
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_fullExcess_eq_rooted_add
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_rooted_ceiling
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_explicit_failures
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_full_test_threshold
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_analytic_U_ceiling
+#print axioms HalfIntegralTSP.PlanarEightySevenSixtyFirsts.octahedron_four_thirds_and_planar_hierarchy
+
+-- Module 8: GlobalCornerTransferAndOrder20 (20 theorems)
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.square_opposite_pair_penalty_bound
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.ordinary_pair_quadratic_bound
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.corner_transfer_quadratic_ineq
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.corner_transfer_penalty_bound
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.circuitType_parameter_identities
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.Fpair_ge_midpoint_sub_loss
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.table_nine_all_six_rows
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.table_nine_credit_adjusted_floor
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.law_L_star_S_eight_thirteenths
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.proposition_one_rank_bound
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.global_677_468_mixture_and_combination
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.fixed_flow_dilution_floor
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.K4_four_cut_exclusion
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_block_arithmetic
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_three_vertex_bridge_criterion
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_shore_census_counts
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.near_bipartite_four_edge_counts
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.near_bipartite_bridge_shore_equation
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.allMasks8_iff
+#print axioms HalfIntegralTSP.GlobalCornerTransferAndOrder20.near_bipartite_eight_of_eleven_shapes

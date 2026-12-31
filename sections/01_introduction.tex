@@ -31,10 +31,11 @@ $\frac{10}7$ there~\cite{JKW26}, and $\frac43$ for points with short trail decom
 Bhattacharjee~\cite{Bha26}. Haddadan and Newman~\cite{HN23} glued
 distributions of tours across tight cuts. For points whose only tight cuts are the
 degree cuts, Wu and Peng~\cite{WP26} proved $\frac{5841}{4000}$, and $\frac{13}9$
-when the support is bipartite, and the companion paper~\cite[Theorem~1.2]{Kur26Cubic} proved
+when the support is bipartite, and the companion paper~\cite[Theorem~1.2]{Kur26Cubic} (whose second version
+also gives a complete Lean~4 formalization of its main theorem) proved
 $\frac{11}8-\frac5{8n}$ for $n\ge5$ with a uniformly random even subgraph. In a separate
 preprint~\cite{Kur26Half} the author gives a rounding of every half-integral point
-with factor below $1.45725$.
+with factor below $1.457122$.
 
 \subsection{The method}\label{subsec:intro-method}
 
@@ -78,6 +79,12 @@ The main work is a discharging argument showing that this mixture can be complet
 at cost $\frac3{28}$ per label inside every atom, which gives the ratio
 $1+4\cdot\frac3{28}=\frac{10}7$.
 
+On planar supports the symmetric law can be given up. A plane drawing singles out one
+of the three pairings at each vertex, the one that joins opposite labels, and splitting
+along four-edge cuts preserves the cyclic order. The star law may therefore treat this
+pairing differently from the other two and still be the same on both sides of every
+cut. Section~\ref{sec:plane-couplings} uses this freedom to pass below $\frac{10}7$.
+
 \subsection{Main results}\label{subsec:intro-results}
 
 Splitting $H$ repeatedly along four-edge cuts with at least two vertices on each
@@ -109,7 +116,8 @@ There is no restriction on the number of pieces, the depth of the decomposition,
 the joins between atoms, or the six-edge cuts inside an atom, and different atoms
 may use different laws. The point $x$ need not be a vertex of $\mathrm{SEP}(n)$ or
 an optimal solution. Part (a) for planar atoms uses Guenin's edge-colouring
-theorem, whose proof is an unpublished manuscript~\cite{Gue05}. Part (b) connects
+theorem, whose proof is an unpublished manuscript~\cite{Gue05}. For points with planar
+support Theorem~\ref{thm:intro-planar} gives a smaller factor without it. Part (b) connects
 the theorem with the matching conjecture of~\cite{Kur26Cubic}, which asserts that every atom of even order has a perfect
 matching whose complement is $3$-edge-connected. The square $C_7^2$ has no
 pair-uniform factor law, but a law of its own
@@ -118,8 +126,8 @@ entropy algorithm on cycle-cut instances~\cite{JKW26}, where $\frac43$ was alrea
 known~\cite{JKW25}; here the decomposition may contain atoms of all the types above.
 
 The hypothesis is not universal. An atom is \emph{apex-over-bipartite} if deleting
-some vertex leaves a bipartite graph. Such atoms of odd order exist in every order
-$4h+1$ with $h\ge4$ even, the smallest has nine vertices, and none of them has a
+some vertex leaves a bipartite graph. Such atoms of odd order exist in order nine
+and in every order $4h+1$ with $h\ge4$ even, and none of them has a
 pair-uniform factor law: a parity identity
 (Theorem~\ref{thm:apex}) shows that every symmetric star law $S(\zeta)$ on such an
 atom of order $n$ has $\zeta\le\frac{2n-2}{3n-2}$. For $C_7^2$ the largest
@@ -143,6 +151,15 @@ The joins between atoms are again unrestricted. The value $\frac75$ also occurs 
 unweighted graph metrics, by Seb\H{o} and Vygen~\cite{SV14}; here the metric is
 arbitrary and the assumption is on $x$.
 
+For bipartite pieces in which every cut with at least $k$ vertices on each side has at
+least $2k+2$ edges, $1\le k\le4$, joined along four-edge cuts to any depth,
+Roberts~\cite{Rob26} gives a Lean proof of a mean load of at most $\frac{799}{1200}$ per
+edge, which is the ratio $\frac{799}{600}\approx1.3317$ and is better than both
+constants of Theorem~\ref{thm:intro-bipartite} on these graphs.
+Theorem~\ref{thm:intro-bipartite} also covers bipartite atoms with four-cycles, or with
+six-edge cuts that have at least three vertices on each side, which these conditions
+exclude.
+
 Our constructions are \emph{rooted}: every piece is completed so that it stays
 connected after its root is removed, which is what allows gluing to any depth. The
 ratio $\frac{10}7$ is the limit of rooted constructions with one symmetric star law,
@@ -161,8 +178,9 @@ of $A\cup D$ that are not at $r$ join the other two vertices.
 \end{theorem}
 
 Theorem~\ref{thm:intro-main} attains this floor, and
-Theorem~\ref{thm:intro-bipartite} passes it by using laws that are not symmetric at
-the joins. The floor concerns this way of gluing, not the integrality gap.
+Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-planar} pass it by using laws that
+are not symmetric at the joins. The floor concerns this way of gluing, not the
+integrality gap.
 
 Finally we determine how far the uniform law itself goes. A \emph{bundle} is a pair
 of labels, two bundles are equivalent if their symmetric difference is a cut, and a
@@ -211,27 +229,62 @@ is exceptional at one vertex of each atom and corrects the uniform law at the
 same vertex. This covers many more atoms.
 
 \begin{theorem}\label{thm:intro-tests}
-The conclusion of Theorem~\ref{thm:intro-main} holds whenever every atom of the
-decomposition satisfies the hypothesis of that theorem, or is planar, or is
-apex-over-bipartite, or has even order at most $18$ or odd order at most $11$, or
-has odd order and a vertex $w$ such that $H-w$ has a perfect matching $M$ for
-which $H-M$ has no bridge. Different atoms may satisfy different conditions.
+The conclusion of Theorem~\ref{thm:intro-main} holds whenever every atom $H$ of the
+decomposition satisfies the hypothesis of that theorem or at least one of the
+following conditions.
+\begin{enumerate}
+\item[(a)] $H$ can be drawn in the plane with at most one crossing.
+\item[(b)] $H$ is apex-over-bipartite.
+\item[(c)] $H$ has odd order and a vertex $w$ such that $H-w$ has a perfect matching
+$M$ for which $H-M$ has no bridge.
+\item[(d)] The edges of $H$ split into triangles, or into a Hamilton cycle and a
+$2$-factor with at most one odd circuit, or $H$ is a Cayley graph of a finite abelian
+group, or a Cartesian product of two graphs with at least two vertices each.
+\item[(e)] $H$ has even order $n$ and an independent set $Y$ of size $\frac n2-1$, and
+the four edges with no end in $Y$ do not form a graph isomorphic to
+$P_4\sqcup K_2$, $P_3\sqcup 2K_2$ or $4K_2$.
+\item[(f)] $H$ has even order at most $20$ or odd order at most $13$.
+\end{enumerate}
+Different atoms may satisfy different conditions. The conclusion also holds whenever
+the support of $x$ can be drawn in the plane with at most one crossing.
 \end{theorem}
 
-In particular the ratio $\frac{10}7$ holds at every half-integral point on at most
-twelve vertices, since no atom of the decomposition has more vertices than
-$H(x)$. The proof for small orders is by hand (Appendix~\ref{sec:small-orders}).
+In particular the ratio $\frac{10}7$ holds unconditionally by hand at every
+half-integral point on at most fourteen vertices, since no atom of the decomposition has
+more vertices than $H(x)$, and even orders at most $18$ together with odd orders at most
+$13$ are proved entirely by hand (Appendix~\ref{sec:small-orders}), independently of
+order $20$. Condition (a) and the last statement use Guenin's theorem~\cite{Gue05}, which
+builds on the four-colour theorem~\cite{RSST97}; the other conditions use neither. In
+(e) eight of the eleven possible configurations of the four edges are covered, at every
+order. Condition (c) cannot be replaced by a colouring condition: there are arbitrarily
+large atoms of odd order, the smallest in our construction with $45$ vertices, in which
+the deletion of any vertex leaves a graph that is not $4$-edge-colourable.
+
+The proof of (f) uses no computation for even orders at most $18$ and for all odd orders
+at most $13$ (Appendix~\ref{sec:small-orders}). Order $20$ is different in kind. A hand
+argument reduces it to $88$ configurations, whose list was generated by computer. A count
+of cut edges excludes $62$ of them, and an exhaustive computer check, carried out by two
+independent programs archived in \texttt{verifiers/order20\_condition\_e/}, excludes the
+other $26$. No other proof in this paper depends on a computation.
 
 \begin{theorem}\label{thm:intro-planar}
 Every half-integral point $x\in\mathrm{SEP}(n)$ with planar support admits a
-random tour $W$ with $\mathbb{E}W_e\le\frac{10}7x_e$ for every edge $e$.
+random tour $W$ with $\mathbb{E}W_e\le\frac{87}{61}x_e$ for every edge $e$, where
+$\frac{87}{61}=\frac{10}7-\frac1{427}$.
 \end{theorem}
 
-This uses the theorem of Guenin~\cite{Gue05} that planar $4$-regular multigraphs
-whose odd cuts have at least four edges are $4$-edge-colourable. It is a statement
-about the relaxation, and is not implied by the approximation scheme for shortest
-path metrics of planar graphs~\cite{Kle08}, which compares with an optimal tour;
-see Section~\ref{subsec:planar}.
+The proof is in Section~\ref{sec:plane-couplings}. On each plane atom it mixes the
+uniform law with a law obtained from two independent random cuts. The one matching
+theorem it needs is Edmonds' description of the perfect matching
+polytope~\cite{Edm65}. It uses neither Guenin's theorem nor the four-colour theorem,
+which an argument through $4$-edge-colourings and Theorem~\ref{thm:intro-tests}(a) would
+require for the weaker factor $\frac{10}7$. With arbitrary cut laws of this kind the
+method cannot give a factor below $\frac{17}{12}$. Whether cut laws chosen to suit the
+atom give $\frac43$ for planar supports is open.
+
+Theorem~\ref{thm:intro-planar} is a statement about the relaxation. It is not implied by
+the approximation scheme for shortest path metrics of planar graphs~\cite{Kle08}, which
+compares with an optimal tour; see Section~\ref{subsec:planar}.
 
 The next result connects the ratio $\frac{10}7$ at \emph{all} half-integral points
 with a question about perfect matchings.
@@ -247,8 +300,10 @@ which the complement is required to be $3$-edge-connected.
 The point $x$ need not minimize any metric cost. For half-integral points that do
 minimize a metric cost and have only degree cuts tight, the matching conjecture
 gives $\frac43$~\cite[Proposition~1.6]{Kur26Cubic}. The hypothesis of
-Theorem~\ref{thm:intro-matching} is open; by Theorem~\ref{thm:small-orders} it
-holds for all atoms of even order at most $18$. Two further results need no
+Theorem~\ref{thm:intro-matching}, called Condition $E$ in
+Section~\ref{sec:further-tests}, is open; by Theorem~\ref{thm:small-orders} it
+holds for all atoms of even order at most $18$, and by Theorem~\ref{thm:twenty}
+also for order $20$. Two further results need no
 hypothesis on the atoms. \emph{Flat instances with cubic skeleton} are defined in
 Section~\ref{sec:uniform-excess}: there the necklaces are simple paths of doubled
 edges that join arbitrary connected hubs in the pattern of a cubic graph.
@@ -261,14 +316,17 @@ edge $e$. The number and the lengths of the necklaces are arbitrary.
 
 \begin{theorem}\label{thm:intro-global}
 Every half-integral point $x\in\mathrm{SEP}(n)$ admits a random tour $W$ with
-$\mathbb{E}W_e\le\frac{1041}{719}\,x_e$ for every edge $e$, where
-$\frac{1041}{719}<1.4479$.
+$\mathbb{E}W_e\le\frac{677}{468}\,x_e$ for every edge $e$, where
+$\frac{677}{468}<1.4466$.
 \end{theorem}
 
-Theorem~\ref{thm:intro-global} improves the bounds $1.49776$ of~\cite{KT25} and
-$1.45725$ of~\cite{Kur26Half}. Its proof replaces the pair-uniform factor law by a
-weaker law that exists on every atom, and bounds the number of its components by a
-rank argument (Appendix~\ref{sec:weighted-rank}).
+Theorem~\ref{thm:intro-global} improves the bounds $1.49776$ of~\cite{KT25},
+$1.457122$ of~\cite{Kur26Half}, and $\frac{1041}{719}<1.4479$ of the first version of
+this paper. Its proof replaces the pair-uniform factor law by a weaker law that exists
+on every atom, and bounds the number of its components by a rank argument that also
+accounts for the corners of circuits (Appendix~\ref{sec:weighted-rank}). The same
+appendix gives a family of atoms on which a related method, based on one fixed
+nowhere-zero four-flow, cannot reach $\frac{10}7$.
 
 \subsection{Organization}\label{subsec:intro-organization}
 
@@ -285,80 +343,108 @@ Theorem~\ref{thm:intro-floor} (Theorem~\ref{thm:symmetric-floor}).
 Section~\ref{sec:uniform-excess} proves Theorem~\ref{thm:intro-uniform}
 (Theorems~\ref{thm:reduced-uniform} and~\ref{thm:flat-uniform}) and
 Theorem~\ref{thm:intro-flat} (Theorem~\ref{thm:flat-cubic}).
-Section~\ref{sec:atom-tests} proves Theorems~\ref{thm:intro-tests},
-\ref{thm:intro-planar}, \ref{thm:intro-matching} and~\ref{thm:intro-global}
-(Theorems~\ref{thm:atom-tests}, \ref{thm:planar}, \ref{thm:matching-conditional}
-and~\ref{thm:unrestricted}) and lists open questions.
+Section~\ref{sec:atom-tests} proves Theorem~\ref{thm:intro-tests}
+(Theorem~\ref{thm:atom-tests}, together with Section~\ref{sec:further-tests}) and
+Theorem~\ref{thm:intro-matching} (Theorem~\ref{thm:matching-conditional}) and lists open
+questions. Section~\ref{sec:plane-couplings} proves Theorem~\ref{thm:intro-planar}
+(Theorem~\ref{thm:plane-improved}). Section~\ref{sec:further-tests} treats the
+nonplanar classes and order $20$.
 Appendix~\ref{sec:technical-appendix} collects certificates and auxiliary
-estimates, Appendix~\ref{sec:weighted-rank} contains the atom estimate for
-Theorem~\ref{thm:intro-global}, and Appendix~\ref{sec:small-orders} treats atoms of
-small order.
+estimates, Appendix~\ref{sec:weighted-rank} proves Theorem~\ref{thm:intro-global}
+(Theorem~\ref{thm:global-improved}), and Appendix~\ref{sec:small-orders} treats atoms of
+even order at most $18$ and odd order at most $13$.
 
 \subsection{Use of AI systems and verification}\label{subsec:intro-ai}
 
 James Kurz chose the problem and its subgoals, directed and coordinated the work,
 and decided which results to present. Under the author's direction, AI systems
 developed most of the mathematical arguments and drafted the text. AI systems are not
-authors, and the author takes full responsibility for the content.
+authors, and the author takes full responsibility for the content. No human referee
+has read the manuscript.
 
-An OpenAI model produced the discharging argument behind
-Theorems~\ref{thm:intro-main} and~\ref{thm:quotient}, the tree expansion of
-Lemma~\ref{lem:tree-expansion}, the uniform baseline of
-Proposition~\ref{prop:baseline}, Theorems~\ref{thm:intro-bipartite}
-and~\ref{thm:intro-floor}, and Theorem~\ref{thm:intro-uniform}(a),(b) with its
-extremal family and the bound $\frac{37}{384}$ in part (c). It also produced the
-exceptional-star correction, the reduction to bridgeless complements in
-Theorem~\ref{thm:intro-matching}, the results on small orders, and
-Theorems~\ref{thm:intro-flat} and~\ref{thm:intro-global}. An Anthropic (Claude)
-model found the law on $C_7^2$ in Proposition~\ref{prop:c72}, the value
+Models from three families were used: OpenAI, Anthropic (Claude) and Google (Gemini).
+Table~\ref{tab:provenance} records which family produced each main argument and which
+families other than that one read its proof. A reading by a model of the same family is
+not counted. In Theorem~\ref{thm:intro-main} the law on $C_7^2$, and in
+Theorem~\ref{thm:intro-uniform} the bound $\frac3{32}$, are due to Anthropic models and
+the rest to OpenAI models. For the finite check at order $20$, the Anthropic model wrote
+and ran a second program.
+
+\begin{table}[htbp]
+\centering
+\caption{Origin and checking of the main results.}\label{tab:provenance}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Produced by & Read by other families \\
+\midrule
+Theorem~\ref{thm:intro-main} & OpenAI, Anthropic & Anthropic, Google \\
+Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-floor} & OpenAI & one family \\
+Theorem~\ref{thm:intro-uniform} & OpenAI, Anthropic & Anthropic, Google \\
+Theorem~\ref{thm:intro-tests}(a), (d), and the last statement & OpenAI & Anthropic \\
+Theorem~\ref{thm:intro-tests}(b), (c) & OpenAI & at least one family \\
+Theorem~\ref{thm:intro-tests}(e) & Anthropic & Google \\
+Theorem~\ref{thm:intro-tests}(f), even $\le18$ and odd $\le11$ & OpenAI & Anthropic, Google \\
+Theorem~\ref{thm:intro-tests}(f), odd order $13$ (hand proof) & Anthropic & none (exhaustively checked) \\
+Theorem~\ref{thm:intro-tests}(f), order $20$, hand reduction & OpenAI, Anthropic & Google \\
+Theorem~\ref{thm:intro-tests}(f), order $20$, finite check & Google & Anthropic \\
+Theorem~\ref{thm:intro-planar}, estimates & OpenAI & Anthropic, Google \\
+Theorem~\ref{thm:intro-planar}, cut law from~\cite{Edm65} & Anthropic & Google \\
+Theorem~\ref{thm:intro-matching} & OpenAI & at least one family \\
+Theorem~\ref{thm:intro-flat} & OpenAI & Anthropic, Google \\
+Theorem~\ref{thm:intro-global} & OpenAI & Anthropic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several results were read by only one other family, as the table shows. Three entries
+need further comment. The hand proof for odd order $13$ in
+Appendix~\ref{sec:small-orders} has not yet been read by another model family, though an
+independent Google program verified the conclusion across all $9{,}722$ atoms of order
+$13$ at every vertex. Theorem~\ref{thm:intro-global} has been read by one other family,
+whereas the weaker bound $\frac{1041}{719}$ of the first version had been read by models
+from all three families. The order $20$ case of Theorem~\ref{thm:intro-tests}(f) rests in
+part on computer programs, as explained after that theorem.
+
+Some smaller contributions are not in the table. An Anthropic model found the value
 $\zeta_{\max}(C_7^2)=\frac{32}{49}$, the law on the second atom of order seven, the
-bound $\frac3{32}$ in Theorem~\ref{thm:intro-uniform}(c), the connection with
-the matching conjecture of~\cite{Kur26Cubic}, and Proposition~\ref{prop:sparse-joins}.
-Theorem~\ref{thm:intro-planar} was proved independently by OpenAI and
-Anthropic/Claude models. The parity bound of Theorem~\ref{thm:apex} was found
-independently by OpenAI and Google/Gemini models. The range
-$\frac{13}{21}\le\zeta\le\frac23$ in Theorem~\ref{thm:curve} was determined
-independently by Anthropic/Claude and Google/Gemini models. An Anthropic/Claude
-model drafted Sections~1 to~3 from these sources and, in doing so, wrote the short
-arguments for line graphs and squares of cycles (Lemmas~\ref{lem:line-graphs}
-and~\ref{lem:squares}) and for the examples in
-Proposition~\ref{prop:apex-examples}.
+connection with the matching conjecture of~\cite{Kur26Cubic}, and
+Proposition~\ref{prop:sparse-joins}, and wrote the short arguments for line graphs,
+squares of cycles and the examples in Proposition~\ref{prop:apex-examples}. Those short
+arguments have been checked only within one family. The parity bound of
+Theorem~\ref{thm:apex} was found independently by OpenAI and Google models, and the
+range $\frac{13}{21}\le\zeta\le\frac23$ in Theorem~\ref{thm:curve} independently by
+Anthropic and Google models. Many of the readings were made on longer working
+manuscripts, from which the text here was condensed. An OpenAI model wrote the text of
+Section~\ref{sec:plane-couplings}, Section~\ref{sec:further-tests} and
+Appendix~\ref{sec:weighted-rank} in this version, and an Anthropic model wrote this
+introduction and the odd order-$13$ proof in Appendix~\ref{sec:small-orders}.
 
-Theorem~\ref{thm:intro-main} was checked line by line by models from both of the
-families that did not produce it. Both also checked Theorem~\ref{thm:quotient} at
-$\zeta=\frac23$ and $\zeta=\frac{19}{29}$ and the constraints behind
-Theorem~\ref{thm:curve} over $[\frac{13}{21},\frac23]$; the uniform write-up for
-general $\zeta$ given here was checked by a further Anthropic/Claude model.
-Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-floor} were checked by a model
-from one family other than the one that produced them. The short
-arguments written during drafting have so far been checked only within one family.
+An accompanying Lean~4 library in the directory \texttt{lean/} (Lean~4.37.0 with
+Mathlib~\texttt{v4.37.0}, $6{,}910$ lines across eight modules plus root and audit files,
+$160$ audited theorems in \texttt{Audit.lean}, standard axioms only, zero \texttt{sorry})
+verifies selected components across all main sections. The six modules from version~1
+cover the parity identity and the bound of Theorem~\ref{thm:apex}, the rational coupling
+curves and star-law identities, the one-star correction of Lemma~\ref{lem:one-star} and
+split-cut estimates for planar atoms, the finite counts and closed forms in
+\eqref{eq:square-chain-exact}, and conditional arithmetic and tree-selection components
+for Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-flat}. Two new modules for
+version~2 cover: (i) \texttt{PlanarEightySevenSixtyFirsts}, formalizing the plane star
+law, the triangle-cut uniqueness and $36$-outcome diamond-edge law of $Z_E$, heavy charge
+and merger bounds, the $\lambda=\frac{27}{61}$ assembly to $\frac{87}{61}=\frac{10}7-\frac1{427}$,
+and the $T_p$ ceilings ($\frac{17}{12}$, $\frac{612}{431}$, $\frac{64}{45}$); and
+(ii) \texttt{GlobalCornerTransferAndOrder20}, formalizing the local quadratic
+corner-transfer inequality \eqref{eq:corner-quadratic}, all six rows of
+\eqref{eq:corner-table}, the $\frac{677}{468}$ mixture combination, the fixed-flow
+$\frac{35}{24}$ dilution floor, the order-$20$ block arithmetic and $88=62+26$ census,
+and an exhaustive kernel-checked verification of the eight covered shapes of
+Theorem~\ref{thm:near-bipartite-four}. None of the end-to-end tour theorems, graph
+discharging proofs, Guenin's theorem, small-order matching inductions, or finite
+order-$20$ checks is formalized in Lean.
 
-Theorems~\ref{thm:intro-planar} and~\ref{thm:intro-global} were checked by models
-from all three families. The remaining parts of Theorem~\ref{thm:intro-tests},
-Theorems~\ref{thm:intro-matching}, \ref{thm:small-orders} and~\ref{thm:intro-flat},
-and Proposition~\ref{prop:sparse-joins} were checked by a model from at least one
-family other than the one that produced them. Many of these initial checks were made
-on longer working manuscripts, from which the text here was condensed.
-Theorem~\ref{thm:intro-uniform} (including the upper bound $\frac{13}{128}$ and its
-supporting Appendix~\ref{sec:technical-appendix} lemmas), together with
-Theorem~\ref{thm:intro-flat} and Appendix~\ref{sec:weighted-rank}, was read line by
-line by an Anthropic/Claude model during assembly and independently refereed in the
-condensed text by a Google/Gemini model; an exact computation also confirmed the
-values for the graphs in part~(b). An Anthropic/Claude model condensed the proofs in
-Section~\ref{sec:atom-tests} and Appendix~\ref{sec:small-orders}, and the condensed
-proofs in Section~\ref{sec:atom-tests}, Appendix~\ref{sec:small-orders}, and
-Section~\ref{subsec:square-chain} received an additional independent cold review by
-an OpenAI model.
-
-No human referee has read the manuscript. An accompanying Lean~4 library in the
-directory \texttt{lean/} verifies selected components: the parity identity and the
-bound of Theorem~\ref{thm:apex}, the numerical identities behind the ratios stated
-above, the star laws of Lemma~\ref{lem:one-star}, the cut conditions used for planar
-atoms, the values in \eqref{eq:square-chain-exact}, and parts of the arguments for
-Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-flat}. None of the theorems on
-tours has been formalized in full. No proof
-uses a computation. The computed values for the graphs in
-Theorem~\ref{thm:intro-uniform}(b), the sharpness observation after
-Theorem~\ref{thm:apex}, and the search over small atoms mentioned in
-Section~\ref{subsec:matching-reduction} are labelled as computational and are not
-used.
+Apart from order $20$ in Theorem~\ref{thm:intro-tests}(f), no proof uses a computation.
+The computed values for the graphs in Theorem~\ref{thm:intro-uniform}(b), the sharpness
+observation after Theorem~\ref{thm:apex}, the exhaustive odd-order-$13$ check noted in
+Appendix~\ref{sec:small-orders}, the cut-polytope linear-programming computations in
+Section~\ref{subsec:questions}, and the search over small atoms mentioned in
+Section~\ref{subsec:matching-reduction} are labelled as computational and are not used.

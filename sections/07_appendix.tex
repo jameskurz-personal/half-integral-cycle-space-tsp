@@ -179,23 +179,56 @@ only when the two terminal components induce the indicated pairing.
 No enumeration of
 larger atoms enters these certificates.
 
-\section{The atom estimate for the unrestricted bound}\label{sec:weighted-rank}
+\section{The unrestricted bound and a fixed-flow obstruction}\label{sec:weighted-rank}
 
-Fix a simple atom $H$ and a root. As in the proof of
-Theorem~\ref{thm:unrestricted}, an inner partition has $k+1$ parts,
-of which $t$ are heavy and $s=k+1-t$ are singletons. There are
-$2k+b$ inner crossing labels, and $G_Y=k-2\mathbb E_Y(c-1)$.
-The following estimate uses the same law for every partition.
-We first choose two factors, then randomize the edge choices along
-their circuits. The last step bounds the rank of the selected labels
-after projection onto the inner partition.
-\begin{lemma}\label{lem:rank-input}
-There is a complement-invariant even law $L$ with stars $S(8/13)$
-such that
+\begin{theorem}\label{thm:global-improved}
+Every loopless quartic $4$-edge-connected multigraph of order at least
+three has a random tour of load at most $677/936$ on each label. Thus
+every half-integral point $x\in\sep(n)$ admits a random tour with
 \[
-                 1.3G_L\ge .603k+.45-.52t-.023b .
+             \E W_e\le\frac{677}{468}x_e\qquad\text{for every }e,
+ \qquad \frac{677}{468}<\frac{1041}{719}.
 \]
+\end{theorem}
+
+Fix an atom $H$ and a root. An inner partition is a connected partition
+off the root into $k+1\ge2$ parts. Write $t$ for the number of heavy
+parts and $s=k+1-t$ for the number of inner lights. Adjoining the root
+as a singleton gives the full quotient. With $m_P=2k+b$ inner crossing
+labels, summing the full degrees gives
+\[
+            \sum_{\text{heavy }v}d_v=4t+2b,\qquad b\ge t .
+\]
+For a law $Y$ set $D_Y^{\rm in}=\E_Y(c_P-1)$ and $G_Y=k-2D_Y^{\rm in}$.
+The rooted inequality \eqref{eq:rooted} with budget $(1-z)/4$ reads
+\begin{equation}\label{eq:rank-target}
+                    G_Y\ge zk-(1-z)b/2 .
+\end{equation}
+For $k\ge2$, Lemma~\ref{lem:root-deletion} and
+Corollary~\ref{cor:uniform-quotient}, with $u_d\le(d-1)/32$, give
+\begin{equation}\label{eq:rank-uniform}
+ G_U\ge k+\tfrac58-\tfrac38(s+1)-\tfrac1{16}(3t+2b)
+       =\tfrac58 k-\tfrac18-\tfrac18 b+\tfrac3{16}t .
+\end{equation}
+We use the following estimate for the other part of the mixture.
+Terminating decimals throughout this appendix denote exact rationals.
+
+\begin{lemma}\label{lem:rank-input}
+There is a complement-invariant even law $L$ with star law $S(8/13)$
+at every vertex such that for every inner partition
+\begin{equation}\label{eq:rank-improved}
+                1.3G_L\ge .6115k+.4-.55t-.05b .
+\end{equation}
 \end{lemma}
+
+We use a balanced colouring, a random even set $Z$ on its circuits
+and a fair choice $B_0$ of either entire factor. The letter $Z$ is
+local to this appendix. Of the weight $.3$ on $B_0$, we use $.226$
+in a weighted rank bound and the remaining $.074$ to count circuits.
+We charge a deficit on opposite edges of an intact square to
+its four corners. This lets us retain the larger disagreement
+coefficient on short circuits without imposing any independence
+between labels on one circuit.
 
 \subsection{Choosing two factors}
 
@@ -491,10 +524,18 @@ absolute difference of their conditional marginals and
 links are all selected with probability at least $1-3/5=2/5$, forcing
 disagreement. This also treats length five using the longer arc.
 
+In particular the disjoint-pair bounds are $.2$ through length nine,
+$.4$ at length five and at least $.164$ thereafter. The law $Z$
+alone has no symmetric star law. The probabilities of a specified
+pair in the like-colour pairing and in the two transverse pairings
+are $a_1=1/20$ and $a_2=a_3=1/5$, respectively. Indeed the odd-block
+probabilities are $.8,.5,.5$. The factor term makes these odd-block
+probabilities equal in $L$, as required for assembly.
+
 \subsection{Rank and disagreement}
 
 \begin{proof}[Proof of Lemma~\ref{lem:rank-input}]
-Any partition of the inner quotient into $j$ groups has at least
+Any partition of the inner quotient into $j\ge2$ groups has at least
 $2(j-1)$ crossing labels by summing the $j$ four-cut bounds and
 discarding the four root incidences. Thus the inner quotient contains
 two edge-disjoint spanning trees. Here is a direct proof. Choose two
@@ -545,165 +586,446 @@ of ranks of $M,I-M$, and the endpoints contribute once. Therefore
 The equality uses $K^2=K$. Hence $G_Y$ dominates the sum over unordered
 pairs of $q_{il}$ times their disagreement probability.
 
-Apply this bound with the same matrix to $Z+.197B_0$, reserving
-$.103B_0$ for a direct count. Subtract $.2$ per unit of mass, giving
-$.2k$ since $|F|=2k$. The remaining coefficients are bounded below as
-follows. Incidence and circuits refer to the original atom.
-\[
-\begin{array}{l|r}
- \text{pair}&\text{coefficient}\\ \hline
- \text{incident, same colour}&u=.6\\
- \text{incident, different colours}&v'=.497\\
- \text{disjoint, same circuit of length }j&-\epsilon_j\\
- \text{disjoint, different circuits of one colour}&.3\\
- \text{disjoint, different colours}&.497
-\end{array}
-\]
-Let $D$ be the sum of $q_{il}$ over pairs in the last two rows.
-At each inner singleton $v$ let $I_v$ consist of its
-incidences retained in $F$ and put
-\[
- H_v=\sum_{\{i,l\}\subseteq I_v}w_{il}q_{il},\qquad
- C_*=\frac{2uv'}{2u+v'}=\frac{.5964}{1.697}>.35144 ,
-\]
-where $w_{il}$ is the appropriate first or second row. Simplicity
-prevents double counting. Orient locally so the scaled incidence row
-is nonnegative, changing matrix signs accordingly. Normalize this
-row and pass to a further subsequence, simultaneously at all inner
-singletons. The removed row is recovered by minus the sum of the others.
-The resulting unit vector $x$ lies in the range of $K$, supported on
-$I_v$. Thus the negative $T$ of the locally oriented block of $Q$
-has $Tx=x$. Pad missing entries by zeros, ordering the red pair first.
+Use this same matrix for $Z$ and $B_0$. There are $b$ inner crossing
+labels outside $F$. Call a monochromatic circuit \emph{intact} if all
+its vertices are inner lights and all its labels belong to $F$.
 
-Set $p=x_1^2+x_2^2$, $d_R=x_1^2-x_2^2$, $d_B=x_3^2-x_4^2$.
-Using $2\sum_{i<l}T_{il}x_ix_l=1$ and expanding squares gives
-\begin{align}
- H_v-C_*={}&\sum_{i<l}w_{il}
-        \left(T_{il}-\frac{2C_*x_ix_l}{w_{il}}\right)^2
-         +\frac{C_*^2}{u}(d_R^2+d_B^2)\notag\\
- &+4C_*^2\left(\frac1{v'}-\frac1{2u}\right)(p-1/2)^2.
- \label{eq:rank-squares}
-\end{align}
-Let $\Delta_v=H_v-.35144$ and let $E$ be $\sum_v\Delta_v$ plus
-the weighted mass of incident pairs outside these lists. All these
-terms are nonnegative. The total mass of incident pairs is at most
-$(.35144s+E)/.497\le .708s+2.02E$.
+\subsubsection*{Transfers at a corner}
+For an inner light $v$ let $I_v$ be its retained incidences in $F$.
+Orient these columns locally with positive incidence there, and set
+$T=-Q[I_v,I_v]$ in these signs. Pad to four positions by zeros. Normalize the
+scaled incidence row there (minus the sum of the others if deleted), pad by
+zeros and pass to a common convergent subsequence at all inner lights. Its
+limit $x$ is fixed on the retained positions by the principal block of $K$,
+since the unpadded row extended by zero belongs to the range of $K(y)$. It is
+a nonnegative unit vector and $Tx=x$. For two different retained incidences
+$i,j$, define
+\[
+      r_{ij}=\lim_y 2K(y)_{ij}\,\frac{x_i(y)}{x_j(y)}
+\]
+using local signs and the normalized rows before passage to the limit. These
+limits exist along a further subsequence and lie in $[0,1]$. To see this,
+inject one unit at the common endpoint and withdraw it at the other end of
+$j$, giving label $l$ conductance $e^{y_l}$. The grounded potential vector is
+the inverse reduced weighted Laplacian applied to the oriented incidence
+column of $j$. Every other vertex has the weighted average potential of its
+neighbours. A maximum must occur at the source by propagation through the
+connected graph and the negative injection at the sink. Thus all currents out
+of the source are nonnegative. The current on $i$ is $K(y)_{ij}x_i(y)/x_j(y)$,
+by matrix multiplication, and the current on $j$ is $K(y)_{jj}$. The sum of
+the doubled currents other than on $j$ tends to one. This argument works also
+if the grounded row was at the source or sink, by shifting potentials. In
+particular $T_{ij}\ge0$ and
+\[
+      r_{ij}r_{ji}=T_{ij}^2,\qquad
+      r_{ij}x_j^2=r_{ji}x_i^2=T_{ij}x_i x_j .
+\]
+If $p=x_i^2+x_j^2>0$ then $r_{ij}=2w x_i^2/p,\ r_{ji}=2w x_j^2/p$ for
+$w=(r_{ij}+r_{ji})/2$.
 
-For circuit length $j$ put $h_j=1/\min(j,14)$. Let $A$ be the sum
-of $1/4-h_j$ over all light vertices of the full quotient, including
-the root, and both colours, using the circuit length of that colour
-at that vertex. Let $N$ count these vertex-colour incidences with
-$j\ge5$. By row sums the negative row of the table costs at most
-$\sum_{i\in F}\epsilon_{j(i)}/2$, where $j(i)$ is the circuit length
-of $i$. Split each debit equally between its ends. At a heavy this
-costs at most $3/340<.009$ per incidence. At a light for one colour
-it costs at most $\epsilon_j/2$. For $j\ge5$ we have
+For a pair of retained incidences at a light define its penalty
 \[
- .103(1/4-h_j)-\epsilon_j/2\ge .0004 .
+       P_{ij}=\tfrac14\{(1-2r_{ij})^2+(1-2r_{ji})^2\}.
 \]
-For $5\le j\le9$ use $.103/20$. For the remaining lengths the two
-terms are
+For an intact monochromatic square the sum of $q$ over the two unordered
+opposite pairs is at
+most the sum of its four corner penalties. Orient the square cyclically. The
+vector with entries $e^{-y_i/2}$ on the square and zero elsewhere lies in the
+kernel of $B_y$, hence is fixed by $Q(y)=I-2K(y)$. In row $i$, the two
+adjacent terms after division by its own vector coordinate tend to
+$r_{ij},r_{il}$ at the respective corners, since cyclic orientation reverses
+one incidence at each corner. The diagonal tends to zero. Thus the remaining
+scaled opposite term tends to $1-r_{ij}-r_{il}$. Multiply by the analogous
+expression from the opposite row. The scales cancel exactly before the limit,
+so the product is $q$ of this opposite pair. Bound the product by half the sum
+of the squares, and each row square by
 \[
-\begin{array}{c|ccccc}
- j&10&11&12&13&\ge14\\ \hline
- 1/4-h_j&3/20&7/44&1/6&9/52&5/28\\
- \epsilon_j/2&1/100&3/220&1/60&1/65&3/170
-\end{array}
+          (1-r_{ij}-r_{il})^2
+          \le \tfrac12\{(1-2r_{ij})^2+(1-2r_{il})^2\}.
 \]
-At four both vanish. We obtain
-\[
- G_Z+.197G_{B_0}\ge .2k+.35144s+E+.3D
-                  -.103A+.0004N-.009(4t+2b).
-\]
+Summation gives the assertion even when scale ratios diverge.
 
-For the direct count pay $h_j$ at each light in each colour. A component
-of lights is an entire circuit. With two or more heavies pay $1/2$
-per heavy. With a unique heavy of selected degree $f$, there are at
-least $f/2$ lights, so an extra $\max(0,1-f/28)$ suffices. Over both
-colours a heavy thus costs at most $25/14$, since its two degrees
-sum to at least six. The root has degree two in both factors and its
-removal preserves component counts. The sum of the two component
-counts is at most $(k+2-t)/2-A+25t/14$, giving
-$G_{B_0}\ge k/2+1-9t/7+A$. Adding $.103$ times this estimate yields
-\begin{equation}\label{eq:rank-first}
- 1.3G_L\ge .60294k+.45444-.52t-.018b+E+.0004N+.3D .
+\subsubsection*{A local quadratic inequality}
+
+We record a precise penalty estimate. Take $u\ge4h>0,\ C>0$, and a pair at a
+corner as above. Then
+\begin{equation}\label{eq:corner-quadratic}
+ u T_{ij}^2-hP_{ij}-4C T_{ij}x_ix_j
+             \ \ge\ -h/2-\frac{(Cp-h)^2}{u-2h}.
 \end{equation}
+For $p=0$ use $P_{ij}\le1/2$. Otherwise set $f=|x_i^2-x_j^2|/p$. The two
+transfers are $w(1\pm f)$ in some order. We have $0\le w\le1,\ 0\le f\le1,\
+w(1+f)\le1$. Adding $h/2$ to the left of \eqref{eq:corner-quadratic} gives
+exactly
+\[
+       \big[(u+2h)w^2-2Cp w\big](1-f^2) -4h w^2+2h w .
+\]
+For fixed $w$ this is affine in $f^2$. At $f=0$ the bound follows by
+minimizing $(u-2h)w^2-2(Cp-h)w$. At the other endpoint, if $w\le1/2$, put
+$f=1$ to get a nonnegative value. If $w>1/2$, put $f=1/w-1$ and $a=2w-1$. The
+expression is
+\[
+                  ua+ha(1-a)-4Cp\,a/(1+a).
+\]
+After adding $(Cp-h)^2/(u-2h)$, its minimum over real $Cp$ is
+\[
+              \frac{a(1-a)^2}{(1+a)^2}\,[u-h(3+a)]\ge0 .
+\]
+This proves \eqref{eq:corner-quadratic}. For an ordinary pair without a
+penalty the required variant is simply
+\begin{equation}\label{eq:corner-ordinary}
+ uT_{ij}^2-4C T_{ij}x_ix_j\ge -C^2p^2/u,
+\end{equation}
+since $2x_ix_j\le p$. These bounds allow zero coordinates of $x$.
 
-\medskip
-\noindent\emph{Opposite edges of a square.}
-We use the slack in \eqref{eq:rank-squares} to recover the remaining
-$.00006k$. Call an inner singleton good if $\Delta_v\le .0036$.
-By weighted Cauchy--Schwarz on the last two terms of
-\eqref{eq:rank-squares},
-\[
- |x_i^2-1/4|^2\le
- \left(\frac{u}{4C_*^2}+
- \frac{1}{16C_*^2(1/v'-1/(2u))}\right)\Delta_v\le1.66\Delta_v .
-\]
-Here $x_i^2-1/4$ is half a signed sum of $p-1/2$ and one of
-$d_R,d_B$. At a good vertex $.17<x_i^2<.33$, so all four labels
-are retained. For a same-colour pair at this vertex put
-$r_{il}=T_{il}x_i/x_l$ and $r_0=C_*/(2u)$. Subtracting the first
-square's centre and using the remaining two terms for the deviation
-of $x_i^2$ gives
-\[
- |r_{il}-r_0|\le
- \sqrt{\frac{.33}{.17u}+\left(\frac{2C_*}{u}\right)^2 1.66}
-                  \sqrt{\Delta_v}\le2.4\sqrt{\Delta_v}.
-\]
-The two error terms consume disjoint summands in
-\eqref{eq:rank-squares}, which justifies adding their squared bounds.
+\subsubsection*{The contributions of pairs}
 
-Orient the labels of a monochromatic square of good vertices cyclically.
-The vector on its edges with entries $e^{-y_i/2}$ is in the kernel
-of $B_y$ by summation around the square. Normalize and pass to a limit
-$a$, fixed by $Q$. All entries on the square stay positive since for
-consecutive $i,l$ the limiting ratio $a_l/a_i=x_i/x_l$ at their
-common vertex is bounded above and below. The incidence signs there
-are opposite, so the cyclic entry $Q_{il}$ equals the local $T_{il}$.
-For opposite edges $i,j$ and remaining edges $l,m$ the row equation is
+Give every label $i$ of $F$ a number $.2+d_i$ determined by its original
+circuit. The three types and two associated constants are
 \[
-                  Q_{ij}a_j/a_i=1-r_{il}-r_{im}.
+\begin{array}{c|l|r|rr}
+ \text{type}&\text{circuit}& d_i & h_i & U_i\\ \hline
+ S&\text{intact square or intact pentagon}& .1&.1&.3\\
+ B&\text{other square or pentagon, or lengths six through nine}&0&0&.6\\
+ L&\text{length at least ten}&-.036&0&.636
+\end{array}
 \]
-Average the absolute-value bounds from both opposite rows, using
-$(a_j/a_i+a_i/a_j)/2\ge1$. With $p_0=1-2r_0\in(0,.4143)$,
-\[
- |Q_{ij}|\le p_0+1.2\sum_{v\text{ on square}}\sqrt{\Delta_v},
- \qquad
- q_{ij}\le .172+1.7\sum_{v\text{ on square}}\sqrt{\Delta_v}.
-\]
-For the second inequality factor the difference of squares and use
-$|Q_{ij}|\le1$. Each square gives two opposite pairs and each vertex
-lies on at most two squares of the factors. Thus the total error term
-is at most $6.8\sqrt{sE}$.
+Here $h_i=\max(d_i,0)$, $U_i=.6-d_i-2h_i$. Type letters in this table are
+local, separate from the laws. We assign a type also to every circuit visit at
+an inner light whether or not both labels belong to $F$.
 
-Across all squares at most $k$ opposite pairs belong to $F$, since
-each label occurs at most once. Allow $.172$ on each and a further
-$2(1-.172)$ per exceptional square. At most two squares meet the root,
-at most $2E/.0036$ meet a nongood inner singleton, and at most $2t+b$
-meet a heavy while contributing a pair, since each such square uses
-at least two heavy incidences. At most $N+2t+b$ retained labels lie
-on longer circuits, by counting ends. Their disjoint same-circuit
-mass is at most half this number by row sums. Adding all categories
-of the total unordered mass $k$ gives
-\begin{align*}
- k\le{}&.708s+2.02E+D+.172k+6.8\sqrt{sE}\\
-       &+1.656(2+2E/.0036+2t+b)+N/2+t+b/2 .
-\end{align*}
-Substituting $s\le k+1$ and $t\le b$ gives
+In the rank sum for $Z+.226B_0$ first assign $.2+(d_i+d_j)/2$ against every
+unordered pair $i,j$, times $q_{ij}$. By the row sums this gives
+$.2k+\sum_{i\in F}d_i/2$. Divide each $d_i/2$ equally between the two ends.
+Type $S$ labels never have heavy ends and type $S$ visits are never padded, by
+intactness. At heavy ends the total contribution is at least $-.009(4t+2b)$.
+At an inner light a visit of type $i$ contributes at least $d_i/2$, since an
+omitted end of type $B$ or $L$ replaces a nonpositive contribution by zero.
+
+For disjoint pairs on different circuits the preliminary amount is covered by
+$1/2$. On one circuit the disagreement estimates above suffice except for
+opposite edges of intact squares. On a square the rotation of $(1,0,-1,0)$
+averages a marginal gap of $2/5$ and $0$, giving a lower bound of exactly
+$1/5$ for $Z$. The factor $B_0$ contributes nothing on same-colour pairs. The
+deficit in this bound on an intact square is therefore exactly $.1q_{ij}$ per
+opposite pair. Charge it to $.1$ times the corner penalties by the preceding
+square estimate.
+
+On any same-colour incident pair the remaining coefficient is $.6-d_i$. On an
+incident pair of different colours it is $.526-(d_i+d_j)/2$. Both are
+positive. We retain these remainders only at inner lights, with no double
+counting by simplicity. At an intact five-cycle we may use the bound
+\eqref{eq:corner-quadratic} with the penalty artificially subtracted at each
+corner since it is nonnegative. At a nonintact five-cycle we instead treat the
+circuit as type $B$, exactly as for an interrupted square.
+
+At a light use $i,j$ for its two types and $p,1-p$ for the two sums of
+squared coordinates of $x$. Set $v=.526-(d_i+d_j)/2$. Let $H_*$ be the light's
+contribution, including its end amounts and subtracting its penalties,
+excluding the common $.2k$. For any $C>0$,
+\begin{equation}\label{eq:corner-total}
+ \begin{aligned}
+ H_*\ge F_{ij}(p;C)
+  ={}&2C+\tfrac12(d_i-h_i+d_j-h_j)\\
+   &-\frac{(Cp-h_i)^2}{U_i}
+    -\frac{(C(1-p)-h_j)^2}{U_j}
+    -\frac{4C^2p(1-p)}v .
+\end{aligned}
+\end{equation}
+Indeed subtract $4C T_{ab}x_ax_b$ at each pair of distinct positions and add
+$2C$, using $Tx=x$. Apply \eqref{eq:corner-quadratic} or
+\eqref{eq:corner-ordinary} within each colour. On each transverse pair
+complete the square to get the lower bound $-4C^2 x_a^2x_b^2/v$. Their sum is
+the last term. This also proves \eqref{eq:corner-total} for missing incidences
+padded by zeros. For \eqref{eq:corner-quadratic} the actual constants are
+$u=.5,\ h=.1$.
+
+The following are lower bounds valid for all $0\le p\le1$. We give the
+arithmetic below.
+\begin{equation}\label{eq:corner-table}
+ \begin{array}{c|r|r|r|r|r}
+ ij&C&v&F_{ij}(1/2;C)\ge&
+     \text{loss}\le&H_*\ge\\\hline
+ SS&.340&.426&.3759&0&.3759\\
+ SB&.355&.476&.3726&.0005&.3721\\
+ SL&.355&.494&.3672&.0002&.3670\\
+ BB&.370&.526&.3656&0&.3656\\
+ BL&.370&.544&.3594&.0001&.3593\\
+ LL&.370&.562&.3527&0&.3527
+\end{array}
+\end{equation}
+For verification put $M=4/v-1/U_i-1/U_j>0$. The coefficient of $(p-1/2)^2$ is
+$C^2M$, and the linear coefficient is $2C[(C/2-h_j)/U_j-(C/2-h_i)/U_i]$. Thus
+the maximum loss is bounded by the square of the bracket divided by $M$. For
+the three unequal rows respectively the bracket has absolute value below
+$.038,.021,.018$, and $M>3.4,3.1,4.1$, respectively. The midpoint entries
+follow by subtracting $(C/2-h_i)^2/U_i+(C/2-h_j)^2/U_j+C^2/v$ from the first
+line of \eqref{eq:corner-total}.
+
+\subsubsection*{The factor count and interrupted circuits}
+
+For a circuit of length $j$ write $a_j=1/\min(j,14)$. Sum $1/4-a_j$ over all
+light visits in both colours on the full quotient, including the root, to
+obtain $A$. Then
+\begin{equation}\label{eq:factor-direct}
+ G_{B_0}\ge k/2+1-9t/7+A .
+\end{equation}
+In each colour a light pays $a_j$. A component consisting solely of lights is
+an entire circuit and is covered. At a heavy of selected degree $f$ pay
+$\max(1/2,1-f/28)$. With at least two heavies in a component this suffices.
+With one heavy the $f$ contacts require at least $f/2$ lights, each paying at
+least $1/14$. This includes the isolated heavy. Summed for both colours a
+heavy costs at most $25/14$, since the two degrees sum to at least six. The
+sum of the two component counts is at most $(k+2-t)/2-A+25t/14$. The root has
+degree two in each factor and its deletion preserves the component count.
+Subtracting the sum from $k+2$ proves \eqref{eq:factor-direct}.
+
+Allocate $.074A$ to the respective visits in \eqref{eq:corner-table}. Each
+ordinary $B$ visit of length at least six adds at least $.074/12>.0061$, and
+each $L$ visit adds at least $.074(1/4-1/10)=.0111$. To see the target without
+rounding ambiguity, add $0,.0061,.0111$ per $S,B,L$ respectively to the last
+column of \eqref{eq:corner-table}. The six results in order are at least
 \[
-          .12k\le5+7b+923E+7\sqrt{sE}+N/2+D .
+                 .3759,\ .3782,\ .3781,\ .3778,\ .3765,\ .3749 .
 \]
-Multiply by $.00065$ and use
-$.00455\sqrt{sE}\le .4E+.000013s$, since $.00455^2\le1.6(.000013)$.
-As $.00065(923)=.59995$, we obtain
+It suffices to allow $.0045$ at each $B$ visit. The three
+affected rows then give $.3766,.3746,.3749$, all above $.3745$. In fact the
+$BB$ minimum including these two credits is attained at $p=1/2$ and equals
 \[
- E+.0004N+.3D\ge .000078k-.00325-.00455b-.000013s
-              \ge .000065k-.003263-.00455b .
+ 2(.370)-\frac{(.370)^2}{1.2}-\frac{(.370)^2}{.526}+.009
+ =\frac{1182397}{3156000}=.3746505\ldots ,
 \]
-Inserting this in \eqref{eq:rank-first} and rounding down proves
-Lemma~\ref{lem:rank-input}.
+a margin greater than $1.5\cdot10^{-4}$ over $.3745$. For interrupted squares
+subtract $.0045$ per inner light visit from this latter guarantee. For
+interrupted pentagons subtract $.0008$, using their actual credit
+$.074/20=.0037$.
+
+A circuit of length four or five which is not intact and meets an inner light
+either contains the root, passes through a heavy part, or contains an omitted
+crossing label. At most $2$ contain the root. At most $(4t+2b)/2=2t+b$ meet a
+heavy, because label-disjoint circuits each use at least two of the $4t+2b$
+heavy incidences. At most $b$ are interrupted only by omitted labels. If all
+four vertices of a square are inner lights but a label is omitted there can be
+four affected visits. Circuits interrupted by the
+root or heavies cost at most $3(.0045)=.0135$ each, since a pentagon costs at
+most $4(.0008)$ there. Those interrupted only by omitted labels cost at most
+$.018$ each. The total loss is bounded by
+\[
+                 .0135(2+2t+b)+.018 b .
+\]
+
+Combining all contributions gives
+\[
+\begin{aligned}
+ G_Z+.3G_{B_0}\ \ge{}&
+ .2k+.3745s+.074(k/2+1-9t/7)\\
+ &-.009(4t+2b)-.0135(2+2t+b)-.018b\\
+ \ge{}&.6115k+.4-.55t-.05b ,
+\end{aligned}
+\]
+using $s=k+1-t$. In particular the absolute $b$ debit is $.0495$, the constant
+is $.4215$, and the absolute $t$ debit is below $.533$. This proves
+\eqref{eq:rank-improved}.
 \end{proof}
+
+\subsection{The mixture and assembly}
+\begin{proof}[Proof of Theorem~\ref{thm:global-improved}]
+Use the same law for every partition, with
+\[
+ 2.808Y=1.508U+1.3L=1.508U+Z+.3B_0,\qquad
+ z=\frac{1.554}{2.808}=\frac{259}{468}.
+\]
+Thus $Y$ has stars $S(z)$. For $k\ge2$,
+\eqref{eq:rank-uniform} and \eqref{eq:rank-improved} give
+\[
+ 2.808G_Y\ge 1.554k+.2115-.2385b-.26725t
+          \ge 1.554k-.627b ,
+\]
+which is \eqref{eq:rank-target} since $t\le b$ and
+$(2.808-1.554)/2=.627$.
+
+For $k=1$ the full quotient has three vertices, including the light
+root, and at most two lights by simplicity. With two lights every
+active light reaches the heavy. Full excess in expectation is at most
+$2o(z)\le3(1-z)/4$, and there are at least three inner labels. With
+only the root light let its bundles have sizes $a,4-a$. For $a=2$
+full excess is bounded by the number of missed bundles, of mean
+$2(o(z)+z/4)=1-z$, and there are at least four inner labels. Apply
+Lemma~\ref{lem:root-deletion} in both cases. Otherwise one heavy
+receives at most one root label, so there are at least five inner
+labels. Inner excess is the probability of missing all of them, at
+most $1/2\le5(1-z)/4$.
+
+Thus \eqref{eq:rooted} holds at every root with $\beta=(1-z)/4$.
+Since $1/2\le z\le4/7$, Proposition~\ref{prop:completion} gives
+rooted certificates on the atoms, and Lemma~\ref{lem:doubled-triangle}
+gives them on doubled triangles. Proposition~\ref{prop:assembly}
+gives load $1-z/2=677/936$. Apply Lemma~\ref{lem:loads-to-gap}.
+\end{proof}
+
+\subsection{What a fixed flow can certify}\label{subsec:rank-flow}
+There is a natural way to obtain the larger star parameter $4/7$.
+We show why a choice of starting bits alone cannot give the required
+component estimate in general.
+
+Use the circuit graph $\Gamma$ of Lemma~\ref{lem:robust-colouring}.
+The two-forest argument above applies to it, since a partition into
+$j\ge2$ groups has at least $2j$ crossing links. On each of two
+edge-disjoint spanning trees solve for even parity with all links
+outside that tree set to one. Together the two coordinates give a
+nowhere-zero $\F_2^2$-flow, since each link misses at least one tree.
+
+For any such flow $g$ and each nonzero linear functional $\ell$,
+change the bit on a circuit at visit $v$ by $\ell(g(v))$. The sum
+of changes around the circuit is even and the two changes at each
+original vertex agree. Fix starting bits separately in each layer
+and toggle all red bits together and all blue bits together by
+independent fair coins. Write $L_\ell$ for the resulting even law.
+Independent fair circuit starts are a mixture of these choices. Put
+\[
+                    X=\tfrac17B_0+\tfrac27\sum_{\ell\ne0}L_\ell .
+\]
+There are fourteen equally weighted outcomes for fixed starts. Every
+link switches in two layers, giving odd-block probability $4/7$ on
+like colours. The transverse probability is $1/7+(6/7)/2=4/7$.
+Complement invariance gives $S(4/7)$.
+
+\begin{proposition}\label{prop:fixed-flow}
+For every $k\ge3$ there is an atom with a balanced colouring as above
+and a rooted partition into $k$ parts with $m_P=3k-1$. For one flow
+with all three supports spanning, every choice of starts gives
+$D_X^{\rm in}=(k-1)/2$, the maximum possible for fair labels.
+With the colouring and partition fixed, the minimum over flows is
+$(k-1)/14$. Thus the two normalized excesses tend to $1/6$ and
+$1/42$, respectively.
+\end{proposition}
+\begin{proof}
+In this construction $k$ counts the parts themselves. Take $k$
+blocks indexed cyclically. Each contains the six vertices
+$a_{ij},b_{ij}$ for $j=0,1,2$, with all nine edges of a $K_{3,3}$ inside it.
+The edges $a_{ij}b_{ij}$ are red. The six others form a blue hexagon. From
+$b_{ij}$ add a red edge to $a_{i+1,j}$, except that on passing from the last
+block to the first, increase $j$ by one modulo three. Call these added edges
+the seams. They form a perfect matching. The red factor is one Hamilton
+circuit, since a full trip around the blocks advances the index. The circuit
+graph is a star with six parallel links on each arm.
+
+These are atoms. A split block with $s$ vertices on one side contributes at
+least $3s-2\lfloor s^2/4\rfloor$ internal cut labels, hence at least three,
+with equality only for a singleton or its complement. Two split blocks
+suffice. With no split block a proper nonempty cut uses at least two triples.
+With just one split block, if the intact blocks are on both sides there is at
+least one intact-to-intact triple crossing as well. Otherwise orient the cut
+to put the intact blocks outside. The $s$ vertices inside also contribute $s$
+matching edges. For $2\le s\le5$ the sum is at least six. Thus every proper cut has at least six labels.
+
+Assign the same flow value to $a_{ij},b_{ij}$, using the three different
+nonzero vectors for the three indices. This is even at every blue node and at
+the red node. Every nonzero functional switches four times at each blue node and $4k$
+times at the red node. \emph{Every seam has the same bit} on a layer because
+the two changes through each block visit cancel. The fair factor choice has
+the same property. A constant nonzero flow also gives equal seam bits, now with
+a completely unswitched layer. In fact on this even-degree circuit graph the
+specified two-tree recipe always returns the constant vector $(1,1)$, since
+the all-ones assignment solves each unique tree completion.
+
+Give price one to seams off a root in block zero and price zero to internal
+edges. The punctured block is connected. On the whole unit interval below one
+the rooted quotient has $k$ parts and $3k-1$ crossing labels, with one bundle
+shortened to two. It is connected when the common bit is one and has no edges
+otherwise. Thus, for every start rule above,
+\[
+             D_X^{\rm in}=(k-1)/2,\qquad
+             \frac{D_X^{\rm in}}{m_P}=\frac{k-1}{2(3k-1)} .
+\]
+Even a single layer has this value. The unrooted partition into $k$ whole
+blocks, with the root in block zero, has the same excess and $3k$ labels. The
+full partition obtained by adjoining the singleton root to the rooted test has
+instead $k+1$ parts and $3k+3$ labels. In either $k$-part quotient a fixed
+tree has half its edges selected in expectation and these form a forest,
+proving sharpness for the component numerator among all fair laws. Already
+$k=3$ violates \eqref{eq:rooted} at budget $3/28$. Summing over the
+fourteen outcomes gives $7(k-1)$ against $3(3k-1)/2$. Flipping any
+one starting bit leaves this sum unchanged.
+
+The obstruction survives mixing with the uniform law. On the $k$ whole blocks
+the uniform even law $U$ has common bundle parity, equally likely odd or even,
+and given it the three bits in each bundle are uniform subject
+to that parity, independently between bundles. This follows by tree routing
+inside the blocks. Deleting the root erases one fixed seam. In the even sector
+each bundle, including the shortened one, is missed with probability $1/4$. In
+the odd sector at most one bundle can be missed and the rest connect the
+cycle. If $N$ bundles are missed the excess is $(N-1)_+$. Consequently
+\[
+            D_U^{\rm in}=k/8-1/2+\tfrac12(3/4)^k .
+\]
+For $F=(1-\lambda)U+\lambda X$, $z=1/2+\lambda/14$. Comparing limiting excess
+per crossing edge with $(1-z)/4$ gives
+\[
+         (1+3\lambda)/24\le 1/8-\lambda/56
+                   \quad\Longleftrightarrow\quad \lambda\le7/12 .
+\]
+Thus this fixed-flow prescription with uniform dilution cannot
+guarantee a ratio below $35/24=2-(1/2+1/24)$ by the rooted test. This obstruction applies to the two-tree rule on the
+displayed colouring even if the trees are optimized against prices.
+
+\smallskip\noindent\emph{Changing the flow.}
+
+Assign distinct vectors of $\F_2^2$ to the three seams of each bundle. Use the
+same three names in every bundle. In each red visit choose nonzero vectors on
+its two successive vertices summing to the difference of the incoming and
+outgoing seam names. Every binary two-vector is a sum of two nonzero vectors,
+with repetition allowed. The six values in each block sum to zero since the
+sums on the two bounding triples agree. The red sum is also zero. This gives a
+nowhere-zero flow realizing the prescribed seam names as potentials up to a
+common translation.
+
+Every nonzero functional sees both bits in every triple, so every full triple
+is hit on every functional layer, regardless of phase. The one damaged triple
+can be lost without disconnecting the quotient. Hence
+\[
+              \min_g D_X^{\rm in}=(k-1)/14
+\]
+on this colouring and price test. The blue factor alone gives the
+lower bound, since its probability is $1/14$ and it misses every seam.
+\end{proof}
+
+\begin{lemma}\label{lem:spanning-flow}
+Let $J$ be a loopless $4$-edge-connected multigraph of order at least
+two. It admits a nowhere-zero $\F_2^2$-flow such that each nonzero
+functional has support of minimum degree at least two and one of
+these supports is connected and spanning.
+\end{lemma}
+\begin{proof}
+First use Jaeger's observation~\cite{Jae79} that two edge-disjoint
+spanning trees suffice for a connected spanning even subgraph.
+Take two such trees in $J$ by the forest argument above. Set the
+first coordinate to one off the first tree and solve for even parity
+on the tree. The resulting support $R$ contains the second tree.
+
+Give the second coordinate value one off $R$. At each vertex with both kinds
+of incidence, the first coordinate already varies. At a vertex with every edge
+in $R$, we must make the second coordinate vary. Take an Euler tour of $R$ and
+at every such vertex split off one visit, keeping the other visits together.
+There are at least two visits since the degree is at least four. The resulting
+split graph is connected since the same tour still traverses it. Prescribe odd
+second-coordinate degree on each of the two copies. At each unsplit vertex
+prescribe the parity of the number of edges there outside $R$. The sum of all
+demands is even by counting the edges outside $R$ twice and adding two demands
+per split. Tree routing on the split graph realizes them. Rejoin the copies.
+The second coordinate is even everywhere after the outside edges are included,
+and at the split-off visit exactly one of its two edges has second coordinate
+one.
+
+Every edge has a nonzero vector, and at every vertex at least two distinct
+nonzero vectors occur. They span the two-dimensional space, so no nonzero
+functional vanishes on the entire star. All three support degrees are even,
+hence at least two.
+\end{proof}
+The flow in Proposition~\ref{prop:fixed-flow} already has this
+property, since every functional uses four links on each arm of
+the star. The obstruction concerns fixing the flow before choosing
+the starts. It leaves open choosing the flow in response to prices.
 
 \section{Matchings in atoms of small order}\label{sec:small-orders}
 
@@ -714,7 +1036,7 @@ Theorem~\ref{thm:atom-tests}. The proof uses no computation.
 \begin{enumerate}
 \item[(a)] Every atom $H$ of even order at most $18$ has a perfect matching $M$
 such that $H-M$ has no bridge.
-\item[(b)] Let $H$ be an atom of odd order at most $11$ and $w$ a vertex. Then
+\item[(b)] Let $H$ be an atom of odd order at most $13$ and $w$ a vertex. Then
 $H-w$ has a perfect matching $M$ such that $H-M$ has no bridge.
 \end{enumerate}
 \end{theorem}
@@ -853,7 +1175,7 @@ gives a Hamilton cycle. The two choices together cover every edge.
 \subsection{Proof of Theorem~\ref{thm:small-orders}}
 
 \begin{proof}[Proof of \textup{(b)}]
-Let $n\le11$ be the order of $H$, let $M$ be a perfect matching of $H-w$ and
+Suppose first that the order $n$ of $H$ is at most $11$. Let $M$ be a perfect matching of $H-w$ and
 suppose that $G=H-M$ has a bridge. If its component does not contain $w$, that
 component has at least ten vertices, and the component of $w$ has at least five,
 which is too many. Otherwise the shore containing $w$ has at least six vertices
@@ -861,7 +1183,61 @@ and the other one at least five. So $n=11$ and the other shore has exactly
 five. The atom $H'$ of Lemma~\ref{lem:five-shore} has order nine and contains
 $w$, so $H'-w$ has a perfect matching with bridgeless complement by what we
 have just shown, and hence so does $H-w$.
+
+Now let $n=13$ and suppose that no perfect matching of $H-w$ has a bridgeless
+complement in $H$. Let $M$ be a perfect matching of $H-w$ and $G=H-M$. By
+Lemma~\ref{lem:five-shore} and the case $n=11$, every shore of a bridge of $G$
+that does not contain $w$ has at least seven vertices. Two such shores do not
+fit, so every bridge has a shore $C\ni w$ of order six and a shore $S$ of order
+seven. Two bridges would give two different sets of order seven that avoid $w$
+and are nested or disjoint, which is impossible. So there is one bridge $uv$,
+with $u\in C$ and $v\in S$. By \eqref{eq:five-exits} all five vertices of
+$C\setminus\{w\}$ are matched by $M$ into $S$. Hence $H[C]=G[C]$. By
+Lemma~\ref{lem:hamilton-shore} the graph $G[S]$ has a Hamilton cycle $Q$.
+
+\begin{quote}
+\emph{$(**)$ Let $x\in C\setminus\{w\}$ have a neighbour $y\in S$ in $H$, and let
+$N_C$ be a perfect matching of $H[C]-\{w,x\}$ such that $F_C=H[C]-N_C$ is
+connected and has no bridge. Let $N$ consist of $N_C$, the edge $xy$ and the
+perfect matching of the path $Q-y$. Then $H-N$ has no bridge.}
+\end{quote}
+
+Suppose that $H-N$ has a bridge. It is not in $F_C$, so one of its shores $T$ is
+contained in $S$. Since $H-N$ has degree three at each vertex of $S$, we have
+$|T|\ge2$. So at least six edges of $H$ leave $T$, and at least five of them
+are in $N$. Their ends in $T$ are distinct, so $|T|\ge5$. Only one edge of $N$
+leaves $S$, so at least four of their other ends are distinct vertices of
+$S\setminus T$. This gives $|S|\ge9$, a contradiction.
+
+It remains to find $x$ and $N_C$ as in $(**)$. Let first $u=w$. Then $H[C]$ is a
+simple cubic graph on six vertices, so it is $K_{3,3}$ or the triangular prism
+and has a Hamilton cycle $Z$. The edges outside $Z$ form a perfect matching. Let
+$wx$ be its edge at $w$ and $N_C$ the set of its other two edges. Then $F_C$ is
+$Z$ with the chord $wx$, and $x$ is matched by $M$ into $S$.
+
+Let now $u\ne w$, and take $x=u$ and $y=v$. In $H[C]$ the vertex $w$ has degree
+four, $u$ has degree two, and the vertices of $A=C\setminus\{u,w\}$ have degree
+three. If $uw$ is not an edge, then $w$ is adjacent to all of $A$, and $H[A]$ is
+a path $a_1a_3a_4a_2$ whose ends are the neighbours of $u$. Take
+$N_C=\{a_1a_3,a_4a_2\}$. Then $F_C$ is the union of the circuits $wa_1ua_2$ and
+$wa_3a_4$. If $uw$ is an edge, let $a_4$ be the vertex of $A$ not adjacent to
+$w$. If $u$ is adjacent to $a_4$, then $H[A]$ is a $4$-cycle $a_4a_1a_2a_3$. Take
+$N_C=\{a_4a_1,a_2a_3\}$, so that $F_C$ is the union of the circuits $wua_4a_3$ and
+$wa_1a_2$. Otherwise $u$ is adjacent to $w$ and some $a_1\in A$ that is adjacent
+to $w$, and $H[A]$ consists of the triangle $a_2a_3a_4$ and the edge $a_1a_4$.
+Take $N_C=\{a_1a_4,a_2a_3\}$, so that $F_C$ is the union of the circuits $wua_1$
+and $wa_2a_4a_3$. In each case the two circuits share $w$, so $F_C$ is connected
+and has no bridge. By $(**)$ we have a contradiction.
 \end{proof}
+
+\begin{remark}
+As an independent computational consistency check (not used in the proof above),
+an exhaustive enumeration of all $10{,}778$ connected simple $4$-regular graphs
+on $13$ vertices isolates exactly $9{,}722$ atoms and confirms that every atom
+satisfies Theorem~\ref{thm:small-orders}\textup{(b)}, indeed with connected
+bridgeless complement $H-M$ and proper $4$-edge-colourable $H-w$, at all
+$126{,}386$ atom-vertex pairs.
+\end{remark}
 
 \begin{proof}[Proof of \textup{(a)}]
 Let $H$ be a counterexample of smallest order $n\le18$. By

@@ -19,24 +19,31 @@ traveling salesman problem, and let $H$ be the $4$-regular multigraph with
 $2x_e$ copies of each edge $e$. Splitting $H$ along its proper four-edge cuts leaves
 doubled triangles and \emph{atoms}: simple $4$-regular graphs in which every cut
 with at least two vertices on each side has at least six edges. We build random
-tours by sampling a random even subgraph of every piece with one common law at
-every vertex, gluing the pieces along the cuts through this law, and joining the
-components by a doubled spanning tree. If every atom carries a random $2$-factor
-that uses each pair of edges at each vertex with probability $1/6$, or is the
-square of the $7$-cycle, then $x$ admits a distribution of tours with expected
-multiplicity at most $\frac{10}{7}x_e$ on every edge, whatever the depth of the
-decomposition. Allowing an exception at one vertex of each atom, we obtain the
-same bound for every half-integral point with planar support, using Guenin's
-edge-colouring theorem, and whenever all atoms have even order at most $18$ or odd
-order at most $11$. If every atom of even order has a perfect matching whose
-complement has no bridge, a weak form of a conjecture from a companion paper, the
-bound holds at every half-integral point. Unconditionally we prove the bound
-$\frac{1041}{719}<1.4479$ at every half-integral point. When all atoms are
-bipartite the bound improves to $\frac75$, and to $\frac{43}{31}$ under a girth
-condition and a condition on the doubled triangles. A single doubled triangle shows
-that $\frac{10}{7}$ is the limit of rooted gluing with one common symmetric local
-law. Finally, we prove that $\frac{13}{128}$ is
-the exact worst-case slope of the uniform even subgraph on reduced partitions.
+tours by sampling a random even subgraph of every piece, gluing the pieces along
+the cuts through a common law at the vertices, and joining the components by a
+doubled spanning tree. We prove that $x$ admits a distribution of tours with
+expected multiplicity at most $\frac{677}{468}x_e<1.4466\,x_e$ on every edge $e$. If
+the support of $x$ is planar, the factor improves to $\frac{87}{61}<1.4263$. The
+planar proof uses two independent random cuts of plane graphs and Edmonds'
+description of the perfect matching polytope, and neither Guenin's edge-colouring
+theorem nor the four-colour theorem. The factor is $\frac{10}{7}$, whatever the depth
+of the decomposition, if every atom carries a random $2$-factor that uses each pair of
+edges at each vertex with probability $1/6$, or is the square of the $7$-cycle. The
+same factor holds for further classes, in some cases after allowing an exception at one
+vertex of an atom. They include the atoms that can be drawn with at most one crossing,
+those of even order $n$ with an independent set of size $n/2-1$ apart from three
+excluded configurations, and all atoms of even order at most $20$ or odd order at most
+$13$; in particular $\frac{10}{7}$ holds unconditionally by hand for every
+half-integral point on at most $14$ vertices. Order $20$ depends on a finite computer
+check, and every other proof uses no computation. If every atom of even order has a
+perfect matching whose complement has no bridge, a weak form of a conjecture from a
+companion paper, the factor $\frac{10}{7}$ holds at every half-integral point. When all
+atoms are bipartite we obtain $\frac75$, and $\frac{43}{31}$ under a girth condition
+and a condition on the doubled triangles. A single doubled triangle shows that
+$\frac{10}{7}$ is the limit of rooted gluing with one common symmetric local law, so
+the planar and bipartite bounds rely on asymmetric laws. Finally, we prove that
+$\frac{13}{128}$ is the exact worst-case slope of the uniform even subgraph on reduced
+partitions.
 \end{abstract}
 
 \maketitle
