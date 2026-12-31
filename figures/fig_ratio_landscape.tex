@@ -1,0 +1,100 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,line cap=round,line join=round,font=\small,
+  axis/.style={draw=black!75,line width=.7pt},
+  grid/.style={draw=black!12,line width=.4pt},
+  refline/.style={draw=black!50,dash pattern=on 2.5pt off 2pt,line width=.6pt},
+  curve/.style={draw=teal!68!black,line width=1.6pt}]
+
+  % Coordinate mapping:
+  %   zeta in [0.614, 0.672]  -> X = (zeta - 0.614) * 124   (width 7.192 cm)
+  %   rho  in [1.324, 1.474]  -> Y = (rho  - 1.324) * 40    (height 6.000 cm)
+  % Total width including left y-axis label and right annotations <= 14.5 cm (< 6.2 in textwidth)
+
+  % Subtle horizontal grid lines at 1.34, 1.36, ..., 1.46
+  \foreach \r in {1.34,1.36,1.38,1.40,1.42,1.44,1.46}{
+    \pgfmathsetmacro{\yy}{(\r - 1.324)*40}
+    \draw[grid] (0,\yy)--(7.192,\yy);
+    \draw[axis] (0,\yy)--(-0.10,\yy);
+    \node[left=3pt,font=\footnotesize] at (0,\yy) {\r};
+  }
+
+  % Axes and plot frame
+  \draw[axis] (0,0)--(7.192,0);
+  \draw[axis] (0,0)--(0,6.000);
+  \draw[black!22,line width=.5pt] (7.192,0)--(7.192,6.000)--(0,6.000);
+
+  % X-axis rational ticks: 13/21, 16/25, 32/49, 2/3
+  \foreach \zv/\zlab in {0.619048/{\tfrac{13}{21}},0.640000/{\tfrac{16}{25}},0.653061/{\tfrac{32}{49}},0.666667/{\tfrac{2}{3}}}{
+    \pgfmathsetmacro{\xx}{(\zv - 0.614)*124}
+    \draw[grid] (\xx,0)--(\xx,6.000);
+    \draw[axis] (\xx,0)--(\xx,-0.10);
+    \node[below=3pt,font=\footnotesize] at (\xx,0) {$\zlab$};
+  }
+
+  % Horizontal reference lines
+  % 10/7 = 1.428571
+  \pgfmathsetmacro{\yten}{(10/7 - 1.324)*40}
+  \draw[refline] (0,\yten)--(7.192,\yten);
+  \node[right,font=\footnotesize] at (7.30,\yten) {$10/7 \approx 1.4286$\enspace (rooted symmetric floor)};
+
+  % 7/5 = 1.400000
+  \pgfmathsetmacro{\ysev}{(7/5 - 1.324)*40}
+  \draw[draw=black!72,line width=.85pt] (0,\ysev)--(7.192,\ysev);
+  \node[right,font=\footnotesize] at (7.30,\ysev) {$7/5 = 1.4000$\enspace (bipartite-atom bound)};
+
+  % 43/31 = 1.387097
+  \pgfmathsetmacro{\yfg}{(43/31 - 1.324)*40}
+  \draw[draw=teal!68!black,dash pattern=on 4pt off 2pt,line width=.85pt] (0,\yfg)--(7.192,\yfg);
+  \node[right,font=\footnotesize,text=teal!68!black] at (7.30,\yfg) {$43/31 \approx 1.3871$\enspace (Theorem~\ref{thm:long-circuits})};
+
+  % 4/3 = 1.333333
+  \pgfmathsetmacro{\yft}{(4/3 - 1.324)*40}
+  \draw[refline] (0,\yft)--(7.192,\yft);
+  \node[right,font=\footnotesize] at (7.30,\yft) {$4/3 \approx 1.3333$\enspace (four-thirds conjecture)};
+
+  % Curve rho(zeta) = (8 - 7*zeta)/(5 - 4*zeta) on [13/21, 2/3]
+  \draw[curve] plot[domain=0.619048:0.666667,samples=60,smooth]
+    ({(\x - 0.614)*124}, {((8 - 7*\x)/(5 - 4*\x) - 1.324)*40});
+
+  % Key points on the curve
+  % (13/21, 77/53)
+  \pgfmathsetmacro{\xa}{(13/21 - 0.614)*124}
+  \pgfmathsetmacro{\ya}{(77/53 - 1.324)*40}
+  \fill[teal!68!black] (\xa,\ya) circle (2.2pt);
+  \node[above right=2pt,font=\footnotesize] at (\xa,\ya) {$\bigl(\tfrac{13}{21},\,\tfrac{77}{53}\bigr)$};
+
+  % (16/25, 88/61) -- A_9 parity ceiling
+  \pgfmathsetmacro{\xb}{(16/25 - 0.614)*124}
+  \pgfmathsetmacro{\yb}{(88/61 - 1.324)*40}
+  \fill[teal!68!black] (\xb,\yb) circle (2.2pt);
+  \node[below left=1pt,font=\footnotesize] at (\xb,\yb) {$A_9:\,88/61$};
+
+  % (32/49, 56/39) -- C_7^2 ceiling
+  \pgfmathsetmacro{\xc}{(32/49 - 0.614)*124}
+  \pgfmathsetmacro{\yc}{(56/39 - 1.324)*40}
+  \fill[teal!68!black] (\xc,\yc) circle (2.2pt);
+  \node[above right=1pt,font=\footnotesize] at (\xc,\yc) {$C_7^2:\,56/39$};
+
+  % (2/3, 10/7) -- pair-uniform endpoint
+  \pgfmathsetmacro{\xd}{(2/3 - 0.614)*124}
+  \pgfmathsetmacro{\yd}{(10/7 - 1.324)*40}
+  \draw[draw=teal!68!black,fill=white,line width=1.1pt] (\xd,\yd) circle (2.8pt);
+
+  % Curve label cleanly placed in open upper-right region
+  \node[font=\footnotesize,text=teal!68!black] at (5.55,5.48) {$\rho(\zeta)=\dfrac{8-7\zeta}{5-4\zeta}$};
+
+  % Axis titles
+  \node[below=20pt] at (3.596,0) {Symmetric star parameter $\zeta$};
+  \node[rotate=90,above=26pt] at (0,3.000) {Tour approximation ratio $\rho$};
+\end{tikzpicture}
+\caption{Ratios for half-integral points. The solid curve is the
+symmetric-star ratio $\rho(\zeta)=(8-7\zeta)/(5-4\zeta)$ of Theorem~\ref{thm:curve} on its range
+$\zeta\in[13/21,2/3]$. It passes through the points given by the parity ceiling $16/25$ for $A_9$
+and by $\zeta_{\max}(C_7^2)=32/49$, and it reaches the floor $10/7$ of Theorem~\ref{thm:intro-floor} at
+$\zeta=2/3$, the case of pair-uniform factor laws. Laws adapted to the joins lower the ratio on
+decompositions with bipartite atoms to $7/5$, and to $43/31$ under the conditions of
+Theorem~\ref{thm:intro-bipartite}.}
+\label{fig:ratio-landscape}
+\end{figure}

@@ -1,0 +1,679 @@
+\section{Preliminaries and the four-cut decomposition}\label{sec:prelim}
+
+Graphs are finite. Parallel edges are allowed and carry distinct
+\emph{labels}; loops are not allowed, and loops created by a contraction are
+discarded. For a set $X$ of vertices, $\delta(X)$ is the set of labels with
+exactly one end in $X$ and $d(X)=|\delta(X)|$. A cut $\delta(X)$ is
+\emph{proper} if both $X$ and its complement contain at least two vertices.
+A partition $P$ of the vertex set is \emph{connected} if every part induces a
+connected subgraph. We write $G/P$ for the graph obtained by contracting the
+parts and $\delta P$ for its edge set, the set of labels joining different
+parts.
+
+\subsection{Half-integral points and quartic multigraphs}\label{subsec:quartic-support}
+
+Let $\mathrm{SEP}(n)$ be the subtour polytope on a vertex set $V$ of size
+$n\ge3$: the vectors $x\ge0$ on the edges of the complete graph with
+$x(\delta(v))=2$ for every vertex and $x(\delta(S))\ge2$ for every nonempty
+proper subset $S$. A point is \emph{half-integral} if $2x$ is integral. Since
+$x(\delta(\{u,v\}))\ge2$ forces $x_{uv}\le1$, the coordinates are $0$,
+$\tfrac12$ and $1$.
+
+\begin{lemma}\label{lem:support}
+Let $x\in\mathrm{SEP}(n)$ be half-integral and let $H=H(x)$ be the multigraph
+on $V$ with $2x_e$ labels between the ends of each edge $e$. Then $H$ is
+loopless, $4$-regular and $4$-edge-connected, and every cut of $H$ has even
+size.
+\end{lemma}
+
+\begin{proof}
+Every vertex has degree $2x(\delta(v))=4$ and every cut has size
+$2x(\delta(S))\ge4$. Cuts of a graph with even degrees are even.
+\end{proof}
+
+A \emph{tour} of a multigraph $G$ is a connected spanning multiset $W$ of its
+labels in which every vertex has even degree; $W_\ell$ denotes the
+multiplicity of the label $\ell$. We shall construct random tours of $H$ with
+small expected multiplicity on every label. The following standard reduction
+turns such loads into tours of the complete graph.
+
+\begin{lemma}\label{lem:loads-to-gap}
+Let $x$ and $H$ be as in Lemma~\ref{lem:support}, and let $W$ be a random tour of
+$H$ with $\mathbb{E}W_\ell\le\rho/2$ for every label $\ell$. Adding the
+multiplicities of the labels of each edge gives a random tour $W'$ of the
+complete graph, supported on the support of $x$, with
+$\mathbb{E}W'_e\le\rho\,x_e$ for every edge $e$. For every metric cost $c$ some
+Hamiltonian cycle costs at most $\rho\,c\cdot x$.
+\end{lemma}
+
+\begin{proof}
+The first assertion is immediate since $e$ carries $2x_e$ labels. Some
+outcome of $W'$ costs at most $\mathbb{E}\,c\cdot W'\le\rho\,c\cdot x$. It is
+connected and even, so it has an Euler circuit, and shortcutting the circuit to
+first visits does not increase the cost because $c$ is a metric.
+\end{proof}
+
+Accordingly we call $\rho$ the \emph{ratio} of a random tour with
+$\mathbb{E}W_\ell\le\rho/2$ on every label. The lemma requires no optimality
+of $x$: the bound concerns the integrality gap at every half-integral point.
+
+\subsection{Atoms and the four-cut decomposition}\label{subsec:decomposition}
+
+\begin{definition}\label{def:atom}
+An \emph{atom} is a simple $4$-regular graph with at least five vertices in
+which every proper cut has at least six edges.
+\end{definition}
+
+All cuts of a $4$-regular graph are even, so a simple connected $4$-regular graph
+is an atom exactly when it is $4$-edge-connected and has no proper cut of size
+four. An atom remains connected after deleting any two vertices: a singleton
+component is excluded by simplicity, and two components with at least two
+vertices each would need twelve of the eight edge ends leaving the deleted pair.
+
+Let $G$ be a loopless $4$-regular $4$-edge-connected multigraph and let
+$\delta(X)$ be a proper cut of size four. \emph{Splitting} $G$ at $\delta(X)$
+produces the two graphs
+\[
+ G_1=G/\overline X,\qquad G_2=G/X,
+\]
+obtained by contracting the complement $\overline X$ of $X$ to a single vertex
+$\bar x$, respectively $X$ to a single vertex $x$. The four labels of
+$\delta(X)$ belong to both graphs: in $G_1$ they are the labels at $\bar x$, in
+$G_2$ the labels at $x$.
+
+\begin{lemma}\label{lem:split}
+Both graphs $G_1$ and $G_2$ are loopless, $4$-regular and
+$4$-edge-connected, and each has fewer vertices than $G$ and at least three.
+\end{lemma}
+
+\begin{proof}
+The new vertex has degree $d(X)=4$, and other degrees are unchanged. A cut of
+$G_1$ becomes a cut of $G$ of the same size when $\bar x$ is replaced by
+$\overline X$, so it has at least four labels. Since $|X|,|\overline X|\ge2$,
+the orders are $|X|+1<|V(G)|$ and at least three.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal}
+Let $G$ be a loopless $4$-regular $4$-edge-connected multigraph with at least
+three vertices and without proper cuts of size four. Then either $G$ has three
+vertices and is a \emph{doubled triangle}, with two parallel labels between
+each pair of vertices, or $G$ is an atom.
+\end{lemma}
+
+\begin{proof}
+On three vertices let $m_{ab},m_{bc},m_{ca}$ be the multiplicities. The degree
+equations $m_{ab}+m_{ac}=m_{ab}+m_{bc}=m_{ac}+m_{bc}=4$ give $m=2$ throughout.
+Let $G$ have at least four vertices. Two parallel labels between $u$ and $v$
+would give $d(\{u,v\})\le8-4=4$ with at least two vertices on the other side,
+a proper cut of size at most four. So $G$ is simple. A simple $4$-regular
+graph has at least five vertices, and its proper cuts are even and larger than
+four.
+\end{proof}
+
+Starting from $H=H(x)$ and splitting repeatedly until no piece has a proper cut
+of size four, we obtain by Lemmas~\ref{lem:split} and~\ref{lem:terminal} a
+finite set of \emph{terminal pieces}, each a doubled triangle or an atom. We
+call the atoms among them the \emph{atoms of the decomposition}. The
+decomposition is in general not unique, because four-edge cuts can cross; all
+statements below refer to one fixed decomposition and hold for every choice.
+
+The splitting can be read backwards. A \emph{join} of two loopless
+$4$-regular graphs at vertices $u$ of the first and $w$ of the second deletes
+$u$ and $w$, matches the four labels at $u$ bijectively with the four labels at
+$w$, and concatenates matched labels into single labels. The graph $G$ above is
+the join of $G_1$ at $\bar x$ and $G_2$ at $x$, where each label of
+$\delta(X)$ is matched with itself. Recording the joins gives a tree whose
+nodes are the terminal pieces. When a piece is split, each of its old join
+vertices survives in exactly one daughter, so distinct joins at a piece use
+distinct vertices. Figure~\ref{fig:4cut-decomposition} shows an example.
+
+\input{figures/fig_4cut_decomposition}
+
+\begin{definition}\label{def:doubled-cycle}
+A \emph{doubled cycle} of length $h\ge3$ is a cycle of length $h$ with every
+edge replaced by two parallel labels, called a \emph{link}. At a vertex of a
+doubled cycle the \emph{natural pairing} groups the four labels into the two
+links at that vertex.
+\end{definition}
+
+A doubled triangle is a doubled cycle of length three. If two doubled cycles
+are joined at vertices $u$ and $w$ and the join maps the natural pairing at
+$u$ to the natural pairing at $w$, the result is a doubled cycle whose length is
+the sum of the two lengths minus two. Combining pieces in this way as long as
+possible gives a \emph{reduced decomposition}: its pieces are atoms and doubled
+cycles, and at every join of two doubled cycles the two natural pairings
+disagree. Such joins are called \emph{transverse}. Section~\ref{sec:ten-sevenths}
+works with doubled triangles; Sections~\ref{sec:bipartite}
+and~\ref{sec:uniform-excess} use the reduced form and the necklaces defined
+next.
+
+\begin{definition}\label{def:bundle}
+A \emph{bundle} of $H$ is a set of two distinct labels. Two bundles are
+\emph{equivalent} if their symmetric difference is a cut, the empty cut
+included. A \emph{necklace} is an equivalence class containing at least three
+bundles. A connected partition $P$ of $V(H)$ is \emph{reduced} if no bundle
+of a necklace has both its labels between the same two distinct parts of $P$.
+\end{definition}
+
+Distinct equivalent bundles are disjoint, since $H$ has no cut of size two. The
+links of a doubled-cycle piece of length $h\ge3$ in a reduced decomposition are
+$h$ equivalent bundles of $H$: removing two links splits the cycle into two
+arcs, and the vertices of $H$ represented by one arc together with the
+subtrees of pieces hanging from it form a shore whose cut consists of exactly
+those four labels.
+
+\subsection{Even sets and the uniform law}\label{subsec:even-sets}
+
+An edge set $A$ of $G$ is \emph{even} if every vertex has even degree in
+$(V,A)$. The even sets form the binary cycle space $\mathcal{C}(G)$, a vector
+space over the field with two elements under symmetric difference. We write
+$U$ for a uniformly random element of $\mathcal{C}(G)$. More generally, for a set
+$T$ of vertices of even size, a \emph{$T$-join} is an edge set whose vertices
+of odd degree are exactly those of $T$.
+
+\begin{lemma}[Parity routing]\label{lem:routing}
+Let $G$ be connected, let $S$ be a spanning tree and let $|T|$ be even. For every
+$Z\subseteq E\setminus S$ there is exactly one $T$-join $A$ with
+$A\setminus S=Z$. In particular $|\mathcal{C}(G)|=2^{|E|-|V|+1}$.
+\end{lemma}
+
+\begin{proof}
+We need $Y\subseteq S$ whose odd vertices form the symmetric difference of $T$
+and the odd vertices of $Z$, a set of even size. At a leaf of $S$ the
+requirement decides whether the leaf edge is in $Y$. Delete the leaf, correct
+the requirement at its neighbour and continue. The last vertex imposes no
+condition, by parity.
+\end{proof}
+
+\begin{lemma}[Projection]\label{lem:projection}
+Let $G$ be connected and let $P$ be a connected partition. Then $U\cap\delta P$
+is a uniformly random element of $\mathcal{C}(G/P)$. Moreover, if $F$ is a set of
+labels such that $G-F$ is connected, then $U\cap F$ is uniformly distributed
+on all subsets of $F$.
+\end{lemma}
+
+\begin{proof}
+Summing degrees over a part shows that $U\cap\delta P$ is even in $G/P$.
+Conversely, fix an even set $B$ of $G/P$. Its completions to an even set of $G$
+are chosen independently inside the parts, and in a part $X$ one needs a
+$T_X$-join of $G[X]$ for a set $T_X$ of even size determined by $B$. By
+Lemma~\ref{lem:routing} their number does not depend on $B$. For the second
+statement prescribe $U\cap F$ arbitrarily; the resulting parity demands on the
+connected graph $G-F$ have even total and are met by the same number of
+completions.
+\end{proof}
+
+\begin{lemma}[Local laws]\label{lem:local}
+Let $G$ be connected.
+\begin{enumerate}
+\item[(a)] Every label that is not a bridge lies in $U$ with probability
+$\tfrac12$.
+\item[(b)] Let $v$ be a vertex of degree $d$ whose deletion leaves $j$
+components. Then $U\cap\delta(v)$ is uniform among the subsets of
+$\delta(v)$ that meet the labels to each component in an even number. In
+particular $v$ is isolated in $(V,U)$ with probability $2^{j-d}$.
+\item[(c)] If $G$ is $4$-edge-connected, then $j\le\lfloor d/4\rfloor$ in
+\textup{(b)}. If $G$ is moreover $4$-regular, then $U\cap\delta(v)$ is uniform
+on the eight even subsets of $\delta(v)$, for every vertex $v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), adding a circuit through the label is a measure-preserving involution
+that changes its status. For (b), contract $v$ and each component of $G-v$ and
+apply Lemma~\ref{lem:projection}; the quotient is a star of $j$ bundles, and its
+even sets are those meeting each bundle evenly. In (c) each component of
+$G-v$ receives at least four labels from $v$.
+\end{proof}
+
+For an edge set $A$ and a connected partition $P$, let $\kappa(P,A)$ denote the
+number of components of the graph with vertex set $P$ and edge set
+$A\cap\delta P$, isolated vertices included. For the partition into single
+vertices we write $\kappa(A)$. Let $C(G)$ be the expected number of components
+of $(V,U)$ that contain at least one edge; these components are called
+\emph{nonempty}.
+
+\begin{lemma}\label{lem:monotone}
+If $P$ is a connected partition of $G$, then $C(G/P)\le C(G)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:projection} we may realize the uniform even set of $G/P$ as
+$U\cap\delta P$. Each nonempty component of the projection contains an edge of
+some nonempty component of $(V,U)$, and distinct components of the projection
+receive distinct components of $(V,U)$ in this way.
+\end{proof}
+
+\subsection{Star laws}\label{subsec:star-laws}
+
+Let $v$ be a vertex of degree four. The even subsets of $\delta(v)$ are the
+empty set, the full set and the six pairs. The six pairs fall into three
+\emph{pairings}, partitions of $\delta(v)$ into two pairs. We say that an even
+set $A$ is in \emph{class $\pi$} at $v$ if $A\cap\delta(v)$ is a block of the
+pairing $\pi$, and in \emph{class $0$} if $A\cap\delta(v)$ is empty or full.
+Complementing $A$ in a $4$-regular graph preserves every class. A random even
+set is \emph{complement-invariant} if it has the same law as its complement.
+
+\begin{definition}\label{def:star-law}
+For $\tfrac12\le z\le\tfrac23$, the \emph{symmetric star law} $S(z)$ assigns
+probability $z/4$ to each of the six pairs and probability
+$o(z)=\tfrac12-\tfrac34z$ to each of the empty and the full set. A random
+even set has star law $S(z)$ at $v$ if $A\cap\delta(v)$ has law $S(z)$.
+\end{definition}
+
+Under $S(z)$ every label at $v$ is selected with probability
+$3\cdot\frac z4+o(z)=\frac12$, and for every pairing $\pi$ the two blocks of $\pi$
+contain an odd number of selected labels with probability $z$. Mixtures of
+star laws are linear: a mixture with weights $w_i$ of laws with star laws
+$S(z_i)$ has star law $S(\sum_iw_iz_i)$. By Lemma~\ref{lem:local}(c) the
+uniform even set of a $4$-regular $4$-edge-connected graph has star law
+$S(\tfrac12)$ at every vertex.
+
+A \emph{$2$-factor} is a spanning $2$-regular set of labels. A random
+$2$-factor $F$ is a \emph{pair-uniform factor law} if each of the six pairs at
+each vertex equals $F\cap\delta(v)$ with probability $\tfrac16$. In a
+$4$-regular graph the complement of a $2$-factor is a $2$-factor, and pairs
+complementary at a vertex lie in the same pairing. Hence replacing $F$ by its
+complement with probability $\tfrac12$, independently, preserves pair-uniformity
+and gives a complement-invariant even set with star law $S(\tfrac23)$.
+Conversely an even set with star law $S(\tfrac23)$ is almost surely a
+$2$-factor, since $o(\tfrac23)=0$. Throughout, pair-uniform factor laws are
+taken in this complement-invariant form.
+
+\begin{lemma}\label{lem:triangle}
+Let $Y$ be a complement-invariant random even set of a $4$-regular graph with
+star law $S(\zeta)$ at the three vertices of a triangle with labels
+$\ell_1,\ell_2,\ell_3$. Then all three labels belong to $Y$ with probability
+$o(\zeta)=\tfrac12-\tfrac34\zeta$.
+\end{lemma}
+
+\begin{proof}
+At a corner the two triangle labels have equal status when $Y$ meets the star
+there in the pair they form, in the complementary pair, or in the empty or full
+set. This has probability $\frac\zeta2+2o(\zeta)=1-\zeta$. The number of
+corners with equal status is $1$ or $3$, because the number of corners with
+unequal status is even. Its mean is $3(1-\zeta)=1+2\Pr(\text{all equal})$, so all
+three labels have the same status with probability $1-\tfrac32\zeta=2o(\zeta)$.
+By complement invariance half of this mass has all three labels present.
+\end{proof}
+
+\subsection{Doubled completion}\label{subsec:completion}
+
+Let $G'$ be a connected graph and $A$ a random subset of its labels. Given
+$A$, contract the components of $(V(G'),A)$ and choose a spanning tree $D$ of
+the contracted graph. Then $A\cup D$ is connected and spanning, and
+$\mathbf{1}_A+2\cdot\mathbf{1}_D$ has the same odd vertices as $A$.
+
+\begin{lemma}[Budget identity]\label{lem:budget}
+Let $c\ge0$ be prices on the labels of $G'$, and let $D=D(A,c)$ be the tree
+chosen by Kruskal's algorithm~\cite{Kru56} on the contracted graph. For $t\ge0$ let $P_t$
+be the partition of $V(G')$ into the components of the labels of price at most
+$t$. Then
+\[
+ c(D)=\int_0^\infty\bigl(\kappa(P_t,A)-1\bigr)\,dt .
+\]
+\end{lemma}
+
+\begin{proof}
+After the labels of price at most $t$ have been examined, the current components
+are those of $A$ together with these labels, and there are $\kappa(P_t,A)$ of
+them. Kruskal's algorithm still has to add $\kappa(P_t,A)-1$ labels, each of
+price larger than $t$. Integrate over $t$.
+\end{proof}
+
+\begin{proposition}[Completion]\label{prop:completion}
+Let $A$ be a random subset of the labels of a connected graph $G'$ and let
+$\beta\ge0$. Suppose that
+\begin{equation}\label{eq:completion-test}
+ \mathbb{E}\bigl(\kappa(P,A)-1\bigr)\le\beta\,|\delta P|
+\end{equation}
+for every connected partition $P$ of $V(G')$. Then:
+\begin{enumerate}
+\item[(a)] for every price vector $c\ge0$, $\mathbb{E}\,c(D(A,c))\le\beta\sum_\ell c_\ell$;
+\item[(b)] there is a coupling of $A$ with a random set $D$ that is always a
+spanning tree of the graph obtained from $G'$ by contracting the components of
+$A$, such that $\Pr(\ell\in D)\le\beta$ for every label $\ell$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (a), every label of $\delta P_t$ has price larger than $t$, so
+Lemma~\ref{lem:budget} and \eqref{eq:completion-test} give
+\[
+ \mathbb{E}\,c(D)\le\int_0^\infty\beta\,|\delta P_t|\,dt
+ \le\beta\int_0^\infty\bigl|\{\ell:c_\ell>t\}\bigr|\,dt=\beta\sum_\ell c_\ell .
+\]
+For (b), assign to every value of $A$ a distribution on the spanning trees of
+the corresponding contracted graph, and let $K\subseteq\mathbb{R}^{E(G')}$ be
+the set of resulting vectors $(\Pr(\ell\in D))_\ell$. It is a weighted
+Minkowski sum of finitely many polytopes, so $K+\mathbb{R}_{\ge0}^{E(G')}$ is closed
+and convex. If $\beta\mathbf{1}$ were not in it, a separating vector $c$
+would satisfy $\beta\sum_\ell c_\ell<c\cdot y$ for all $y$ in the set; the
+orthant forces $c\ge0$, and taking for $D$ the Kruskal tree at prices $c$
+contradicts (a).
+\end{proof}
+
+Part (a) is algorithmic once $A$ can be sampled, and part (b) gives one
+distribution that serves all prices at once. For a fixed $A$ the
+inequalities~\eqref{eq:completion-test} describe the dominant of a spanning
+tree polytope~\cite{Edm71,Ful71}; the averaging is the argument of Carr and
+Vempala~\cite{CV04}. For the analogous total-load test and the underlying
+completion argument, see the proof of Proposition~2.6 of~\cite{Kur26Cubic}.
+
+\subsection{The quartic uniform baseline}\label{subsec:baseline}
+
+We now bound the number of nonempty components of a uniform even set of an
+atom. The bound and its proof are those of~\cite[Section~4, especially Lemma~4.5]{Kur26Cubic};
+we include them because all later estimates rest on them.
+
+\begin{lemma}[Edge deletion]\label{lem:delete}
+Let $G$ be a connected loopless multigraph and let $xy$ be a label without
+parallel copies. Suppose that $R=G-\{x,y\}$ is nonempty and connected and that
+$x$ and $y$ are incident with $a\ge1$ and $b\ge1$ labels other than $xy$. Then
+\[
+ C(G)\le C(G-xy)+2^{1-a-b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be the space of sets $Z$ of labels other than $xy$ that have even
+degree at every vertex of $R$. The labels of $Z$ between $\{x,y\}$ and $R$ are
+even in number, so $x$ and $y$ have equal parity in $Z$, and
+$U\mapsto U\setminus\{xy\}$ maps $\mathcal{C}(G)$ isomorphically onto $\Sigma$. The
+subspace $\Sigma'=\mathcal{C}(G-xy)$ consists of the $Z\in\Sigma$ with even degree
+at $x$; it has index two, because a path from $x$ to $y$ through $R$ lies in
+$\Sigma\setminus\Sigma'$.
+
+Let $K$ be the label set of a nonempty connected even subgraph of $R$. It is a
+component of the random set exactly when $Z$ contains $K$ and no other label at
+a vertex of $K$. The sets $Z\in\Sigma$ with this property form a coset
+$K+\Sigma_K$, and those in $\Sigma'$ the coset $K+(\Sigma_K\cap\Sigma')$. Since
+$|\Sigma_K|/|\Sigma_K\cap\Sigma'|=|\Sigma_K+\Sigma'|/|\Sigma'|\le|\Sigma|/|\Sigma'|$,
+the event is at least as likely in $\Sigma'$ as in $\Sigma$. So the expected
+number of nonempty components inside $R$ does not decrease on deleting $xy$.
+
+Call the labels between $\{x,y\}$ and $R$ ports. If no port is chosen, no
+nonempty component meets $\{x,y\}$. Otherwise there are one or two such
+components, and two only if $x$ and $y$ lie in different components, which
+forces $xy\notin U$ and $Z\in\Sigma'$. If $q$ is the probability of two such
+components under $\Sigma'$, it is $q/2$ under $\Sigma$. By
+Lemma~\ref{lem:projection}, applied to the connected parts $\{x,y\},V(R)$ in
+$G$ and $\{x\},\{y\},V(R)$ in $G-xy$, no port is chosen with probability
+$2^{1-a-b}$ in $G$ and $2^{2-a-b}$ in $G-xy$. The expected numbers of these
+components are $1-2^{1-a-b}+q/2$ and $1-2^{2-a-b}+q$, and the first exceeds the
+second by at most $2^{1-a-b}$.
+\end{proof}
+
+Suppressing a vertex of degree two with two distinct neighbours does not change
+$C$, since both of its labels are selected together. In an atom $H$ the graph
+$H-\{u,v\}$ is connected for every edge $uv$, so Lemma~\ref{lem:delete} with
+$a=b=3$ gives
+\begin{equation}\label{eq:delete33}
+ C(H)\le C(H-uv)+\tfrac1{32}.
+\end{equation}
+
+A \emph{smoothing} at a vertex $v$ of an atom deletes $v$ and joins its four
+neighbours by two disjoint new edges. There are three smoothings at $v$, and
+one is \emph{admissible} if the result is an atom.
+
+\begin{lemma}[Smoothing]\label{lem:twin}
+Let $v$ be a vertex of an atom of order at least six. If no smoothing at $v$ is
+admissible, then some neighbour of $v$ is adjacent to the other three
+neighbours of $v$.
+\end{lemma}
+
+\begin{proof}
+Let $R=H-v$ and call the neighbours of $v$ terminals. A smoothing that is not
+admissible has a proper cut with at most four edges; indeed a parallel pair or a
+disconnection would give such a cut. Let $Y$ be a shore, let $e_R(Y)$ be the
+number of edges of $R$ leaving $Y$, and let $\tau$ be the number of terminals in
+$Y$. In $H$ we have $e_R(Y)+\tau\ge6$ and $e_R(Y)+4-\tau\ge6$, and $e_R(Y)\le4$.
+Hence $\tau=2$, $e_R(Y)=4$, no new edge crosses, and $Y$ contains both ends of one
+new edge and neither end of the other.
+
+Suppose that no smoothing is admissible. Fix a terminal $t_0$, take shores
+$Y_1,Y_2,Y_3$ for the three smoothings with $t_0\notin Y_i$, and label each
+vertex $z$ of $R$ by the vector in $\{0,1\}^3$ whose $i$th coordinate records
+whether $z\in Y_i$. The terminals receive $000,011,101,110$. Counting each
+edge of $R$ with the Hamming distance of its end labels gives
+$e_R(Y_1)+e_R(Y_2)+e_R(Y_3)=12$. For an even label $\sigma$ the class
+$X_\sigma$ contains exactly one terminal, so $d(X_\sigma)-1$ edges of $R$ leave
+it, which is $3$ for a singleton and at least $5$ otherwise. Summing over the
+four even labels, an edge between two even classes is counted twice and has
+distance two, and an edge from an even class to an odd class is counted once
+and has distance at least one. The sum is therefore at most $12$ and at least
+$4\cdot3$. Equality forces each even class to be a single terminal, no edges
+between different odd classes, and distance one on every edge between a terminal
+and an odd class.
+
+A nonempty odd class has neighbours only among the three terminals at distance
+one, so it is not a single vertex and has $d\ge6$. The terminals send only
+twelve edge ends into $R$, so at most two odd classes are nonempty. If none is,
+$H$ has order five. If two are, say $X,X'$, then $d(X)=d(X')=6$, no edges join
+terminals, and the terminal with no neighbour in $X$ sends its three edges in
+$R$ to $X'$, so $d(X'\cup\{t\})=4$, a proper cut. Hence exactly one odd class
+is nonempty, and the terminal with no neighbour in it is adjacent to the other
+three terminals.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+Let $uv$ be an edge of an atom $H$ of order $n\ge6$ such that no smoothing at
+$u$ or at $v$ is admissible. Then $u$ and $v$ have three common neighbours, no
+two of them adjacent. Deleting $u$ and $v$ and joining these three vertices by
+a triangle gives an atom $H'$ of order $n-2$, and
+\[
+ C(H-uv)\le C(H')+\tfrac1{16}.
+\]
+\end{lemma}
+
+\begin{proof}
+An atom of order at least six contains no $K_4$, since four mutually adjacent
+vertices would have only four edges leaving them. By Lemma~\ref{lem:twin} there
+are neighbours $u'$ of $u$ and $v'$ of $v$ with $N[u']=N[u]$ and $N[v']=N[v]$,
+where $N[z]$ is $z$ together with its neighbours. If $u,u',v,v'$ were distinct
+they would span a $K_4$; in every other case $N[u]=N[v]$. So $u,v$ have three
+common neighbours $a_1,a_2,a_3$, pairwise nonadjacent since $H$ has no $K_4$.
+
+Let $R=H-\{u,v,a_1,a_2,a_3\}$. Each $a_i$ has two \emph{ports}, edges to $R$.
+Six edges leave $R$, so $R$ is nonempty, connected (each component would need
+four exits) and not a single vertex. Thus $H'$ is simple, $4$-regular and of
+order at least five. A proper cut of $H'$ keeping the triangle on one side lifts
+to a cut of $H$ of the same size by putting $u,v$ on that side; a cut separating
+$a_i$ from the other two crosses two triangle edges and lifts by putting $u,v$ with
+the other two, so that $ua_i$ and $va_i$ cross instead. Hence $H'$ is an atom.
+
+The graphs $H-uv$ and $H'$ share the graph $M$ formed by $R$, the vertices
+$a_i$ and the ports, and differ in a gadget on $a_1,a_2,a_3$: the complete
+bipartite graph $K_{2,3}$ with sides $\{u,v\}$ and $\{a_1,a_2,a_3\}$, or a triangle.
+For a uniform even set of either graph, its trace $Z$ on $M$ is any subset with
+even degrees on $R$, so $0$ or $2$ of the $a_i$ are odd in $Z$, and the rest is a
+join in the gadget whose number of choices ($4$ and $2$) does not depend on $Z$.
+So $Z$ has the same law in both graphs, the gadget part is uniform given $Z$, and
+the chosen ports are uniform among the $32$ even subsets of the six ports.
+Components inside $R$ depend on $Z$ only. Suppose the $a_i$ with chosen ports lie
+in $k$ distinct components of $Z$. The expected numbers of nonempty components
+meeting the gadget are as follows.
+\begin{center}
+\begin{tabular}{c|c|cc|c}
+chosen ports at $a_1,a_2,a_3$ & subsets & triangle & $K_{2,3}$ & increase\\ \hline
+$0,0,0$ & $1$  & $1/2$ & $3/4$ & $1/4$\rule{0pt}{2.6ex}\\
+$2,0,0$ & $3$  & $1$ & $5/4$ & $1/4$\\
+$1,1,0$ & $12$ & $1$ & $1$ & $0$\\
+$2,2,0$ & $3$  & $(k+1)/2$ & $(3k+1)/4$ & $(k-1)/4\le1/4$\\
+$2,1,1$ & $12$ & $(k+1)/2$ & $(k+1)/2$ & $0$\\
+$2,2,2$ & $1$  & $(k+1)/2$ & $1,\ 3/2,\ 9/4$ for $k=1,2,3$ & $\le1/4$
+\end{tabular}
+\end{center}
+With no odd $a_i$ the triangle offers $\varnothing$ and the whole triangle, and
+$K_{2,3}$ offers $\varnothing$ and its three $4$-circuits. With two odd vertices
+$a_i,a_j$ the triangle offers $a_ia_j$ and the path through the third vertex,
+while $K_{2,3}$ offers two paths of length two and two of length four. In the
+second row only the circuit through the two vertices without chosen ports adds a
+component. In the fourth row only the circuit through the two vertices with
+chosen ports can merge their components. In the last row a circuit of $K_{2,3}$
+merges the components of two of the $a_i$, which reduces the count in two cases
+out of three when $k=2$ and always when $k=3$. The mean increase is at most
+$\frac1{32}(1+3+3+1)\cdot\frac14=\frac1{16}$.
+\end{proof}
+
+\begin{proposition}[Uniform baseline]\label{prop:baseline}
+For every atom $H$ of order $n$ and every edge $e$ of $H$,
+\[
+ C(H-e)\le\frac n{16}+\frac{21}{32},\qquad C(H)\le\frac n{16}+\frac{11}{16}.
+\]
+\end{proposition}
+
+\begin{proof}
+The second bound follows from the first by~\eqref{eq:delete33}. We prove the
+first by induction on $n$. For $n=5$, $H=K_5$; two vertex-disjoint nonempty even
+sets would need six vertices, so every nonempty even set of $K_5-e$ is connected,
+and $C(K_5-e)=1-2^{-5}=\frac{31}{32}$, which is the bound.
+
+Let $n\ge6$ and $e=uv$. Suppose some smoothing at $u$ is admissible, joining
+$v$ to the neighbour $x$ of $u$. Lemma~\ref{lem:delete} applied to the edge $ux$
+of $H-uv$, with $a=2$ and $b=3$, gives $C(H-uv)\le C(H-uv-ux)+\frac1{16}$. In
+$H-uv-ux$ the vertex $u$ has degree two with distinct neighbours, and
+suppressing it gives the smoothed atom of order $n-1$ without its new edge $vx$.
+By induction $C(H-uv)\le\frac{n-1}{16}+\frac{21}{32}+\frac1{16}$. An admissible
+smoothing at $v$ is handled in the same way. If there is none at either end,
+Lemma~\ref{lem:exceptional} and the second bound for $H'$ give
+$C(H-uv)\le\frac{n-2}{16}+\frac{11}{16}+\frac1{16}=\frac n{16}+\frac{20}{32}$.
+\end{proof}
+
+\subsection{Quotients of atoms}\label{subsec:quotients}
+
+Let $H$ be an atom and $P$ a connected partition of $V(H)$ with $p\ge3$ parts,
+and put $J=H/P$ and $m=|E(J)|=|\delta P|$. A vertex of $J$ is \emph{light} if
+its part is a single vertex of $H$ and \emph{heavy} otherwise; $l$ denotes the
+number of lights. Lights have degree four. A heavy part $X$ has at least two
+vertices and its complement contains at least two parts, so $d(X)\ge6$. Every
+cut of $J$ is a cut of $H$; hence every cut of $J$ has at least four labels, and
+every cut of size four has a shore consisting of one light. Two lights are
+joined by at most one label, because $H$ is simple.
+
+The next lemma expands each heavy vertex of degree $d$ into a tree of $d/2-1$
+vertices of degree four. A cycle of $d/2$ vertices would also work but is one
+vertex too large for the estimates of Section~\ref{sec:ten-sevenths}.
+
+\begin{lemma}[Tree expansion]\label{lem:tree-expansion}
+Let $G$ be an Eulerian loopless multigraph with at least four vertices in which
+every cut has at least four labels and every cut with four labels has a shore
+consisting of a single vertex of degree four. Let $v$ be a vertex of degree
+$d\ge6$. Then $v$ can be replaced by two adjacent vertices $x$, of degree four,
+and $y$, of degree $d-2$, distributing the labels at $v$ among them, so that the
+new graph has the same properties.
+\end{lemma}
+
+\begin{proof}
+Call the labels at $v$ ports and identify each with its end in $R=V\setminus\{v\}$.
+We give three ports to $x$ and the other $d-3$ to $y$, and join $x$ to $y$. Parity
+and looplessness are clear. A cut keeping $x$ and $y$ together is a cut of $G$
+with the same shores, apart from $v$. A cut with shore $\{x\}$ or $\{y\}$ has size
+$4$ or $d-2$ and a singleton shore. Every other cut has shores $\{x\}\cup S$ and
+$\{y\}\cup(R\setminus S)$ with $\varnothing\ne S\subsetneq R$, both of size at
+least two, and if $j$ of the three ports of $x$ end in $S$ its size is
+\[
+ d(S)+4-2j,
+\]
+where $d(S)$ is taken in $G$. It must be at least six. This holds automatically
+for $j\le1$. For $j=2$ it fails exactly when $d(S)=4$; then $S$ is a single
+vertex of degree four, because the other shore of $\delta(S)$ contains $v$ and
+$R\setminus S$. For $j=3$ it fails exactly when $d(S)=6$, the case $d(S)=4$
+being excluded as before. Hence the split is good if and only if
+\begin{enumerate}
+\item[(i)] $x$ receives at most one port at each neighbour of degree four, and
+\item[(ii)] no set $S\subsetneq R$ with $d(S)=6$ receives all three ports of $x$.
+\end{enumerate}
+A neighbour $u$ of degree four joined to $v$ by $k$ labels gives
+$d(\{u,v\})=4+d-2k\ge6$, so $k\le(d-2)/2$.
+
+\emph{The case $d\ge8$.} Call a triple of ports \emph{admissible} if it
+satisfies (i), and call it \emph{bad} if it violates (ii). Admissible pairs exist,
+and every admissible pair extends to an admissible triple: a pair forbids at most
+the other ports at the neighbours of degree four that it uses, at most $3+3<8$
+ports in all when $d=8$, and at most $4+4<d$ when $d\ge10$. Suppose every
+admissible triple is bad, and call a set $S\subsetneq R$ with $d(S)=6$
+\emph{maximal} if it is inclusion-maximal among such sets. For any two sets
+$A,B$ of vertices,
+\[
+ d(A)+d(B)=d(A\setminus B)+d(B\setminus A)+2\,e\bigl(A\cap B,\,V\setminus(A\cup B)\bigr).
+\]
+If $A\ne B$ are maximal and share at least two ports, then $v$ lies outside
+$A\cup B$ and the last term is at least $4$, so $d(A\setminus B)=d(B\setminus
+A)=4$. Both differences are nonempty, so they are single vertices of degree
+four, and $A\cap B$ receives exactly two ports.
+
+Fix an admissible pair. The maximal sets containing it cover all $d$ ports: a
+permitted third port lies in a bad triple, and a forbidden one sits at a
+neighbour already containing a port of the pair. No single set $S\subseteq R$
+contains all ports, since then $d(S)\ge d>6$. So at least two maximal sets
+contain the pair, and any two of them meet in exactly two ports. If some
+neighbour $u$ carried two ports, then choosing one of them together with a
+port elsewhere gives an admissible pair whose maximal sets all contain $u$, and
+hence at least three common ports, a contradiction; if all ports sit at one
+neighbour, every pair there is admissible and the same contradiction arises.
+Thus the $d$ neighbours are distinct. Each maximal set $S$ containing the fixed
+pair differs from another such set by one vertex of degree four, so it receives
+at most three ports. Each of the $d-2$ remaining ports $p_i$, at the neighbour
+$u_i$, lies in a maximal set $S_i$ that receives exactly the pair and $p_i$.
+For $i\ne j$ the difference $S_i\setminus S_j$ is a single vertex containing the
+end of $p_i$, so $S_i=X\cup\{u_i\}$ for one set $X$. The set $X$ contains the two
+neighbours carrying the pair and misses $v$ and all $u_i$, so $b=d(X)\ge6$.
+From $6=d(X\cup\{u_i\})=b+4-2e(X,u_i)$ we get $e(X,u_i)=(b-2)/2\ge2$ for each of
+the $d-2\ge6$ indices, so the labels leaving $X$ other than the two ports
+number at least $(d-2)(b-2)/2>b-2$, a contradiction.
+
+\emph{The case $d=6$.} Here $y$ also has degree four, each neighbour of degree
+four carries at most two ports, and we additionally require each such pair of
+ports to be divided between $x$ and $y$ (otherwise the shore formed by $y$ or
+$x$ and that neighbour would have only four edges). Extending these disjoint
+pairs to three pairs of ports and choosing one port from each pair gives at least
+four unordered splits into two triples satisfying (i) for both triples. Call
+such a split bad if some $S\subsetneq R$ with $d(S)=6$ contains one of the
+triples; say $S$ receives $i$ ports. Then $R\setminus S$ has
+$d(R\setminus S)=12-2i\ge4$, so $i\le4$. If $i=4$, then $R\setminus S$ is a single
+vertex of degree four whose two ports both lie in the opposite triple, which the
+division requirement forbids. So $i=3$, $S$ receives exactly one triple, and
+exactly $3$ edges of $G-v$ join $S$ to $R\setminus S$. In particular
+$d(R\setminus S)=6$ and $R\setminus S$ receives exactly the other triple, so
+either triple of a bad split can be taken as the one received. Given two
+different bad splits, two triples from different splits share one or two ports,
+and replacing one triple by its complement if necessary we obtain sets
+$S_1,S_2$ of this kind whose triples share exactly one port. Then $S_1\setminus S_2$ and $S_2\setminus S_1$ receive two
+ports each, both from one triple, so neither is a single vertex of degree four;
+each has at least six edges in $G$ and at least four in $G-v$. But in $G-v$ the
+identity above gives
+$d_{G-v}(S_1\setminus S_2)+d_{G-v}(S_2\setminus S_1)\le d_{G-v}(S_1)+d_{G-v}(S_2)=6$,
+a contradiction. So at most one split is bad, and a good split exists.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-quotient}
+Let $H$ be an atom and $P$ a connected partition with $p\ge4$ parts, and let
+$J=H/P$ have $l$ lights. Then
+\[
+ \mathbb{E}\bigl(\kappa(P,U)-1\bigr)\le-\frac5{16}+\frac3{16}\,l
+ +\sum_{\text{heavy }v}u_{d_v},
+ \qquad u_d=\frac{d/2-1}{16}+2^{\lfloor d/4\rfloor-d}.
+\]
+In particular $u_6=\frac5{32}$, and $u_d\le\frac{3d}{64}$ for all even $d\ge6$.
+\end{corollary}
+
+\begin{proof}
+By the remarks before Lemma~\ref{lem:tree-expansion}, $J$ satisfies its
+hypotheses. Apply the lemma repeatedly: a heavy vertex of degree $d$ becomes a
+path-like tree of $(d-6)/2$ vertices from the splits at degrees $d,d-2,\dots,8$,
+followed by the two vertices of the final split at degree six, that is, $d/2-1$
+vertices of degree four. The resulting graph $J^*$ is $4$-regular, has at least
+four vertices, and every cut with four labels has a singleton shore. A parallel
+pair would give a proper cut with at most four labels, so $J^*$ is simple and
+hence an atom, of order $n^*=l+\sum_{\text{heavy}}(d_v/2-1)$. Contracting the
+trees gives $J$, so by Lemma~\ref{lem:monotone} and
+Proposition~\ref{prop:baseline}, $C(J)\le n^*/16+11/16$. By
+Lemma~\ref{lem:projection} the projection of $U$ is uniform on $\mathcal{C}(J)$, and
+$\kappa(P,U)$ is the number of nonempty components plus the number of isolated
+vertices of $J$. By Lemma~\ref{lem:local}, a light is isolated with probability
+$\frac18$ and a heavy vertex of degree $d$ with probability at most
+$2^{\lfloor d/4\rfloor-d}$. Adding these bounds and subtracting one gives the
+claim. Finally $u_6=\frac2{16}+\frac1{32}$, and for $d\ge8$,
+$u_d\le\frac{d-2}{32}+\frac1{64}\le\frac{3d}{64}$.
+\end{proof}

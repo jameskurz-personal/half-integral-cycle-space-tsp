@@ -1,0 +1,605 @@
+\section{Uniform excess and necklaces}\label{sec:uniform-excess}
+
+This section proves Theorem~\ref{thm:intro-uniform} and then uses the
+uniform estimates for a class of points on which the ratio $10/7$ holds
+with no condition on the atoms. We use the bundles, necklaces and reduced
+partitions of Definition~\ref{def:bundle}. We say a bundle survives if both
+labels cross $P$, even if their ends are separated within a shore.
+Write $J=H/P$, $p=|V(J)|$, $m=|E(J)|$, and
+\[
+ D_U(P)=\mathbb E_U[\kappa(P,A)-1],\qquad
+ H_U(H)=\sup_{P}\frac{D_U(P)}m ,
+\]
+where the supremum uses nontrivial reduced partitions, with
+value zero if there are none.
+
+\begin{theorem}[Reduced uniform excess]\label{thm:reduced-uniform}
+For every loopless quartic $4$-edge-connected multigraph and every
+reduced partition with $p\ge3$,
+\[
+                    D_U(P)\le\frac{13}{128}m-\frac{13}{32}.
+\]
+If $J$ has a four-cut with two nonsingleton shores, the subtraction
+can be increased to $15/32$. The supremum of $H_U(H)$ is $13/128$,
+even over simple graphs.
+\end{theorem}
+
+In a \emph{flat simple necklace} the beads form a path of single
+vertices joined consecutively by doubled links, with an end bundle
+into a hub at each end. There is at least one doubled link. The hubs
+are the connected components after removing the beads, and each end
+bundle enters a single hub. We call the instance flat when all its
+necklaces have this form with disjoint bead paths. In the single-atom
+flat case every four-cut with nonsingleton shores cuts off an interval
+of beads of one necklace.
+
+\begin{theorem}[Flat cases]\label{thm:flat-uniform}
+If at most two bundles of each necklace survive and $p\ge3$, then
+\[
+                     D_U(P)\le\frac{37}{384}m-\frac9{32}.
+\]
+This applies to every reduced partition of a flat instance.
+In the single-atom flat case such a partition satisfies
+\[
+          D_U(P)\le\frac3{32}m-\frac5{16}
+                     -\sum_{v:\ d_v\ge6}\frac{d_v-2}{64},
+              \qquad d_v=\deg_J(v).
+\]
+All three slope bounds hold without the subtractions for $p=2$.
+\end{theorem}
+
+\subsection{What a join preserves}
+
+By Lemma~\ref{lem:projection}, contraction of connected parts sends $U$ to
+the uniform law on $\mathcal C(J)$. In particular $D_U(P)=2^{1-m}$ for two
+parts, proving the assertions for $p=2$. For any graph $G$ under
+consideration let $C(G)$ denote the uniform expected number of components
+containing an edge. At a degree-four vertex $v$ condition on all four
+ports being selected. After deletion of $v$, each component meeting
+these ports receives an even number of them. Let $s_{G,v}(\pi)$ be the
+conditional probability of two such components with the specified
+pairing $\pi$ of the ports. Write $s_*(G)$ for the maximum over $v,\pi$,
+or zero if there is no degree-four vertex.
+
+\begin{lemma}\label{lem:uniform-join}
+If $G$ is the join of Eulerian $4$-edge-connected graphs $G_1,G_2$
+at degree-four vertices $v_1,v_2$, then, identifying port names,
+\[
+ C(G)=C(G_1)+C(G_2)-\frac78+
+                  \frac18\sum_\pi s_{G_1,v_1}(\pi)s_{G_2,v_2}(\pi).
+\]
+\end{lemma}
+\begin{proof}
+Each punctured graph is connected, since two components would need
+eight exits. Thus the eight even traces have equal numbers of completions
+on either side. Given the trace, the interiors are independent and
+uniform. The empty trace costs no component. Each nonempty trace
+replaces two components at the caps by one, except when the trace is
+full and both sides split it in exactly the same way. In that case
+two components remain.
+\end{proof}
+
+On a doubled cycle $2C_h$ the odd sector gives one component. In the
+even sector the links are independently full or empty with equal
+probabilities. Count starts of runs of full links, adding one for the
+all-full outcome. Thus
+\begin{equation}\label{eq:cycle-count}
+ C(2C_h)=\frac12+\frac h8+2^{-h-1},\qquad
+ s_{2C_h,v}(\text{natural})=1-2^{2-h}.
+\end{equation}
+Indeed a full star forces two full links, and a split occurs precisely
+when some other link is empty. No other pairing can split.
+
+\subsection{A chain of doubled squares}\label{subsec:square-chain}
+
+Place $L\ge2$ layers of two vertices each between two copies of $K_4$.
+Join successive layers by $K_{2,2}$. At each end divide the clique into
+two pairs and join the two members of each pair to the corresponding
+vertex of the end layer. Equivalently, take two $K_5$ caps and $L$
+doubled squares. Use opposite vertices of each square for the joins,
+identifying the natural pairings transversely between successive
+squares. This gives the stated graph $G_L$, which is simple, quartic
+and $4$-edge-connected by the join construction. Its singleton
+partition is reduced by simplicity. Each square contributes four
+equivalent bundles by lifting its cuts. Its two remaining vertices are
+opposite, so reduction need not remove any of these bundles.
+
+There are $2L+8$ vertices and $4L+16$ labels. By
+\eqref{eq:cycle-count}, $64C(2C_4)=66$, and $64C(K_5)=63$ since
+every nonzero even set there has just one nonempty component. Omitting
+the nonnegative pairing terms at the $L+1$ joins gives
+\[
+ 64C(G_L)\ge126+66L-56(L+1)=70+10L.
+\]
+Add the isolates, each of probability $1/8$, and subtract one. We get
+\begin{equation}\label{eq:square-chain}
+  \frac{D_U(P)}m\ge\frac{26L+70}{64(4L+16)}
+        =\frac1{10}+\frac{4L-324}{640(4L+16)}.
+\end{equation}
+The lower bound exceeds $1/10$ from $L=82$ onwards and tends to
+$13/128$. Thus $H_U\le1/10$ fails in general.
+
+The omitted terms are easy to evaluate. Attach the pieces in order along
+the chain. A square whose vertices next to the join are intact splits only
+along its natural pairing. Successive natural pairings differ, so a join
+of two squares contributes nothing. At either end join $K_5$ splits along
+each pairing with probability $1/8$, by
+Appendix~\ref{subsec:small-certificates}, and the square splits along its
+natural pairing with probability $3/4$, by \eqref{eq:cycle-count}. At the
+last join this probability is unchanged: conditioning on a full exposed star
+leaves four equally likely full/empty choices on the other two links of the
+last square (by equal completion counts in the prefix), of which three force a
+split, while in the all-full fourth choice the prefix beyond the last square
+could only split along a transverse pairing because $L\ge2$. Each end join
+therefore adds
+$8\cdot\frac18\cdot\frac34=\frac34$, and for every $L\ge2$
+\begin{equation}\label{eq:square-chain-exact}
+ 64C(G_L)=10L+\frac{143}2,\qquad
+ \frac{D_U(P)}m=\frac{52L+143}{512(L+4)} .
+\end{equation}
+The exact ratio exceeds $1/10$ if and only if $L\ge78$, that is, from $164$
+vertices on. An exact transfer-matrix computation, compared with full
+enumeration for $L=2,3$, gives the same values; the proof does not use it.
+Figure~\ref{fig:doubled-square-chain} shows the construction.
+
+\input{figures/fig_doubled_square_chain}
+
+This is a failure of the uniform test and not of the ratio. For example, choose
+independently a fair perfect matching at each layer interface and one fair
+attachment from each end pair to give two paths between the cliques. In each
+clique join their ends by a spanning path, ordering the other two vertices
+fairly and independently. This produces a Hamilton cycle
+with every label fair. Each within-pair edge occurs in one of the two
+orders, and the four cross-pair edges are symmetric with total mean two.
+
+\subsection{The quotient tree}
+
+Work in the Eulerian $4$-edge-connected graph $J$. Split at four-cuts
+with two nonsingleton shores. Each shore is connected, since otherwise
+it needs eight exits. The two contractions have smaller order and
+preserve the cut bound. The joins form a tree, each existing cap
+surviving in just one daughter. Combine doubled cycles with agreeing
+natural pairings as in Section~\ref{sec:bipartite}. Before combination
+the only quartic terminal piece of order three is a doubled triangle.
+Call the remaining pieces other than doubled cycles \emph{cores}.
+Every four-cut of a core isolates a degree-four vertex. A quartic core
+is a simple atom, since a parallel pair would give a cut of size at most
+four around its ends. In a core, light means degree four and heavy means
+degree at least six. A position reserved for a join is virtual, and all
+other positions are real.
+
+Contracting the punctured branches incident with a cycle recovers
+that cycle with all labels distinct. Any two links form a cut there.
+Hence all its bundles lift to surviving members of one necklace in $H$.
+The hypothesis on surviving bundles in Theorem~\ref{thm:flat-uniform}
+excludes cycle pieces altogether. In the flat case reduction puts all
+beads of each path together, leaving only the two end bundles as
+possibilities. Under general reduction two real positions cannot be
+consecutive. Thus for a cycle of length $h$ and tree degree $d$,
+\begin{equation}\label{eq:cycle-degree}
+                        d\le h\le2d,\qquad d\ge2 .
+\end{equation}
+
+In the single-atom flat case a nontrivial four-cut of $J$ would lift
+to an interval of beads on one shore. Since the whole path lies in one
+part, this shore consists of one part, a contradiction. Thus $J$ itself
+is a core. With $l$ lights, the expansion in
+Lemma~\ref{lem:app-expansion} gives
+$C(J)\le(l+\sum_{d_v\ge6}d_v/2)/16+11/16$.
+At degree $d$ the deletion exterior has at most $\lfloor d/4\rfloor$
+components. There is one parity equation per such component, so
+isolation has probability at most
+$i_d=2^{\lfloor d/4\rfloor-d}$. Adding $1/8$ per light and at most
+$1/32$ per heavy yields
+\[
+ D_U(P)\le3l/16+\sum_{d_v\ge6}(d_v+1)/32-5/16 .
+\]
+This is the asserted single-atom estimate by the degree sum.
+
+\subsection{Accounting for a specified split}
+
+For a slope $b$ put
+\[
+ w_d=32bd-64i_d,\qquad
+ B_b(G)=64C(G)-\sum_{v\in V(G)}w_{\deg_G(v)}-46.
+\]
+The isolation bound and Lemma~\ref{lem:uniform-join} give
+\begin{align}
+ 64D_U(P)&\le64bm+B_b(J)-18,\label{eq:potential-count}\\
+ B_b(G)-B_b(G_1)-B_b(G_2)&=-10+2w_4+q,\qquad
+ q=8\sum_{\pi}s_1(\pi)s_2(\pi).\label{eq:potential-join}
+\end{align}
+Here $s_j$ denotes the split law at the cap on side $j$. In particular
+$q\le8s_*(G_j)$ on either side, since the other probabilities sum to
+at most one. We apply this to a piece at the instant it is attached,
+before adding its children.
+
+\begin{lemma}\label{lem:core-charges}
+Every core $Q$ satisfies
+\begin{align*}
+ B_{13/128}(Q)&\le-8,&
+ B_{13/128}(Q)+8s_*(Q)&\le-6,\\
+ B_{37/384}(Q)&\le0,&
+ B_{37/384}(Q)+8s_*(Q)-4/3&\le0 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+On a simple atom of order $n$, Lemma~\ref{lem:app-count} gives
+$B_b\le-3-(w_4-4)n$. Here $w_4$ equals $5$ and $13/3$ respectively.
+For the split estimates it suffices that $8s_*\le n-3$ and
+$8s_*\le(13+n)/3$. Lemma~\ref{lem:app-split} gives the first.
+It implies the second up to order eleven, after which $8s_*\le8$
+suffices.
+
+Suppose there is a heavy and $|V(Q)|\ge4$. The tree expansion of
+Lemma~\ref{lem:app-expansion} and contraction give
+\[
+ B_b(Q)\le-3-(w_4-4)l
+             -\sum_{d_v\ge6}(w_{d_v}-2d_v+4).
+\]
+The summands are at least $19/2$ and $17/2$ respectively, using
+$i_d\le1/32$. For the first bound with one heavy there are at least
+three lights. Thus even $s_*\le1$ suffices in both rows.
+At order three $C(Q)\le1$. If two or more vertices are heavy, use
+$w_6=35/2,33/2$ respectively and $w_d\ge w_6$ for $d\ge6$.
+With one heavy it has at least three labels to each light by their
+equal degrees. No light can split since three ports have the same end.
+Now $B_b\le18-2w_4-w_6$ proves both rows.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:flat-uniform}]
+There are only cores. Start from any one and attach children in tree
+order. At $b=37/384$ the increment in \eqref{eq:potential-join} is
+$q-4/3$. Each child pays its increment by Lemma~\ref{lem:core-charges},
+so $B_b(J)\le0$. Apply \eqref{eq:potential-count}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:reduced-uniform}]
+Set $b=13/128$. A single piece must be a core and has $B_b\le-8$.
+Otherwise root at a leaf core, possible by \eqref{eq:cycle-degree}.
+The increment is now $q$. We assign each increment so that a piece
+$Q$ of tree degree $d$ satisfies
+\begin{equation}\label{eq:piece-cost}
+               B_b(Q)+\text{assigned costs}\le6(d-2).
+\end{equation}
+Charge an incoming join to a core entirely to that core. On a join
+from a nonroot core to a cycle charge $\min(q,6)$ to the core and
+the rest to the cycle. For a cycle child of the root, charge all of
+$q$ to the root, which is still an unattached core at this first join.
+Lemma~\ref{lem:core-charges} gives \eqref{eq:piece-cost} for every
+core. Charge a join between cycles to the parent cycle.
+
+Consider a cycle parent of length $h$. To contribute at a join to a
+cycle child the parent side must split on a transverse pairing.
+Both neighbouring positions must already be expanded, since an intact
+neighbour identifies the two ports of one natural block. Moreover all
+$h-2$ other links must be full. Indeed, contract the connected branches
+at the other positions. A missing link breaks the path between the
+two blocks even after this contraction. Conditional on the full star
+the projection to the parent cycle is uniform subject to that star.
+Consequently $q\le\eta=8\cdot2^{2-h}$ at such a join.
+
+There are $a=2d-h$ links with both ends virtual, by counting the
+$2(h-d)$ links incident to real positions. Each possible outgoing
+transverse split requires one of the $a$ forward links at its position.
+By \eqref{eq:cycle-count},
+\[
+ B_b(2C_h)=3h-14+\eta,\qquad 6(d-2)-B_b(2C_h)=3a+2-\eta .
+\]
+An incoming join from a core costs the cycle at most $(2-\eta)_+$,
+since the unexpanded cycle splits with probability $1-\eta/8$.
+For $h\ge4$, $\eta\le2$, so outgoing costs at most $2a$ fit.
+For $h=3$ there is no incoming cost. When $d=2$ no position has
+two virtual neighbours, and the allowance is one. When $d=3$ only
+the last attachment can find both neighbours expanded. Its cost at
+most four fits the allowance seven. This proves \eqref{eq:piece-cost}.
+
+Summing gives $B_b(J)\le-12$ since $\sum_Q(d_Q-2)=-2$. A split
+cannot have disappeared into a single doubled cycle by reduction.
+Thus a nontrivial four-cut gives the stronger subtraction in
+\eqref{eq:potential-count}. In the one-core case the subtraction is
+$26/64$, attained on the singleton partition of $K_5$ by
+Appendix~\ref{sec:technical-appendix}. Finally
+\eqref{eq:square-chain} proves sharpness of the slope.
+\end{proof}
+
+\subsection{Flat instances with cubic skeleton}\label{subsec:flat-cubic}
+
+We return to flat instances, in the sense defined after
+Theorem~\ref{thm:reduced-uniform}. The skeleton $G$ has a vertex for each
+hub and an edge for each necklace. Assume it is cubic and nonempty. The
+number of necklaces, the number of beads on each and the structure of the
+hubs are arbitrary. Let $b_e$ denote the common parity on
+the bundles of necklace $e$. A law uniform on the fibres first draws
+the vector $b$ and then chooses uniformly among its even realizations.
+
+\begin{theorem}\label{thm:flat-cubic}
+There exists a law $\nu$ uniform on the fibres with
+$\Pr_\nu(b_e=1)=2/3$ for every $e$. For every such law,
+$X=(4U+3\nu)/7$ admits completion to tours with expected multiplicity
+at most $5/7$ per label. Hence every half-integral point whose quartic
+multigraph is a flat instance with cubic skeleton has ratio at most $10/7$.
+\end{theorem}
+
+A bridge of $G$ would give a two-cut of $H$, and a loop at a cubic
+vertex would force a bridge. A two-cut would make internal bundles
+of its two necklaces equivalent, by lifting the cut along the paths
+to those bundles. Thus $G$ is loopless and $3$-edge-connected.
+Deleting a vertex leaves it connected by counting exits.
+The possible $b$ form $\mathcal C(G)$. Necessity follows by parity
+at each hub. Conversely choose patterns of the indicated parity
+on the bundles and route the remaining demands within the connected
+hubs. The fibres have equal size. Under $U$ the four even states at
+each cubic vertex are therefore equiprobable. Conditional on $b$,
+different hubs with their own end bundles are independent, as are
+the internal doubled links. Complementation preserves every fibre.
+
+By the matching lemma in Appendix~\ref{sec:technical-appendix},
+$G$ has a perfect matching law with marginals $1/3$. Its complement
+gives the required $b$. Conversely the three means $2/3$ force two
+odd ends at every vertex almost surely. Thus the even edges form a
+perfect matching $M$ with these marginals. Every three-cut meets $M$
+exactly once almost surely, by parity and expectation.
+
+\begin{lemma}\label{lem:independent-deletion}
+On a connected graph of minimum cut at least $k\ge2$, delete edges
+independently with probabilities $q_e$. The expected component excess
+$F(q)$ satisfies
+\[
+                        F(q)\le\frac2k\sum_e q_e^{k/2}.
+\]
+\end{lemma}
+\begin{proof}
+The partial derivative $\partial_e F$ is the probability that the
+ends are disconnected with $e$ removed. Thus $\sum_e q_e\partial_e F$
+counts in expectation edges between distinct surviving components.
+When there are $c>1$ components their boundaries sum to at least $kc$.
+Hence $\sum_e q_e\partial_e F\ge aF$ for $a=k/2$. Put
+$x_e(t)=\min(1,tq_e)$ and $f(t)=F(x(t))$. Since $\partial_e F\le1$,
+away from the finitely many breakpoints
+\[
+ (t^{-a}f(t))'\ge-t^{-a-1}\#\{e:tq_e\ge1\}.
+\]
+Integrate from one to infinity. The left endpoint contributes $-F(q)$
+and the limit vanishes by boundedness. Each edge on the right costs
+$q_e^a/a$.
+\end{proof}
+
+\subsubsection*{Counting through the hubs}
+Fix a reduced partition. For each hub $h$ take its internal labels and
+its six end labels, representing the three bead paths by three named
+terminal vertices. Contract the connected components of the labels
+internal to parts of $P$ in this local graph, retaining every name
+on its image. Denote the result by $F_h$ and its edge count by $m_h$.
+A global part may have several local components. Identifying the two
+copies of each terminal name across the skeleton recovers precisely
+the global component calculation, since all within-part labels are
+free for connectivity and the beads of a path lie in one part.
+In particular $\sum_h m_h=m$. Locally, given $b$, we have a uniform
+parity law with demands at the odd names, summed modulo two at
+coincident names. This follows by routing inside the contracted parts.
+
+Call a terminal \emph{pure} if its original vertex was contracted with
+nothing. It has two distinct neighbours, since reduction forbids both
+labels running to one other part. No pure terminals are adjacent.
+Each $F_h$ is connected and Eulerian. Its only possible two-cuts
+isolate a pure terminal. Indeed, before contraction a cut keeping
+all names on one side lifts to $H$. Otherwise orient a two-cut so
+that just one name $i$ is on its shore. Extending through the beads
+of $i$ gives a four-cut consisting of the local pair and the far end
+bundle of $i$. Equivalence forces the local pair to be the original
+near bundle, the only pair of that necklace in the hub graph. The hub
+is connected, so the shore is just $i$. Cuts after contraction lift.
+
+For names $i,j,k$ at $h$ let $d_{hi}$ be the probability that $i$
+is separate from both other names when $j,k$ are odd. Let $d^0_{hi}$
+be the same probability at zero demand. The odd names always lie in
+one component. We have $d^0_{hi}\ge d_{hi}$. Indeed, to specify the
+component of $i$ missing $j,k$, fix its vertices, its selected edges
+and its absent boundary. Its internal demands are the same in both
+tests. The exterior has either zero completions or as many as for
+zero demand, and the initial fibre sizes are equal. This also handles
+coincident names, with separation impossible if $i$ coincides with
+another name. The same reasoning shows that zero demand maximizes
+the expected number of components missing all names. Such components
+are confined to single hubs. Since $\nu$ averages the three nonzero
+states equally while $U$ averages all four, their expected total
+cannot increase under $\nu$.
+
+Let $\Delta$ be the increase from $U$ to $\nu$ in the expected number
+of components meeting beads. At the two ends of $e$ write $x_e,y_e$
+for the corresponding $d_{hi}$ and put $q_e=x_e+y_e-x_ey_e$.
+Conditional on $M$, contract each circuit of odd edges in $G$.
+Its terminals are connected through the hubs. Every cut of the
+contraction consists of matching edges, so its size is at least four
+by the three-cut property. A matching edge connects its two circuits
+if attached at both ends, failing with probability $q_e$. These
+failures are independent since matching edges use disjoint hubs.
+A terminal detached at both ends gives one additional class even if
+the edge became a loop. Lemma~\ref{lem:independent-deletion}, followed
+by averaging, bounds the expected number of bead classes by
+\[
+                      1+\frac16\sum_e q_e^2+\frac13\sum_e x_ey_e .
+\]
+Under $U$, given the bits with $b_e=0$, the probability of detachment
+at both ends is at least $x_ey_e$ by independence and the zero-demand
+comparison. This accounts for at least $\sum_e x_ey_e/2$ singleton
+classes in expectation. Whenever a fixed edge is odd, its name joins
+a different name, giving a further class with probability at least $1/2$.
+Consequently, for $g(t)=\max(t^2,t/2)$,
+\begin{equation}\label{eq:bead-change}
+ \Delta\le\frac12+\frac16\sum_e(q_e^2-x_ey_e)
+       \le\frac12+\frac16\sum_h\sum_i g(d_{hi}).
+\end{equation}
+Indeed $(x+y-xy)^2-xy-x^2-y^2=xy(1-2x-2y+xy)$ is nonpositive
+if either argument is at least $1/2$. On $[0,1/2]^2$ subtract
+$(x+y)/2$ from $(x+y-xy)^2-xy$ and use separate convexity and
+the four corner values $0,0,0,-3/16$.
+
+\begin{lemma}[Three terminals]\label{lem:three-terminals}
+At each hub $\sum_i g(d_{hi})\le5m_h/32$.
+\end{lemma}
+\begin{proof}
+Write $D=m_h$ and $d_i=d_{hi}$. Under fixed demands any set of labels
+whose deletion leaves the graph connected has independent fair bits
+by parity routing. Thus up to three labels are free unless they contain
+a pure terminal pair.
+
+If all names coincide there is nothing to pay. If two coincide only
+the third can separate. For $D\ge7$ the bound one suffices. Otherwise
+successive distance balls from the third name to the joined vertex
+give disjoint cuts of size at least four except possibly the initial
+two at a pure terminal. The distance is at most two, and distance two
+requires $D\ge6$. A shortest path is free, giving costs at most $1/4$
+at distance one ($D\ge2$) and $9/16$ at distance two.
+
+Suppose the names are distinct. Let $a$ be the number of pure terminals,
+$s$ the number of unnamed vertices and $L_i$ the distance to the nearer
+other name. Degree sums and the same distance cuts give
+\begin{equation}\label{eq:local-distance}
+           D\ge2s+6-a,\qquad D\ge4L_i-2\mathbf1_{\{i\ {\rm pure}\}}.
+\end{equation}
+The exterior of each ball before the first hit contains both other
+names. A shortest path of length at most three has no internal name,
+so $d_i\le1-2^{-L_i}$. If $L_i=2$ and there are two distinct such
+paths, each succeeds with probability $1/4$ and their intersection
+has probability at most $1/8$. For paths sharing an edge, the three
+labels are free unless they contain a pure pair. A pure pair at the
+start cannot lead to a common middle vertex, and using both labels
+at an odd pure end is impossible. For disjoint paths take three of
+their labels avoiding a pure pair. If this is impossible the four
+labels comprise two pure pairs and one is an odd end. Thus the costs
+at distances $1,2,3$ and with the two-path improvement are bounded by
+\[
+              u_1=16/64,\quad u_2=36/64,\quad
+              u_3=49/64,\quad v=25/64 .
+\]
+
+For $D\le5$ all distances are one. This requires $D\ge5$, since three
+pure names cannot be adjacent, and two pure names with only one
+nonpure name require a further neighbour, giving $D\ge6$ by
+\eqref{eq:local-distance}. Thus $3u_1$ suffices. At $D=6$ an adjacent
+pair forces the third distance to be one, since the adjacency lies
+outside the first two distance cuts from a third name at distance two.
+For $7\le D\le9$ an adjacency costs at most $2u_1+u_2$ in total,
+and for $D\ge10$ at most $2u_1+1$. Each meets the bound.
+
+Assume now that no names are adjacent. Let $E$ count the terminal
+labels, so $E\ge12-2a$. For $D\le8$ and $a=3$, the distinct feet of
+each terminal and \eqref{eq:local-distance} give $s=2$, $D\ge7$.
+All terminals have the same neighbours. When both labels at the tested
+terminal are selected, it reaches an odd terminal, so $d_i\le1/2$.
+For $a=2$ necessarily $D=8$ and $s=2$. Both pure terminals have
+the same neighbours, so they again have $d_i\le1/2$, and the third
+costs at most $u_2$. Smaller $a$ is impossible.
+
+For $D\ge9$ let $r$ count length-two paths between names, including
+parallel choices. Call an unnamed neighbour private if it meets just
+one name. If $i$ has private neighbours and sends $b_i$ labels to
+shared neighbours, the cut around $i$ and all its private neighbours
+requires at least $4-b_i$ exits from the latter to other unnamed
+vertices. These requirements sum to at most $2(D-E)$.
+\begin{itemize}
+\item If $r=1$, the three requirements are $3,3,4$. Thus $D\ge E+5$,
+giving $D\ge13$ for $a\le2$. For $a=3$ there are at least five
+unnamed vertices, giving the same bound.
+\item If $r\ge2$ and only one name has two or more paths, the counts
+are $2,1,1$. The two end names require three exits each, so $D\ge E+3$.
+This gives $D\ge11$ for $a\le2$. For $a=3$ the two sharing sites
+are distinct and $s\ge4$, again giving $D\ge11$.
+\item If $r=0$ the three private groups require twelve exits, giving
+$D\ge E+6$. In fact $D\ge15$. This follows for $a\le1$ immediately
+and for $a=3$ from $s\ge6$. At $a=2,D=14$ equality forces $s=5$
+with all unnamed degrees four. The nonpure terminal then exhausts
+its sole neighbour, leaving no exit.
+\end{itemize}
+For clarity the remaining bounds with $r>0$ are listed in units of
+$1/64$. Each entry is at most $10D$.
+\[
+\begin{array}{l|c|r}
+\text{path counts}&D&64\sum g(d_i)\ \text{at most}\\ \hline
+\text{two names with at least two each}&9&2(25)+36=86\\
+\text{two names with at least two each}&10\text{--}13&2(25)+49=99\\
+2,1,1&11\text{--}13&25+2(36)=97\\
+1,1,0&13&2(36)+49=121\\
+r>0&\ge14&2(36)+64=136
+\end{array}
+\]
+Here \eqref{eq:local-distance} bounds the third distance by two at
+$D=9$ and by three through $D=13$.
+
+It remains to consider $r=0$ and $15\le D\le19$, since $D\ge20$
+allows the trivial bound three. If all distances are at least four,
+there are no edges between the three neighbour groups, so $D\ge E+12$.
+This forces $a=3$. Their six distinct neighbours require at least
+24 incidences. Twelve exits leave at most one extra nonterminal edge,
+so these vertices have at most $6+(D-6)+1\le20$ incidences. Hence
+a pair is at distance three, giving $2u_3+1$ for $D\ge17$.
+
+For $D=15,16$, if $L_i\ge4$ its group needs four exits outside all
+three groups. The other two need at least four more edges, giving
+$D\ge E+8$. For $a=3$ the six neighbours and an outside vertex
+contradict \eqref{eq:local-distance}. The only remaining possibility
+is $D=16,a=2$. At least five neighbours and one outside vertex force
+equality in \eqref{eq:local-distance} for the degree sum. Again the
+nonpure name exhausts its sole neighbour. Thus all distances are three
+and $3u_3=147/64\le75/32$. This proves the lemma.
+\end{proof}
+
+\subsubsection*{The uniform term and completion}
+For reduced $P$ with $p\ge3$ we need the slight improvement
+\begin{equation}\label{eq:flat-tight}
+                    D_U(P)\le43m/448-21/64.
+\end{equation}
+Take $b=43/448$ in \eqref{eq:potential-count}--\eqref{eq:potential-join}.
+There are only cores, $w_4=4+2/7$, and the join increment is $q-10/7$.
+For a core $Q$ we claim
+\[
+              B_b(Q)\le-3,\qquad B_b(Q)+8s_*(Q)-10/7\le0 .
+\]
+With a heavy, the expansion bound (even allowing $d/2$ vertices per
+heavy) gives $B_b\le-3-2l/7-\sum_{d_v\ge6}(w_{d_v}-2d_v)$,
+where each summand is at least $15d_v/14-2\ge31/7$. This suffices.
+For a simple atom it suffices that $8s_*\le5+2(n-2)/7$.
+Through ten vertices use Lemma~\ref{lem:app-split}, and from thirteen
+on use $s_*\le1$.
+
+For $n=11,12$ consider the cap exterior with the two terminal groups
+of a proposed split. As in Lemma~\ref{lem:app-split}, a path of length
+at most three between the groups succeeds with probability at least
+$1/8$. Otherwise their nonterminal neighbour sets are disjoint,
+have at least two members each and have no edges between them.
+Every intermediate distance layer has at least two vertices since
+there is no cut vertex. There are at most seven nonterminals, so the
+distance is four. At least two vertices lie outside both neighbour
+sets to separate them, and one set therefore has size two. Both its
+vertices meet both terminals on that side. Vary the first edge of a
+shortest path by using the other terminal. Neither path contains a
+three-cut, and they cannot both be four-cuts since their symmetric
+difference has size two. One path thus has free bits, giving
+$8s_*\le15/2\le5+18/7$. Attaching fresh cores now gives $B_b(J)\le-3$
+and proves \eqref{eq:flat-tight}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat-cubic}]
+By \eqref{eq:bead-change} and Lemma~\ref{lem:three-terminals},
+$\Delta\le1/2+5m/192$. The expected number of components missing
+beads cannot increase. Thus by \eqref{eq:flat-tight} the mixture costs
+at most
+\[
+ \frac{43m}{448}-\frac{21}{64}
+       +\frac37\left(\frac{5m}{192}+\frac12\right)
+       =\frac{3m}{28}-\frac{51}{448}.
+\]
+With two parts the empty-cut probabilities are at most $1/8$ and
+$1/2$ under $U$ and $\nu$ respectively. The mixture costs at most
+$2/7\le3m/28$. One part costs zero.
+
+Under $X$ each necklace bundle is odd with probability $4/7$. If it
+joins the same two parts with both labels, merge them. The excess drops
+by at most one and only if both labels are absent, of probability
+$3/14$ by complementation. At least two crossing labels disappear,
+so the inequality pulls back through every merge. The spanning-tree
+completion of Proposition~\ref{prop:completion} with $\beta=3/28$ now
+gives load at most $1/2+2\beta=5/7$ on every label, and
+Lemma~\ref{lem:loads-to-gap} gives the ratio.
+\end{proof}

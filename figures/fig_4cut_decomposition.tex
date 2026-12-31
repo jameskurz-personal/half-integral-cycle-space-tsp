@@ -1,0 +1,145 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=.079\linewidth,y=.92cm,line cap=round,line join=round,font=\small,
+  edge/.style={draw=black!72,line width=.65pt},
+  neck/.style={draw=teal!68!black,line width=1.25pt},
+  cut/.style={draw=black!58,dash pattern=on 3pt off 2pt,line width=.65pt},
+  capv/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=5.8pt,line width=.85pt}]
+
+  % --- Panel (a): Spliced multigraph H with two nontrivial 4-cuts ---
+  \node at (0,3.52) {(a)\enspace Spliced half-integral multigraph $H$ with nontrivial $4$-cuts};
+
+  % Subtle shading for parent atom, necklace bead region, and child atom
+  \fill[black!4,rounded corners=5pt] (-5.35,-.28) rectangle (-2.38,2.52);
+  \fill[teal!6,rounded corners=5pt] (-1.62,-.12) rectangle (1.62,2.46);
+  \fill[black!4,rounded corners=5pt] (2.38,-.28) rectangle (5.35,2.52);
+
+  % Dashed 4-cuts
+  \draw[cut] (-2.00,-.42)--(-2.00,2.58);
+  \draw[cut] (2.00,-.42)--(2.00,2.58);
+  \node[above=2pt,font=\footnotesize] at (-2.00,2.58) {$\delta(S_1)$};
+  \node[above=2pt,font=\footnotesize] at (2.00,2.58) {$\delta(S_2)$};
+
+  % Parent atom interior (K_5 minus join cap: K_4 on p1..p4)
+  \coordinate (p1) at (-4.75,1.82);
+  \coordinate (p2) at (-4.75,0.42);
+  \coordinate (p3) at (-2.95,1.95);
+  \coordinate (p4) at (-2.95,0.29);
+  \draw[edge] (p1)--(p2)--(p4)--(p3)--(p1) (p1)--(p4);
+  \draw[edge,preaction={draw=black!4,line width=3pt}] (p2)--(p3);
+
+  % Necklace real bead b and the three bundles (B_1, B_2, B_3)
+  \coordinate (b) at (0,1.95);
+  % Bundle B_1: pair from p3 (top) and p1 (via crossing) into b? Keep clean:
+  % Each of p1,p2,p3,p4 has 1 exit edge into the 4-cut (so deg = 3+1 = 4 each!)
+  % p1, p3 -> b (2 edges forming bundle B_1); p2, p4 -> child (2 edges forming bundle B_3)
+  \coordinate (q1) at (2.95,1.95);
+  \coordinate (q2) at (2.95,0.29);
+  \coordinate (q3) at (4.75,1.82);
+  \coordinate (q4) at (4.75,0.42);
+
+  % Child atom interior (K_5 minus join cap: K_4 on q1..q4)
+  \draw[edge] (q1)--(q2)--(q4)--(q3)--(q1) (q1)--(q4);
+  \draw[edge,preaction={draw=black!4,line width=3pt}] (q2)--(q3);
+
+  % Bundle B_1 (parent to bead b)
+  \draw[neck] (p1) .. controls (-3.85,2.42) and (-1.20,2.38) .. (b);
+  \draw[neck] (p3) .. controls (-1.85,1.95) and (-0.95,1.82) .. (b);
+  % Bundle B_2 (bead b to child)
+  \draw[neck] (b) .. controls (1.20,2.38) and (3.85,2.42) .. (q3);
+  \draw[neck] (b) .. controls (0.95,1.82) and (1.85,1.95) .. (q1);
+  % Bundle B_3 (direct pair across necklace from parent to child)
+  \draw[neck] (p4)--(q2);
+  \draw[neck] (p2) .. controls (-3.50,-0.10) and (3.50,-0.10) .. (q4);
+
+  % Vertices in Panel (a)
+  \foreach \v in {p1,p2,p3,p4,q1,q2,q3,q4,b} \fill (\v) circle (2pt);
+  \node[below=3pt] at (b) {$b$};
+  \node[font=\footnotesize,text=teal!68!black] at (-1.05,1.42) {$B_1$};
+  \node[font=\footnotesize,text=teal!68!black] at (1.05,1.42) {$B_2$};
+  \node[font=\footnotesize,text=teal!68!black] at (0,0.52) {$B_3$};
+
+  \node[font=\footnotesize] at (-3.88,-0.56) {parent shore};
+  \node[font=\footnotesize] at (0,-0.56) {$3$-bundle necklace};
+  \node[font=\footnotesize] at (3.88,-0.56) {child shore};
+
+  % Horizontal separator between panels
+  \draw[black!25] (-5.55,-1.05)--(5.55,-1.05);
+
+  % --- Panel (b): four-cut decomposition tree ---
+  \node at (0,-1.52) {(b)\enspace The four-cut decomposition tree};
+
+  % Left piece: Parent quartic atom (K_5 with open join cap u_1)
+  \begin{scope}[shift={(-3.95,-3.35)}]
+    \coordinate (a1) at (-1.25,0.68);
+    \coordinate (a2) at (-1.25,-0.68);
+    \coordinate (a3) at (-0.10,0.92);
+    \coordinate (a4) at (-0.10,-0.92);
+    \coordinate (u1) at (1.05,0);
+    \draw[edge] (a1)--(a2)--(a4)--(a3)--(a1) (a1)--(a4);
+    \draw[edge,preaction={draw=white,line width=2.8pt}] (a2)--(a3);
+    \draw[edge] (a1) .. controls (-0.30,1.28) and (0.65,0.78) .. (u1);
+    \draw[edge] (a3)--(u1) (a4)--(u1);
+    \draw[edge] (a2) .. controls (-0.30,-1.28) and (0.65,-0.78) .. (u1);
+    \foreach \v in {a1,a2,a3,a4} \fill (\v) circle (2pt);
+    \node[capv] at (u1) {};
+    \node[above right=1pt] at (u1) {$u$};
+    \node[font=\footnotesize] at (-0.15,-1.58) {parent atom ($K_5$)};
+  \end{scope}
+
+  % Tree edge 1
+  \draw[black!55,dash pattern=on 2pt off 1.8pt,line width=.7pt] (-2.62,-3.35)--(-1.58,-3.35);
+  \node[above,font=\scriptsize] at (-2.10,-3.30) {join};
+
+  % Middle piece: Doubled-edge necklace (2C_3)
+  \begin{scope}[shift={(0,-3.35)}]
+    \coordinate (w1) at (-1.18,-0.32);
+    \coordinate (w2) at (0,0.95);
+    \coordinate (w3) at (1.18,-0.32);
+    % Parallel bundles
+    \draw[neck] (w1) to[bend left=18] (w2);
+    \draw[neck] (w1) to[bend right=18] (w2);
+    \draw[neck] (w2) to[bend left=18] (w3);
+    \draw[neck] (w2) to[bend right=18] (w3);
+    \draw[neck] (w1) to[bend left=16] (w3);
+    \draw[neck] (w1) to[bend right=16] (w3);
+    \fill (w2) circle (2.1pt);
+    \node[above=3pt] at (w2) {$b$};
+    \node[capv] at (w1) {};
+    \node[below left=1pt] at (w1) {$w_1$};
+    \node[capv] at (w3) {};
+    \node[below right=1pt] at (w3) {$w_2$};
+    \node[font=\footnotesize] at (0,-1.58) {doubled necklace ($2C_3$)};
+  \end{scope}
+
+  % Tree edge 2
+  \draw[black!55,dash pattern=on 2pt off 1.8pt,line width=.7pt] (1.58,-3.35)--(2.62,-3.35);
+  \node[above,font=\scriptsize] at (2.10,-3.30) {join};
+
+  % Right piece: Child quartic atom (K_5 with open root cap r)
+  \begin{scope}[shift={(3.95,-3.35)}]
+    \coordinate (r) at (-1.05,0);
+    \coordinate (c1) at (0.10,0.92);
+    \coordinate (c2) at (0.10,-0.92);
+    \coordinate (c3) at (1.25,0.68);
+    \coordinate (c4) at (1.25,-0.68);
+    \draw[edge] (c1)--(c2)--(c4)--(c3)--(c1) (c1)--(c4);
+    \draw[edge,preaction={draw=white,line width=2.8pt}] (c2)--(c3);
+    \draw[edge] (r)--(c1) (r)--(c2);
+    \draw[edge] (r) .. controls (-0.65,0.78) and (0.30,1.28) .. (c3);
+    \draw[edge] (r) .. controls (-0.65,-0.78) and (0.30,-1.28) .. (c4);
+    \foreach \v in {c1,c2,c3,c4} \fill (\v) circle (2pt);
+    \node[capv] at (r) {};
+    \node[above left=1pt] at (r) {$r$};
+    \node[font=\footnotesize] at (0.15,-1.58) {child atom ($K_5$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{A four-cut decomposition of a $4$-regular $4$-edge-connected multigraph.
+In (a), the dashed $4$-cuts $\delta(S_1)$ and $\delta(S_2)$ isolate a three-bundle necklace
+$\{B_1,B_2,B_3\}$ (teal) containing one real bead vertex $b$ between two quartic shores.
+In (b), contracting each complementary shore to an open join vertex decomposes $H$ into
+a tree of atoms and doubled cycles; at each child atom, the vertex $r$ facing the parent
+is the root for the recursive star-law coupling.}
+\label{fig:4cut-decomposition}
+\end{figure}

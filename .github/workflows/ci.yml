@@ -1,0 +1,138 @@
+# Continuous integration for half-integral-cycle-space-tsp:
+#   hygiene  Static OPSEC/hygiene gate, citation integrity, YAML validation, and Lean source checks
+#   latex    Clean TeX Live (pdflatex/bibtex via latexmk) build of main.tex -> main.pdf
+#   lean     Lean 4.37.0 + Mathlib v4.37.0 build and standard-axiom Audit.lean check
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Static hygiene, citations, YAML, and Lean source checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hygiene and OPSEC gatekeeper
+        shell: bash
+        run: bash scripts/verify_opsec_and_hygiene.sh
+
+  latex:
+    name: LaTeX manuscript build (TeX Live / pdflatex + bibtex)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install TeX Live and latexmk
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-pictures \
+            texlive-bibtex-extra \
+            latexmk
+      - name: Build main.pdf cleanly with pdflatex and bibtex
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP="$(mktemp -d)"
+          cp main.tex references.bib "$TMP/"
+          cp -r sections figures "$TMP/"
+          cd "$TMP"
+          latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error main.tex
+          test -s main.pdf
+          if grep -E "LaTeX Warning:|Package .* Warning:|Overfull \\\\hbox|Overfull \\\\vbox|Undefined control sequence|Fatal error" main.log; then
+            echo "LaTeX warnings, errors, or overfull boxes detected in main.log" >&2
+            exit 1
+          fi
+          if test -f main.blg && grep -E "Warning--|error message" main.blg; then
+            echo "BibTeX warnings or errors detected in main.blg" >&2
+            exit 1
+          fi
+          cp main.pdf "$GITHUB_WORKSPACE/main.pdf"
+          echo "LaTeX build succeeded with zero warnings and zero overfull boxes."
+      - name: Upload compiled PDF artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-pdf
+          path: main.pdf
+          if-no-files-found: ignore
+
+  lean:
+    name: Lean 4.37.0 verification and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install elan
+        shell: bash
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit unified HalfIntegralTSP package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake exe cache get || true
+          lake build 2>&1 | tee build.out
+          if grep -iE "warning:|error:" build.out; then
+            echo "Warnings or errors detected during lake build" >&2
+            exit 1
+          fi
+          lake env lean Audit.lean 2>&1 | tee audit.out
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          text = Path("audit.out").read_text(encoding="utf-8")
+          if re.search(r"\b(?:sorryAx|ofReduceBool|Lean\.trustCompiler)\b", text):
+              print("Forbidden axiom token detected in Audit.lean output.", file=sys.stderr)
+              sys.exit(1)
+          if re.search(r"(?:warning:|error:)", text, re.IGNORECASE):
+              print("Warnings or errors detected in Audit.lean output.", file=sys.stderr)
+              sys.exit(1)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]", text, re.S)
+          no_ax = re.findall(r"'([^']+)' does not depend on any axioms", text)
+          total = len(entries) + len(no_ax)
+          if total != 113:
+              print(f"Expected 113 audited theorems, found {total}.", file=sys.stderr)
+              sys.exit(1)
+          for name, ax_str in entries:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              if not axs.issubset(allowed):
+                  print(f"Unexpected axiom(s) in {name}: {sorted(axs)}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"Verified all {total} audited theorems depend strictly on {sorted(allowed)}.")
+          PY
+          rm -f build.out audit.out

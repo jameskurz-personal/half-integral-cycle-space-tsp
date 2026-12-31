@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the manuscript and accompanying materials using the metadata below."
+title: "Cycle-Space Couplings, Four-Cut Decompositions, and the Ten-Sevenths Barrier in Half-Integral TSP"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/jameskurz-personal/half-integral-cycle-space-tsp"
+license: "MIT"
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+abstract: >-
+  Let x be a half-integral point of the subtour relaxation of the metric
+  traveling salesman problem, and let H be the 4-regular multigraph with 2x_e
+  copies of each edge e. Splitting H along its proper four-edge cuts leaves doubled
+  triangles and atoms: simple 4-regular graphs in which every cut with at least
+  two vertices on each side has at least six edges. We build random tours by
+  sampling a random even subgraph of every piece with one common law at every
+  vertex, gluing the pieces along the cuts through this law, and joining the
+  components by a doubled spanning tree. If every atom carries a random 2-factor
+  that uses each pair of edges at each vertex with probability 1/6, or is the
+  square of the 7-cycle, then x admits a distribution of tours with expected
+  multiplicity at most (10/7)x_e on every edge, whatever the depth of the
+  decomposition. Allowing an exception at one vertex of each atom, we obtain the
+  same bound for every half-integral point with planar support, using Guenin's
+  edge-colouring theorem, and whenever all atoms have even order at most 18 or
+  odd order at most 11. If every atom of even order has a perfect matching whose
+  complement has no bridge, a weak form of a conjecture from a companion paper,
+  the bound holds at every half-integral point. Unconditionally we prove the
+  bound 1041/719 < 1.4479 at every half-integral point. When all atoms are
+  bipartite the bound improves to 7/5, and to 43/31 under a girth condition and a
+  condition on the doubled triangles. A single doubled triangle shows that 10/7
+  is the limit of rooted gluing with one common symmetric local law. Finally, we
+  prove that 13/128 is the exact worst-case slope of the uniform even subgraph on
+  reduced partitions.
+keywords:
+  - traveling-salesman-problem
+  - half-integral-tsp
+  - subtour-polytope
+  - four-cut-decomposition
+  - cycle-space
+  - planar-graphs
+  - perfect-matchings
+  - even-subgraphs
+  - quartic-graphs
+  - approximation-algorithms
+preferred-citation:
+  type: unpublished
+  title: "Cycle-Space Couplings, Four-Cut Decompositions, and the Ten-Sevenths Barrier in Half-Integral TSP"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
+  notes: "Research preprint (CC BY 4.0); Zenodo DOI to be added upon archival release"
+  url: "https://github.com/jameskurz-personal/half-integral-cycle-space-tsp"

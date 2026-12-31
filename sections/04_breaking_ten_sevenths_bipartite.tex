@@ -1,0 +1,281 @@
+\section{Compatible pairings and bipartite atoms}\label{sec:bipartite}
+
+This section proves Theorems~\ref{thm:intro-bipartite}
+and~\ref{thm:intro-floor}. We work with the reduced decomposition of
+Section~\ref{subsec:decomposition}, whose pieces are atoms and doubled
+cycles (Definition~\ref{def:doubled-cycle}) and in which every join
+between two doubled cycles is transverse: their natural pairings
+disagree. On bipartite atoms we replace the common symmetric star law by
+laws that depend on the joins.
+
+Colour the edges of each simple atom red and blue, with two of each
+colour at every vertex. The \emph{type} of a vertex is its pairing into
+like colours. A family of such colourings is \emph{compatible} if the
+types agree at each direct join of atoms and the type differs from the
+natural pairing at each join to a doubled cycle. Comparisons use the
+bijection of the four labels at the join. No names of colours need be
+transmitted.
+
+\begin{theorem}[Bipartite atoms]\label{thm:bipartite}
+If all simple atoms in the decomposition are bipartite, there is a
+distribution on tours of $H$ with mean multiplicity at most $7/10$
+on every label. The same conclusion holds for any compatible family
+with no monochromatic triangle. The metric ratio is at most $7/5$.
+\end{theorem}
+
+\begin{theorem}[Long monochromatic circuits]\label{thm:long-circuits}
+Suppose there is a compatible family in which every monochromatic
+circuit has length at least five. Suppose also that no doubled triangle
+in the reduced tree has three atom neighbours. Then the mean multiplicity
+can be bounded by $43/62$ per label, giving ratio $43/31$.
+In particular the circuit condition holds for bipartite atoms of girth
+at least six.
+\end{theorem}
+
+\subsection{Transmitting a forbidden pairing}
+
+\begin{lemma}\label{lem:two-offers}
+In a bipartite quartic graph prescribe one forbidden type at each
+vertex other than $v$. At least two types at $v$ extend to balanced
+colourings avoiding all the prescriptions. One may therefore forbid
+one type at every vertex.
+\end{lemma}
+\begin{proof}
+Split every prescribed vertex into two visits of degree two, one for
+each block of the forbidden pairing. Opposite colours at each visit
+are precisely the required condition. Open the four ends at $v$.
+The resulting circuits and the two paths between open ends have even
+length, since each projects to a closed walk in the bipartite graph.
+Alternate colours on them. The two ends of each path have opposite
+colours. By choosing the first colours independently we obtain both
+types different from the pairing of the path ends.
+\end{proof}
+
+Delete the cycle nodes from the tree, leaving a prohibition at each
+incident atom vertex. Root each tree of atoms separately. From a child
+to its parent send the set of types at the parent join that can be
+realized throughout the child's subtree. A leaf offers at least two
+types by Lemma~\ref{lem:two-offers}. If every child offers at least two,
+each excludes at most one type at a distinct vertex. Add an arbitrary
+prohibition wherever needed except at the outgoing join. The lemma
+again gives two offers. At the root it gives a colouring satisfying all
+incoming constraints. Choose witnessing colourings down the tree.
+This induction places no bound on depth or on the number of direct
+joins. Bipartiteness excludes monochromatic triangles. Conversely, on
+an odd circuit, forbidding the type that pairs the circuit edges at
+each vertex would force alternation around the circuit. Thus the
+universal assertion of the lemma characterizes bipartiteness.
+
+\subsection{The atom estimate}
+
+Purchases are controlled by Proposition~\ref{prop:completion}: it is
+enough to bound the expected component excess on every partition into
+connected parts by $\beta$ times the number of crossing labels.
+We give the calculation also for circuits of length at least three.
+Write $Y$ for a fair choice between the colour classes. Take a mixture
+$X=(1-y)U+yY$, where $U$ is uniform on $\mathcal C(H)$ within the
+piece. The parameters are
+\[
+\begin{array}{c|cccc}
+ g& y&z=(1+y)/2&\beta=(1-z)/4&\rho=2-z\\ \hline
+ 3&1/7&4/7&3/28&10/7\\
+ 4&1/5&3/5&1/10&7/5\\
+ 5&7/31&19/31&3/31&43/31
+\end{array}
+\]
+Here $g$ is a lower bound on the lengths of both colours' circuits.
+
+Fix a vertex $r$ and partition the graph off $r$ into connected parts.
+Adjoin $\{r\}$ to obtain $P$, put $J=H/P$, $p=|V(J)|$ and
+$m=|E(J)|$. Write $D_\mu=\mathbb E_\mu[\kappa(P,A)-1]$.
+There are $m-4$ crossing labels off $r$. If $c$ counts the projected
+components off $r$, Lemma~\ref{lem:root-deletion} gives
+$\mathbb E_X(c-1)\le D_X$.
+The inner one-part test is automatic. For $p\ge3$ we prove
+\begin{equation}\label{eq:colour-budget}
+                         D_X\le\beta(m-4).
+\end{equation}
+
+There are $l$ light parts (singletons) and $t$ heavy parts. The
+latter have even degrees $d\ge6$ by the atom cut condition. Pay $1/g$
+at a light and, at a heavy of selected degree $f$, pay
+\[
+                     \max\{1/2,1-f/(2g)\}.
+\]
+A component consisting of lights is an original circuit. Two heavies
+pay for a component between them. With just one heavy, its $f$ selected
+incidences require at least $f/2$ lights, which supply the balance.
+The two charges at a heavy for complementary colours sum to at most
+$3/2$. Indeed, if both exceed $1/2$ their sum is $2-d/(2g)\le7/5$.
+Consequently
+\begin{equation}\label{eq:colour-factor}
+                         D_Y\le l/g+3t/4-1.
+\end{equation}
+
+For $p\ge4$ we use the uniform bound of
+Corollary~\ref{cor:uniform-quotient} in the form
+\[
+ D_U\le-5/16+\sum_{v\in V(J)}u'_{d_v},\qquad
+ u'_4=3/16,\quad u'_6=5/32,\quad
+ u'_d=d/32+2^{\lfloor d/4\rfloor-d}\quad(d\ge8).
+\]
+The following table multiplies the two estimates by $a,b$ so that
+$(a+b)X=aU+bY$. The entries are costs per vertex and the constant
+subtracted. The target is $c_g(m-4)$.
+\[
+\begin{array}{c|rr|ccc|cc}
+g&a&b&4&6&d\ge8\ \text{(upper bound)}&5a/16+b&c_g\\ \hline
+3&6&1&35/24&27/16&3d/16+27/32&23/8&3/4\\
+4&4&1&1&11/8&d/8+13/16&9/4&1/2\\
+5&24&7&59/10&9&3d/4+45/8&29/2&3
+\end{array}
+\]
+Indeed the last degree column uses isolation probability at most
+$1/64$. Each cost is at most $c_gd/2$, with at least $1/24$ to spare
+per vertex in the first row. There $p/24\ge1/8$ covers the shortfall
+in the constant. In the other rows the subtraction is at least $4c_g$.
+Summing degrees proves \eqref{eq:colour-budget}. In particular the
+degree-six charge in the last row uses the full allowance.
+
+At $p=3$ the root is light and there cannot be three lights. The uniform
+excess is at most the expected number of isolates. Their probabilities
+are $1/8$ at lights and at most $1/32$ at heavies, by parity routing
+to the components of the exterior. With two lights, each reaches the
+heavy in either colour since the lights share at most one edge.
+Thus $(D_U,D_Y)\le(9/32,0)$ coordinatewise and $m\ge7$. With one
+light the bounds are $(6/32,1)$ and $m\ge8$. Substitution gives
+$aD_U+bD_Y\le c_g(m-4)$ in all three rows.
+
+\subsection{Filling the cycles}
+
+For a complement-invariant even star let $q_i$ be the probability of
+odd parity on a block of pairing $i$. Both blocks have the same parity.
+The probability of selecting a block of $i$ is
+$(q_1+q_2+q_3)/2-q_i$, counting its two blocks together. The remaining
+mass goes to the empty and full patterns. Complementation halves each
+class, so the triple determines the entire law. For $X$ the entry at
+the type is $1-z$, and the others are $z$.
+
+Give the natural pairing at every cycle position the value $z$.
+Write $a_i,b_i$ for the two transverse entries at position $i$, in an
+arbitrary fixed order. At an atom join use $z,1-z$ in the order
+specified by the atom. At a surviving vertex use $1/2,1/2$. At a
+cycle join assign $z$ to both natural pairings and $1/2$ to the third.
+These prescriptions agree across every join.
+
+All links of a doubled cycle have the same parity in an even set.
+With probability $1-z$ make every link full or empty. Both transverse
+bits then indicate a change of status. With probability $z$ select
+one label per link. The transverse bits are now opposite. The necessary
+conditional probabilities of a change in the first case and of a one
+in the first transverse bit in the second case are
+\[
+        d_i=\frac{a_i+b_i-z}{2(1-z)},\qquad
+        f_i=\frac{a_i-b_i+z}{2z}.
+\]
+The changes must sum to zero modulo two. In the odd case number the
+labels at each link by $0,1$. The first transverse bit is the sum of
+the two neighbouring choices modulo two plus a fixed bit. Thus just
+one total parity is prescribed in either case. Once it is met, a fair
+initial choice propagates around the cycle and gives complement symmetry.
+
+For three bits with even total and means $x_1,x_2,x_3$, give the
+outcome supported on $i,j$ mass $(x_i+x_j-x_k)/2$ and the zero vector
+mass $1-\sum_i x_i/2$. Flipping one bit and its target mean treats
+odd total. These masses are nonnegative for either parity if all means
+lie in $[1/3,2/3]$, or if $\sum_i|x_i-1/2|\le1/2$. For a longer list
+use the first two means with a fair auxiliary bit, then that bit with
+the remaining means. Prescribe parities whose sum is the required parity,
+couple on the auxiliary bit and discard it. Iterating gives triples
+with at most two original entries each.
+
+For $g=3,4$ the changes have probabilities $1/2$ or $1/[4(1-z)]\le5/8$.
+The deviations of $f_i$ from $1/2$ are at most $(2z-1)/(2z)\le1/6$.
+For $g=5$, $1/2\le d_i\le31/48$ and the deviations are $7/38$ at an
+atom, $7/76$ at a cycle and zero at an actual vertex. On a doubled
+triangle their sum is at most $35/76$ by hypothesis. In the longer
+cycles each auxiliary triple has sum at most $14/38$. This proves
+feasibility, including the parity determined by the label identifications.
+
+\begin{proof}[Completion of the two theorems]
+Root the decomposition at a piece with a surviving vertex and use it
+as local root. Elsewhere use the parent join as root. On atoms the
+completion of Proposition~\ref{prop:completion}, applied to \eqref{eq:colour-budget} off the
+root buys each inner label with probability at most $\beta$. Double
+the purchases. The resulting mean load is at most $1/2+2\beta=\rho/2$.
+On a cycle the inner links form a path. Double a fair label on each
+empty inner link. Its mean load per label is
+$1/2+(1-z)/2=1-z/2$.
+
+Sample down the tree conditional on the exact four selected bits at
+each join. Equality of star laws preserves the marginal law of each
+piece. Keep the parent multiplicities on the shared labels and the
+child multiplicities on its inner labels. Substitution of a connected
+interior preserves connectivity off the top root, and all added copies
+occur in pairs. The top root is empty with probability $(1-y)/8$ on
+an atom and $(1-z)/4$ on a cycle. In that event double one fair root
+label, giving mean load at most $1/2+1/16$ there. This yields a connected
+spanning even multiset. Summing over the $2x_e$ copies of an edge gives
+mean multiplicity at most $\rho x_e$. Some outcome has cost at most
+$\rho c^\top x$, and shortcutting its Euler tour gives the metric claim.
+\end{proof}
+
+\subsection{Sparse joins between atoms}
+
+Bipartiteness was used only to transmit prohibitions through an atom.
+When an atom has few joins this can be done without it.
+
+\begin{proposition}[Sparse joins]\label{prop:sparse-joins}
+Suppose that in each atom of the reduced decomposition, splitting all join
+vertices into two visits of degree two along any prescribed pairings
+leaves a connected graph. Then the ratio is at most $10/7$, and at most
+$7/5$ if every atom is triangle-free. The hypothesis holds for an atom
+with at most two joins, and for an atom whose join vertices are pairwise
+nonadjacent and have a connected complement.
+\end{proposition}
+\begin{proof}
+Split each child join along a forbidden pairing as above, and try the
+three splittings of the parent join in turn. The resulting graph is
+connected and Eulerian with $2|V(H)|$ edges for an atom $H$. Alternate
+colours along an Euler circuit. This gives a balanced colouring in which
+the type at every split vertex differs from the pairing used there. The
+type obtained at the parent differs from the splitting tried, so the three
+trials give at least two types. At the root one trial suffices. The
+transmission argument above now gives a compatible family. Monochromatic
+circuits have length at least three, and at least four in triangle-free
+atoms, so the rows $g=3$ and $g=4$ apply.
+
+If the join vertices are pairwise nonadjacent with connected complement,
+each visit has its neighbours in that complement. If there are at most two
+joins, their deletion leaves a connected graph, as noted after
+Definition~\ref{def:atom}, and each visit has two distinct neighbours, at
+most one of which is the other join vertex.
+\end{proof}
+
+\subsection{The symmetric restriction}
+
+\begin{theorem}[Sharp floor for symmetric stars]\label{thm:symmetric-floor}
+Consider rooted constructions using a common base star law $S(z)$,
+agreeing on shared labels, and connecting each punctured piece by
+additions in pairs. A guarantee valid on arbitrary decomposition trees
+under these restrictions requires $\rho\ge10/7$. The obstruction is
+sharp already on a doubled triangle.
+\end{theorem}
+\begin{proof}
+On a doubled triangle the odd sector has probability $z$. At a position
+the transverse entries sum to $2z$. The odd sector contributes $z$ to
+this sum, so a change of full or empty status has unconditional probability
+$z/2$. There are at most two changes in the even sector. Hence
+$3z/2\le2(1-z)$, or $z\le4/7$. After removing the root, the remaining
+link must carry at least one copy in the odd sector and at least two
+in the even sector. Its two label bounds therefore give
+$\rho\ge2-z\ge10/7$.
+
+At equality choose independent fair labels on the links in the odd
+sector. In the even sector choose two change positions uniformly and
+start fairly. Both transverse entries are then $2/7+(3/7)(2/3)=4/7$.
+Doubling as above attains the bound on the inner link. The same
+symmetric law can be used throughout the decompositions admitting the
+pair-uniform construction. The lower bound concerns this local
+completion rule only.
+\end{proof}

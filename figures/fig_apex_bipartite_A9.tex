@@ -1,0 +1,127 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=.079\linewidth,y=.94cm,line cap=round,line join=round,font=\small,
+  bip/.style={draw=black!38,line width=.55pt},
+  portS/.style={draw=teal!68!black,line width=1.45pt},
+  portT/.style={draw=black!85,line width=1.20pt},
+  apex/.style={draw=teal!68!black,fill=white,circle,inner sep=0pt,minimum size=6.2pt,line width=1.1pt}]
+
+  % --- Panel (a): Exact 9-vertex simple quartic atom A_9 ---
+  \begin{scope}[shift={(-3.05,0)}]
+    \node at (0,2.88) {(a)\enspace The $9$-vertex atom $A_9$};
+
+    % Subtle shading for S and T
+    \fill[teal!6,rounded corners=5pt] (-2.28,-2.12) rectangle (-1.02,1.18);
+    \fill[black!5,rounded corners=5pt] (1.02,-2.12) rectangle (2.28,1.18);
+
+    % Vertices: apex v; S = {a, b, s1, s2}; T = {c, d, t1, t2}
+    \coordinate (v)  at (0,2.10);
+    \coordinate (a)  at (-1.52,0.78);
+    \coordinate (b)  at (-1.52,-0.02);
+    \coordinate (s1) at (-1.52,-0.88);
+    \coordinate (s2) at (-1.52,-1.68);
+    \coordinate (c)  at (1.52,0.78);
+    \coordinate (d)  at (1.52,-0.02);
+    \coordinate (t1) at (1.52,-0.88);
+    \coordinate (t2) at (1.52,-1.68);
+
+    % Exact 14 bipartite edges of K_{4,4} - {ad, bc}
+    \draw[bip] (a)--(c) (a)--(t1) (a)--(t2);
+    \draw[bip] (b)--(d) (b)--(t1) (b)--(t2);
+    \draw[bip] (s1)--(c) (s1)--(d) (s1)--(t1) (s1)--(t2);
+    \draw[bip] (s2)--(c) (s2)--(d) (s2)--(t1) (s2)--(t2);
+
+    % Four apex port edges: {va, vb} in teal, {vc, vd} in black
+    \draw[portS] (v)--(a);
+    \draw[portS] (v) .. controls (-0.65,1.25) and (-1.05,0.58) .. (b);
+    \draw[portT] (v)--(c);
+    \draw[portT] (v) .. controls (0.65,1.25) and (1.05,0.58) .. (d);
+
+    % Draw vertices
+    \foreach \p in {a,b,s1,s2,c,d,t1,t2} \fill (\p) circle (2pt);
+    \node[apex] at (v) {};
+    \node[above=3pt] at (v) {$v$};
+
+    \node[left=3pt,font=\footnotesize] at (a) {$a$};
+    \node[left=3pt,font=\footnotesize] at (b) {$b$};
+    \node[left=3pt,font=\footnotesize] at (s1) {$s_1$};
+    \node[left=3pt,font=\footnotesize] at (s2) {$s_2$};
+    \node[right=3pt,font=\footnotesize] at (c) {$c$};
+    \node[right=3pt,font=\footnotesize] at (d) {$d$};
+    \node[right=3pt,font=\footnotesize] at (t1) {$t_1$};
+    \node[right=3pt,font=\footnotesize] at (t2) {$t_2$};
+
+    \node[font=\footnotesize,text=teal!68!black] at (-1.65,-2.45) {$S$ ($|S|=4$)};
+    \node[font=\footnotesize] at (1.65,-2.45) {$T$ ($|T|=4$)};
+    \node[font=\footnotesize] at (0,-2.98) {$A_9 - v \cong K_{4,4} - \{ad,\,bc\}$};
+  \end{scope}
+
+  % Vertical panel divider
+  \draw[black!25] (0,-3.22)--(0,3.05);
+
+  % --- Panel (b): Parity obstruction on R = S U {v} vs L = T ---
+  \begin{scope}[shift={(3.05,0)}]
+    \node at (0,2.88) {(b)\enspace Parity lock on $R=S\cup\{v\}$ vs.\ $L=T$};
+
+    % Shaded region R = S U {v} (5 vertices) and L = T (4 vertices)
+    \fill[teal!7,rounded corners=6pt] (-2.38,-1.35) rectangle (-0.36,2.15);
+    \fill[black!5,rounded corners=6pt] (0.76,-1.35) rectangle (2.38,1.50);
+
+    % R vertices
+    \coordinate (rv)  at (-1.37,1.62);
+    \coordinate (ra)  at (-1.88,0.62);
+    \coordinate (rb)  at (-0.86,0.62);
+    \coordinate (rs1) at (-1.88,-0.55);
+    \coordinate (rs2) at (-0.86,-0.55);
+
+    % L vertices
+    \coordinate (lc)  at (1.57,1.02);
+    \coordinate (ld)  at (1.57,0.34);
+    \coordinate (lt1) at (1.57,-0.34);
+    \coordinate (lt2) at (1.57,-1.02);
+
+    % Schematic crossing band E(R,L) (16 edges: 14 in E(S,T) + vc, vd)
+    \draw[portT] (rv) .. controls (-0.15,1.62) and (0.65,1.32) .. (lc);
+    \draw[portT] (rv) .. controls (-0.05,1.28) and (0.72,0.68) .. (ld);
+    \draw[black!35,line width=.7pt] (-0.36,0.18)--(0.76,0.18);
+    \draw[black!35,line width=.7pt] (-0.36,-0.18)--(0.76,-0.18);
+    \draw[black!35,line width=.7pt] (-0.36,-0.54)--(0.76,-0.54);
+    \node[font=\scriptsize,align=center] at (0.20,-0.96) {$E(S,T)$\\[-1pt]cancels};
+
+    % Two internal edges of E(R): va, vb
+    \draw[portS] (rv)--(ra) (rv)--(rb);
+
+    % Vertices in Panel (b)
+    \foreach \p in {ra,rb,rs1,rs2,lc,ld,lt1,lt2} \fill (\p) circle (2pt);
+    \node[apex] at (rv) {};
+    \node[above=2pt,font=\footnotesize] at (rv) {$v$};
+    \node[below=2pt,font=\footnotesize] at (ra) {$a$};
+    \node[below=2pt,font=\footnotesize] at (rb) {$b$};
+    \node[below=2pt,font=\footnotesize] at (rs1) {$s_1$};
+    \node[below=2pt,font=\footnotesize] at (rs2) {$s_2$};
+    \node[right=3pt,font=\footnotesize] at (lc) {$c$};
+    \node[right=3pt,font=\footnotesize] at (ld) {$d$};
+    \node[right=3pt,font=\footnotesize] at (lt1) {$t_1$};
+    \node[right=3pt,font=\footnotesize] at (lt2) {$t_2$};
+
+    % Region captions
+    \node[font=\scriptsize,text=teal!68!black] at (-1.38,-1.70) {$R=S\cup\{v\}$ ($|E(R)|=2$)};
+    \node[font=\scriptsize] at (1.58,-1.70) {$L=T$ ($E(L)=\varnothing$)};
+
+    % Parity lock equations
+    \node[font=\footnotesize] at (0,-2.35)
+      {$|A\cap\{va,vb\}|-1 = \tfrac{1}{2}\Bigl(\sum_{w\in R}\delta_w - \sum_{w\in L}\delta_w\Bigr)$};
+    \node[font=\footnotesize,text=teal!68!black] at (0,-2.98)
+      {$I_{\pi^*}(A,v)\le \sum_{w\neq v}I_0(A,w)\;\Longrightarrow\;\zeta_{\max}(A_9)\le\tfrac{16}{25}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The smallest odd apex-over-bipartite atom $A_9$ and its parity obstruction to
+pair-uniform $2$-factors. In (a), deleting the apex $v$ leaves the bipartite graph
+$K_{4,4}-\{ad,bc\}$ on $(S,T)$, with two apex ports $\{va,vb\}$ (teal) in $S$ and two
+ports $\{vc,vd\}$ (black) in $T$. In (b), setting $R=S\cup\{v\}$ and $L=T$ leaves $E(L)=\varnothing$
+and $E(R)=\{va,vb\}$; writing $\deg_A(w)=2+\delta_w$ cancels all edges of $E(R,L)$ and forces
+any even subgraph selecting the pairing $\pi^*=\{\{va,vb\},\{vc,vd\}\}$ at $v$ to give at
+least one other vertex degree $0$ or $4$, capping every symmetric star law at $\zeta\le 16/25$.}
+\label{fig:apex-bipartite-A9}
+\end{figure}

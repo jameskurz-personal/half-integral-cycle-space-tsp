@@ -1,0 +1,896 @@
+\section{Pair-uniform atoms and the ten-sevenths bound}\label{sec:ten-sevenths}
+
+This section proves Theorem~\ref{thm:intro-main}. The construction has three
+layers. Inside an atom we mix the uniform even set with a pair-uniform factor
+law in proportion $4:3$. The mixture has the star law $S(\tfrac47)$ at every
+vertex, and a discharging argument on quotients
+(Theorem~\ref{thm:quotient}) shows that its components can be joined by a
+doubled tree of load $\tfrac3{28}$ per label, below any chosen root. Doubled
+triangles carry an explicit law with the same star law and the same load.
+Because all pieces share one star law, they can be glued along the four-edge
+cuts by conditioning on the common star, to any depth. The same argument with
+a general parameter gives the curve of Theorem~\ref{thm:curve}.
+
+\subsection{Rooted certificates and gluing}\label{subsec:gluing}
+
+Let $G$ be a loopless $4$-regular $4$-edge-connected multigraph with at least
+three vertices and let $r$ be a vertex. For a connected partition $P$ of the
+vertex set of $G-r$ (connected in $G-r$) let $m_P$ be the number of labels of
+$G-r$ joining different parts, and for an edge set $A$ let $c_P(A)$ be the
+number of components of the graph on $P$ formed by the labels of $A\cap E(G-r)$
+between parts, isolated parts included. A random even set $A$ of $G$
+\emph{satisfies the rooted inequality with budget $\beta$ at $r$} if
+\begin{equation}\label{eq:rooted}
+ \mathbb{E}\bigl(c_P(A)-1\bigr)\le\beta\,m_P
+ \qquad\text{for every connected partition $P$ of $V(G)\setminus\{r\}$.}
+\end{equation}
+
+\begin{definition}\label{def:certificate}
+Let $\tfrac12\le z\le\tfrac47$ and $\beta\ge0$. A \emph{rooted
+$(z,\beta)$-certificate} of $G$ at $r$ is a random pair $(A,D)$ such that
+\begin{enumerate}
+\item[(i)] $A$ is an even set of $G$ with star law $S(z)$ at every vertex;
+\item[(ii)] $D$ is a set of labels of $G-r$, and the graph on $V(G)\setminus\{r\}$
+with label set $(A\cup D)\cap E(G-r)$ is connected;
+\item[(iii)] $\Pr(\ell\in A)+2\Pr(\ell\in D)\le\tfrac12+2\beta$ for every label $\ell$
+of $G-r$.
+\end{enumerate}
+\end{definition}
+
+The graph $G-r$ is connected, since each of its components receives at least
+four labels from $r$. By Proposition~\ref{prop:completion}, applied to $G-r$, a
+random even set with star law $S(z)$ everywhere that satisfies the rooted
+inequality with budget $\beta$ at $r$ extends to a rooted
+$(z,\beta)$-certificate at $r$. (Every label is selected with probability
+$\tfrac12$ under $S(z)$.)
+
+\begin{lemma}[Doubled triangle]\label{lem:doubled-triangle}
+Let $\tfrac12\le z\le\tfrac47$. A doubled triangle has a rooted
+$(z,\tfrac{1-z}4)$-certificate at each of its vertices.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the root and $a,b$ the other vertices; the root has labels
+$p_1,p_2$ to $a$ and $q_1,q_2$ to $b$, and $a,b$ are joined by the inner labels
+$i_1,i_2$. Put $\alpha=z/4$ and $o=o(z)=\tfrac12-3\alpha$; the condition
+$z\le\frac47$ is equivalent to $\alpha\le2o$. Draw $A\cap\delta(r)$ from $S(z)$
+and complete it as follows. If it is a pair $\{p_s,q_t\}$, select one of
+$i_1,i_2$ uniformly. If it is $\{p_1,p_2\}$ or $\{q_1,q_2\}$, select both inner
+labels or neither, with probability $\frac12$ each. If it is empty, select both
+inner labels with probability $\alpha/(2o)$ and neither otherwise; if it is full,
+select neither with probability $\alpha/(2o)$ and both otherwise. All degrees are
+even.
+
+At $a$ the pairs $\{p_s,i_t\}$ occur with probability $2\alpha\cdot\frac12=\alpha$
+each. The pair $\{p_1,p_2\}$ occurs when the root takes $\{p_1,p_2\}$ and no inner
+label is chosen, or the root is full and no inner label is chosen, with total
+probability $\frac\alpha2+o\cdot\frac\alpha{2o}=\alpha$. The pair $\{i_1,i_2\}$
+occurs with probability $\frac\alpha2+o\cdot\frac\alpha{2o}=\alpha$ by the
+symmetric computation. The star at $a$ is therefore $S(z)$, and so is the star at
+$b$. Both inner labels are absent with probability
+\[
+ \tfrac\alpha2+\tfrac\alpha2+o\Bigl(1-\tfrac\alpha{2o}\Bigr)+o\cdot\tfrac\alpha{2o}
+ =\alpha+o=\tfrac{1-z}2 .
+\]
+In that event let $D$ consist of one inner label chosen uniformly; otherwise
+$D=\varnothing$. Then $a$ and $b$ are joined, and each inner label has load
+$\frac12+2\cdot\frac12\cdot\frac{1-z}2=\frac12+2\cdot\frac{1-z}4$.
+\end{proof}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Let $\delta(X)$ be a proper four-edge cut of $G$ with $r\in X$, and let
+$G_1=G/\overline X$ and $G_2=G/X$, with contracted vertices $\bar x$ and $x$. If
+$G_1$ has a rooted $(z,\beta)$-certificate at $r$ and $G_2$ has one at $x$, then
+$G$ has a rooted $(z,\beta)$-certificate at $r$.
+\end{lemma}
+
+\begin{proof}
+Let $(A_1,D_1)$ be the certificate of $G_1$. Given $A_1$, draw $(A_2,D_2)$ from
+the certificate law of $G_2$ conditioned on $A_2\cap\delta(x)=A_1\cap\delta(\bar
+x)$; both sides are subsets of the four labels of $\delta(X)$. Since both stars
+have the law $S(z)$, $(A_2,D_2)$ still has its unconditional law. Put
+\[
+ A=\bigl(A_1\cap E(G[X])\bigr)\cup\bigl(A_1\cap\delta(X)\bigr)\cup
+ \bigl(A_2\cap E(G[\overline X])\bigr),\qquad D=D_1\cup D_2 .
+\]
+A vertex of $X$ has the same star in $A$ as in $A_1$, and a vertex of
+$\overline X$ the same star as in $A_2$, so $A$ is even with star law $S(z)$
+everywhere. The set $D_2$ avoids the labels at $x$, so $D_2\subseteq
+E(G[\overline X])$, while $D_1$ consists of labels of $G[X]$ and of $\delta(X)$
+not at $r$. Every label of $G-r$ therefore receives its load from exactly one of
+the two certificates, which proves (iii). For (ii), the inner graph of $G_2$
+connects $\overline X$, and in the inner graph of $G_1$ every label at $\bar x$
+has its other end in $X$ and its end at $\bar x$ in $\overline X$; replacing $\bar
+x$ by the connected set $\overline X$ keeps the graph connected.
+\end{proof}
+
+\begin{proposition}[Assembly]\label{prop:assembly}
+Let $x\in\mathrm{SEP}(n)$ be half-integral, $H=H(x)$, and fix a four-cut
+decomposition of $H$. Let $\frac12\le z\le\frac47$ and $\beta\ge\frac{1-z}4$, and
+suppose that every atom of the decomposition has a rooted
+$(z,\beta)$-certificate at each of its vertices. Then $H$ has a random tour $W$
+with $\mathbb{E}W_\ell\le\frac12+2\beta$ for every label $\ell$; its ratio is
+$1+4\beta$.
+\end{proposition}
+
+\begin{proof}
+We show by induction along the splitting that every graph $G$ occurring in the
+decomposition has a rooted $(z,\beta)$-certificate at every vertex. For atoms this
+is the hypothesis, and for doubled triangles it is
+Lemma~\ref{lem:doubled-triangle}, since a certificate with a smaller budget is
+also one with a larger budget. If $G$ is split at $\delta(X)$ and $r\in V(G)$,
+name the shores so that $r\in X$; the daughters have certificates at $r$ and at
+$x$ by induction, and Lemma~\ref{lem:glue} applies.
+
+Take a certificate $(A,D)$ of $H$ at any vertex $r$. If $A$ is empty at $r$, which
+happens with probability $o(z)$, add two copies of a uniformly chosen label at
+$r$. The multiset $W$ consisting of $A$, two copies of each label of $D$, and these
+two copies is even, spans $V$, and is connected, because $V\setminus\{r\}$ is
+connected by (ii) and $r$ has a label of $W$. Labels of $H-r$ have load at most
+$\frac12+2\beta$, and labels at $r$ have load
+$\frac12+\frac{o(z)}2\le\frac12+\frac{1-z}2\le\frac12+2\beta$.
+\end{proof}
+
+The ratio is $1+4\beta$ by Lemma~\ref{lem:loads-to-gap}. With
+$z=\frac47$ and $\beta=\frac3{28}$ the ratio is $\frac{10}7$, and
+Lemma~\ref{lem:doubled-triangle} supplies exactly this budget on doubled
+triangles. It remains to produce certificates on atoms.
+
+\subsection{The full quotient inequality}\label{subsec:quotient}
+
+Throughout this subsection, $H$ denotes an atom and $Y$ a random even set of $H$
+that is complement-invariant and has star law $S(\zeta)$ at every vertex, where
+\[
+ \tfrac{13}{21}\le\zeta\le\tfrac23,\qquad o=o(\zeta)=\tfrac12-\tfrac34\zeta .
+\]
+If $\zeta<\frac23$ we assume in addition that $H$ has at least seven vertices.
+For a connected partition $P$ of $V(H)$ with $p\ge3$ parts we use the notation of
+Section~\ref{subsec:quotients}: $J=H/P$, $m=|E(J)|$, lights and heavy vertices, and
+\[
+ D_U(P)=\mathbb{E}\bigl(\kappa(P,U)-1\bigr),\qquad
+ D_Y(P)=\mathbb{E}\bigl(\kappa(P,Y)-1\bigr).
+\]
+
+\begin{theorem}[Full quotient inequality]\label{thm:quotient}
+For every connected partition $P$ of $V(H)$ with at least three parts,
+\[
+ 4(1-\zeta)\,D_U(P)+D_Y(P)\le\tfrac34(1-\zeta)\,(m-4).
+\]
+For $\zeta=\frac23$, that is for a pair-uniform factor law $Y$, this reads
+$4D_U(P)+3D_Y(P)\le\frac34(m-4)$.
+\end{theorem}
+
+Write $a_\zeta=4(1-\zeta)$, $c_\zeta=\frac34(1-\zeta)$ and
+$\Phi(P)=a_\zeta D_U(P)+D_Y(P)-c_\zeta(m-4)$. We prove $\Phi(P)\le0$ by induction
+on $p$.
+
+\begin{lemma}[Merging two parts]\label{lem:merge}
+Let $p\ge4$, let $X,X'$ be parts joined by $a\ge1$ labels, and let $P'$ be
+obtained by merging them. If $a\ge3$, or if $a=2$ and one of $X,X'$ is a single
+vertex, then $\Phi(P)\le\Phi(P')$.
+\end{lemma}
+
+\begin{proof}
+The merged part is connected. For every edge set $A$, merging lowers the number
+of components by one if $X$ and $X'$ lie in different components of the
+projection and leaves it unchanged otherwise; the former requires that none of
+the $a$ labels is in $A$. Hence $\kappa(P,A)\le\kappa(P',A)+\mathbf{1}[\text{miss}]$,
+where miss is the event that none of the $a$ labels is selected, while
+$m=m'+a$. So $\Phi(P)\le\Phi(P')+a_\zeta\Pr_U(\text{miss})+\Pr_Y(\text{miss})-c_\zeta a$.
+
+If $a\ge3$, fix three of the labels. They do not disconnect $H$, so by
+Lemma~\ref{lem:projection} they are independent fair bits under $U$, and
+$\Pr_U(\text{miss})\le\frac18$. Under $Y$ a single label is absent with
+probability $\frac12$. Thus the increment is at most
+$\frac{a_\zeta}8+\frac12-3c_\zeta=1-\frac\zeta2-\frac94(1-\zeta)\le0$, because
+$\zeta\le\frac57$.
+
+If $a=2$ and $X=\{u\}$, the two labels are two of the four labels at $u$. Under $U$
+both are absent with probability $\frac28$, by Lemma~\ref{lem:local}(c). Under $Y$
+both are absent when the star at $u$ is empty or is the complementary pair, with
+probability $o+\frac\zeta4=\frac{1-\zeta}2$. The increment is
+$(1-\zeta)+\frac{1-\zeta}2-2c_\zeta=0$.
+\end{proof}
+
+Merging keeps $p\ge3$. By induction it therefore suffices to prove
+$\Phi(P)\le0$ when $p=3$, and when $p\ge4$ and
+\begin{equation}\label{eq:reduced-quotient}
+ \parbox{.8\linewidth}{any two parts are joined by at most two labels, and a
+ light is joined to any other part by at most one label.}
+\end{equation}
+
+\begin{lemma}[Three parts]\label{lem:three-parts}
+If $p=3$ then $\Phi(P)\le0$.
+\end{lemma}
+
+\begin{proof}
+On three vertices, a vertex of positive degree in the projection is joined to
+another vertex, and a graph on three vertices without isolated vertices is
+connected. Hence $\kappa-1$ is at most the number of isolated vertices. Under $U$
+a light is isolated with probability $\frac18$ and a heavy vertex of degree $d$
+with probability at most $2^{\lfloor d/4\rfloor-d}\le\frac1{32}$
+(Lemma~\ref{lem:local}). There are at most two lights, since $H$ has at least
+five vertices.
+
+\emph{Two lights $u_1,u_2$ and a heavy vertex $h$.} Here $m\ge7$ and
+$D_U\le\frac9{32}$. A light with a selected label has at least two, and at most one
+of them goes to the other light, so it is joined to $h$. If both lights are
+empty, $h$ is isolated as well. Therefore
+$\kappa-1\le\mathbf{1}[u_1\text{ empty}]+\mathbf{1}[u_2\text{ empty}]$ and
+$D_Y\le2o$. We get
+$\Phi\le\frac98(1-\zeta)+1-\frac32\zeta-\frac94(1-\zeta)=-\frac18-\frac38\zeta<0$.
+
+\emph{One light $u$ and heavy vertices $h_1,h_2$.} Here $m\ge8$ and
+$D_U\le\frac18+\frac2{32}=\frac3{16}$. Let $u$ send $a$ labels to $h_1$ and $4-a$ to
+$h_2$. If $1\le a\le3$, the projection is connected whenever the star at $u$ is
+full or is a pair meeting both heavy vertices. If $u$ is active otherwise, its star
+is one of at most $\binom a2+\binom{4-a}2\le3$ pairs and $\kappa-1\le1$; this has
+probability at most $\frac34\zeta\le\frac12$. If $u$ is empty, $\kappa-1\le2$.
+So $D_Y\le\frac12+2o$. If $a\in\{0,4\}$, say all labels of $u$ go to $h_1$, then
+$\kappa-1=\mathbf{1}[u\text{ empty}]+\mathbf{1}[h_2\text{ isolated}]$, and $h_2$
+is isolated with probability at most $\frac12$ because any one of its labels is
+absent with probability $\frac12$. Again $D_Y\le\frac12+2o=\frac32(1-\zeta)$.
+Thus $\Phi\le\frac34(1-\zeta)+\frac32(1-\zeta)-3(1-\zeta)<0$.
+
+\emph{No light.} Here $m\ge9$ and $D_U\le\frac3{32}$. In the graphic matroid of
+$J$, the ranks of a label set and of its complement add up to at least the rank
+two of $J$, and $\kappa=3-\mathrm{rank}$. So the deficits of a sample and of its
+complement add up to at most two, and complement invariance gives $D_Y\le1$.
+Then $\Phi\le\frac38(1-\zeta)+1-\frac{15}4(1-\zeta)\le0$, because
+$1-\zeta\ge\frac13>\frac8{27}$.
+\end{proof}
+
+For $p\ge4$ we charge the components of $Y$. For a sample $A$ and a vertex $v$
+of $J$ let $f_v$ be the number of selected labels at $v$ in the projection and
+$r_v=d_v-f_v$ its \emph{residual degree}; both are even. Define the charge
+$\tau_A(v)$ of a light as $1$ if it is isolated ($f_v=0$) and $\frac14$ otherwise,
+and of a heavy vertex as
+\[
+ h(r_v)=\frac{r_v}6+\frac{\gamma(r_v)}{12},\qquad
+ \gamma(0)=1,\quad\gamma(2)=\gamma(4)=\tfrac12,\quad\gamma(r)=0\ (r\ge6).
+\]
+Let $T(A)$ be the sum of all charges plus $\frac14$ for every component of the
+projection that consists of exactly three lights. Every vertex receives at least
+$\frac1{12}$.
+
+\begin{lemma}\label{lem:expected-charge}
+Under \eqref{eq:reduced-quotient},
+$\mathbb{E}\,T(Y)\le\bigl(\tfrac14+o\bigr)l+\sum_{\text{heavy }v}\bigl(\tfrac{d_v}{12}+\tfrac1{24}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+A light is a vertex of $H$ all of whose labels cross parts, so it is isolated
+with probability $o$, and its expected charge is $\frac14+\frac34o$. A component
+consisting of three lights carries labels of $H$ only, each light has even
+positive degree at most two inside it by simplicity, so it is a triangle of $H$
+with all three labels selected. By Lemma~\ref{lem:triangle} this has probability
+$o$ for each triangle. If $o>0$ then $H$ has at least seven vertices, and a light
+$u$ lies in at most three triangles: four edges among its neighbours would give
+$d(\{u\}\cup N(u))=20-16=4$ with at least two vertices outside, a proper cut of
+size four. So at most $l$ triangles consist of lights, and the expected bonus is
+at most $\frac{o}4l$. In total a light contributes at most $\frac14+o$.
+
+Complementation replaces $r_v$ by $d_v-r_v$. For even $r$ and $d\ge6$ we have
+$\gamma(r)+\gamma(d-r)\le1$: both values are positive only if $r,d-r\le4$, which
+forces $d\in\{6,8\}$, and the pairs $(0,6),(2,4),(4,4),(2,6),(0,8)$ give at most
+one. Hence $h(r)+h(d-r)\le\frac d6+\frac1{12}$, and complement invariance gives
+$\mathbb{E}h(r_v)\le\frac{d_v}{12}+\frac1{24}$.
+\end{proof}
+
+\begin{lemma}\label{lem:deficit}
+Under \eqref{eq:reduced-quotient},
+$\mathbb{E}\bigl(\kappa(P,Y)-T(Y)\bigr)\le\frac13$. Consequently
+$D_Y(P)\le\mathbb{E}\,T(Y)-\frac23$.
+\end{lemma}
+
+\begin{proof}
+Fix a sample $A$. We first show that every component $K$ of the projection
+receives charge at least one, counting the bonus of a three-light component,
+unless (E1) the projection is connected, or (E2) it has exactly two components,
+one of which is an isolated light.
+
+An isolated light has charge one. A component of at least two vertices without
+heavy vertices consists of active lights; two lights share at most one label, so
+it has at least three, and three lights form a triangle and receive
+$\frac34+\frac14$. Now let $K$ contain $q\ge1$ heavy vertices and $z$ lights, and
+let $\widehat K$ be the union of its parts. Suppose that at least two vertices of
+$H$ lie outside $\widehat K$. Then $d_H(\widehat K)\ge6$, because $\widehat K$
+contains a heavy part. All labels leaving $\widehat K$ are unselected, and each
+contributes to the residual degree of its end in $K$. A light of $K$ is active and
+has residual degree at most two. With $R=\sum r_v$ over the heavy vertices of $K$,
+\[
+ 2z+R\ge6,\qquad \text{charge}(K)\ge\frac z4+\frac R6+\sum_{\text{heavy }v\in K}\frac{\gamma(r_v)}{12}.
+\]
+If $z\ge4$ or $R\ge6$ we are done. If $z\le3$ and $2z+R\ge8$, then
+$\frac z4+\frac R6=\frac{2z+R}6-\frac z{12}\ge\frac43-\frac14>1$. There remains
+$2z+R=6$ with $1\le z\le3$, where the bonuses must supply $\frac z{12}$. If $q=1$,
+its heavy vertex has $f_v=d_v-R\ge2z$ selected labels, all going to the $z$ lights
+of $K$; but by \eqref{eq:reduced-quotient} each light sends at most one label to
+it. If $q=2$, the selected degrees sum to at least $12-R=6+2z$, while at most four
+selected incidences come from labels between the two heavy vertices and at most
+$2z$ from labels to lights. Both cases are impossible. If $q\ge3$, then $z=3$
+forces all residual degrees to vanish and the bonuses sum to $q/12$; $z=2$ leaves
+one residual degree two and bonuses $(q-\frac12)/12$; $z=1$ leaves residual degree
+four on one vertex or two and two on two vertices, and bonuses at least
+$(q-1)/12$. Each is at least $z/12$.
+
+If at most one vertex of $H$ lies outside $\widehat K$, either $K$ is the whole
+projection, case (E1), or the outside vertex is a light whose labels all go to
+$\widehat K$ unselected, case (E2). This proves the claim.
+
+Outside (E1) and (E2) we have $\kappa(A)\le T(A)$. In case (E1), $T(A)\ge
+\frac p{12}\ge\frac13$ and $\kappa(A)-T(A)\le\frac23$. In case (E2), either $K$
+consists of lights and has charge at least one, or the four labels leaving
+$\widehat K$ are unselected, so $2z+R\ge4$ for $K$, which gives
+charge$(K)\ge\frac12$; with the isolated light, $T(A)\ge\frac32$ and
+$\kappa(A)-T(A)\le\frac12$.
+
+Pair $A$ with its complement $\bar A$. If at most one of them is exceptional the
+two deficits add up to at most $\frac23$. If both are, let $j\in\{0,1,2\}$ be the
+number of them of type (E2); together they have $2+j$ components. A light has
+joint charge at least $\frac12$, and at least $\frac54$ if it is isolated in one of
+the two samples, because it is then full in the other. A heavy vertex has joint
+charge $h(r)+h(d-r)\ge\frac d6\ge1$. The isolated lights of the two samples are
+distinct, so the joint charge is at least $\frac p2+\frac34j\ge2+\frac34j$, and the
+joint deficit is at most $\frac j4\le\frac12$. By complement invariance
+$\mathbb{E}(\kappa-T)\le\frac13$, and $D_Y=\mathbb{E}\kappa-1\le\mathbb{E}T-\frac23$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quotient}]
+By Lemmas~\ref{lem:merge} and~\ref{lem:three-parts} we may assume $p\ge4$ and
+\eqref{eq:reduced-quotient}. Corollary~\ref{cor:uniform-quotient} and
+Lemmas~\ref{lem:expected-charge} and~\ref{lem:deficit} give
+\[
+ a_\zeta D_U+D_Y\le
+ \Bigl(\tfrac3{16}a_\zeta+\tfrac14+o\Bigr)l
+ +\sum_{\text{heavy }v}\Bigl(a_\zeta u_{d_v}+\tfrac{d_v}{12}+\tfrac1{24}\Bigr)
+ -\tfrac5{16}a_\zeta-\tfrac23 .
+\]
+Since $2m=4l+\sum_{\text{heavy}}d_v$, it suffices to compare coefficients with
+$c_\zeta m-4c_\zeta$.
+
+\emph{Lights.} $\frac3{16}a_\zeta+\frac14+o=\frac34(1-\zeta)+\frac34-\frac34\zeta
+=\frac32(1-\zeta)=2c_\zeta$, with equality.
+
+\emph{Heavy vertices.} We need
+$a_\zeta u_d+\frac d{12}+\frac1{24}\le\frac{c_\zeta}2d=\frac38(1-\zeta)d$. Since
+$a_\zeta u_d=(1-\zeta)\bigl(\frac{d-2}8+4\cdot2^{\lfloor d/4\rfloor-d}\bigr)$, this is
+\[
+ \frac d{12}+\frac1{24}\le(1-\zeta)\Bigl(\frac d4+\frac14-4\cdot2^{\lfloor d/4\rfloor-d}\Bigr).
+\]
+The bracket is positive, and $1-\zeta\ge\frac13$, so the right side is at least
+$\frac d{12}+\frac1{12}-\frac43\cdot2^{\lfloor d/4\rfloor-d}\ge\frac d{12}+\frac1{24}$,
+because $2^{\lfloor d/4\rfloor-d}\le\frac1{32}$ for $d\ge6$. Equality holds for
+$d=6$ and $\zeta=\frac23$.
+
+\emph{Constant.} We need $\frac5{16}a_\zeta+\frac23\ge4c_\zeta$, that is
+$\frac54(1-\zeta)+\frac23\ge3(1-\zeta)$, or $1-\zeta\le\frac8{21}$. This is the
+hypothesis $\zeta\ge\frac{13}{21}$.
+\end{proof}
+
+At $\zeta=\frac23$ the constant has slack $\frac1{12}$, while the light coefficient
+and the merging step for a light with two labels into one part are tight for
+every $\zeta$. The hypothesis $\zeta\ge\frac{13}{21}$ enters only through the
+constant.
+
+\subsection{Certificates on atoms}\label{subsec:atom-certificates}
+
+\begin{lemma}[Root deletion]\label{lem:root-deletion}
+Let $A$ be a random even set of an atom $H$ that is empty and full at $r$ with
+equal probability. Let $P$ be a connected partition of $V(H)\setminus\{r\}$ with at
+least two parts, and let $P^+=P\cup\{\{r\}\}$. Then
+$\mathbb{E}(c_P(A)-1)\le\mathbb{E}(\kappa(P^+,A)-1)$, and $|\delta P^+|=m_P+4$.
+\end{lemma}
+
+\begin{proof}
+The partition $P^+$ is connected. If $r$ is empty, deleting it removes one
+component. Otherwise, let $Q$ be a piece of the component of $r$ after deleting
+$r$. Its only connections to the rest of that component were labels at $r$, and
+the number of them is even by summing degrees over $Q$ and positive by
+connectivity. So $r$ of degree two leaves one piece and $r$ of degree four leaves
+at most two. Thus $c_P-\kappa(P^+)\le\mathbf{1}[r\text{ full}]-\mathbf{1}[r\text{ empty}]$,
+whose mean is zero.
+\end{proof}
+
+\begin{proposition}\label{prop:atom-certificate}
+Let $H$ and $Y$ be as in Section~\ref{subsec:quotient} and put
+\[
+ X=\frac{4(1-\zeta)\,U+Y}{5-4\zeta},\qquad
+ z=\frac{2-\zeta}{5-4\zeta},\qquad
+ \beta=\frac{3(1-\zeta)}{4(5-4\zeta)}=\frac{1-z}4 ,
+\]
+where the fraction denotes the mixture of laws with these weights. Then $X$ is
+complement-invariant with star law $S(z)$ at every vertex and satisfies the
+rooted inequality with budget $\beta$ at every vertex. In particular $H$ has a
+rooted $(z,\beta)$-certificate at every vertex. For $\zeta=\frac23$ we get $X=\frac47U+\frac37Y$,
+$z=\frac47$ and $\beta=\frac3{28}$.
+\end{proposition}
+
+\begin{proof}
+The star law is $S\bigl((2(1-\zeta)+\zeta)/(5-4\zeta)\bigr)=S(z)$, and both
+components of the mixture are complement-invariant. Let $P$ be a connected
+partition of $V(H)\setminus\{r\}$; if it has one part there is nothing to prove.
+Otherwise Lemma~\ref{lem:root-deletion}, applied to $U$ and to $Y$, and
+Theorem~\ref{thm:quotient} for $P^+$ give
+\[
+ (5-4\zeta)\,\mathbb{E}_X(c_P-1)\le a_\zeta D_U(P^+)+D_Y(P^+)\le c_\zeta\,m_P ,
+\]
+which is the rooted inequality with budget $c_\zeta/(5-4\zeta)=\beta$.
+Proposition~\ref{prop:completion} supplies the certificate.
+\end{proof}
+
+We also record the uniform rooted inequality, used for dilution in
+Section~\ref{subsec:curve}.
+
+\begin{lemma}\label{lem:uniform-rooted}
+The uniform even set of an atom satisfies the rooted inequality with budget
+$\frac18$ at every vertex.
+\end{lemma}
+
+\begin{proof}
+For $P$ with at least two parts, Lemma~\ref{lem:root-deletion} reduces the claim
+to $D_U(P^+)\le\frac18(m-4)$ with $m=m_P+4$. If $P^+$ has $p\ge4$ parts,
+Corollary~\ref{cor:uniform-quotient} with $u_4=\frac3{16}=\frac{3\cdot4}{64}$ and
+$u_d\le\frac{3d}{64}$ gives $D_U\le\frac{3m}{32}-\frac5{16}$, which is at most
+$\frac m8-\frac12$ since $m\ge8$. If $p=3$, the proof of Lemma~\ref{lem:three-parts}
+gives $D_U\le\frac9{32},\frac6{32},\frac3{32}$ with $m\ge7,8,9$ in the three cases,
+and $\frac{m-4}8\ge\frac38$.
+\end{proof}
+
+\subsection{The square of the seven-cycle}\label{subsec:c72}
+
+Write $C_n^2$ for the graph on $\mathbb{Z}/n$ in which $i$ is adjacent to
+$i\pm1$ and $i\pm2$. For $n\ge5$ this is an atom by Lemma~\ref{lem:squares}
+below. See also~\cite[\S4.4]{Kur26Cubic} for $n\ge7$. The graph
+$C_7^2$ has no pair-uniform factor law (Lemma~\ref{lem:squares}), but it has its
+own law.
+
+\begin{proposition}\label{prop:c72}
+The atom $C_7^2$ has a complement-invariant random even set with star law
+$S(\frac47)$ at every vertex that satisfies the rooted inequality with budget
+$\frac3{28}$ at every vertex. Hence it has a rooted
+$(\frac47,\frac3{28})$-certificate at every vertex.
+\end{proposition}
+
+\begin{proof}
+Let $Z$ be the $6$-cycle $1\,2\,3\,5\,4\,6\,1$, which uses the labels
+$12,23,45$ of step one and $35,46,61$ of step two, and omits the vertex $0$. Its
+complement in $C_7^2$ is the union of the $5$-cycle $0\,1\,3\,4\,2\,0$ and the
+triangle $0\,5\,6\,0$, which meet only at $0$. Let $Z^{(s)}=Z+s$, take $s$
+uniform in $\mathbb{Z}/7$, and replace $Z^{(s)}$ by its complement with
+probability $\frac12$.
+
+At a vertex $v$ call the pairings of its labels to $v\pm1,v\pm2$
+\emph{same length} $\{v\!-\!1,v\!+\!1\,|\,v\!-\!2,v\!+\!2\}$, \emph{same side}
+$\{v\!-\!1,v\!-\!2\,|\,v\!+\!1,v\!+\!2\}$ and \emph{crossed}
+$\{v\!-\!2,v\!+\!1\,|\,v\!-\!1,v\!+\!2\}$. On $Z$, the vertices $2$ and $6$ are in
+class same length, $4$ and $5$ in class same side, $1$ and $3$ in class crossed, and
+$0$ is empty. After the uniform rotation each class has probability $\frac27$ at
+every vertex and class $0$ has probability $\frac17$; after the fair complement
+each pair has probability $\frac17$ and the empty and full stars $\frac1{14}$ each.
+This is $S(\frac47)$.
+
+By symmetry let the root be $0$. For $s\ne0$, deleting $0$ from $Z^{(s)}$ leaves a
+path on $V\setminus\{0,s\}$ and the isolated vertex $s$; for $s=0$ it leaves the
+$6$-cycle. Deleting $0$ from the complement of $Z^{(s)}$ leaves a connected graph
+for $s\ne0$, since $0$ lies on one of the two cycles through $s$, and leaves paths
+on four and on two vertices for $s=0$. So $7$ of the $14$ equally likely outcomes
+have two inner components and the others one. Contraction does not increase the
+number of components, so $\mathbb{E}(c_P-1)\le\frac12\le\frac3{28}m_P$ whenever
+$m_P\ge5$.
+
+Let $m_P\le4$ and let $P$ have $k\ge2$ parts, $t$ of them with more than one
+vertex. Every part has at least four labels leaving it in $H$, and a part with
+more than one vertex has at least six, since its complement contains $0$ and
+another part. Counting, $2m_P+4\ge4k+2t$. If $t=0$ then $k=6$ and $m_P\ge10$; if
+$t\ge1$ and $k\ge3$ then $m_P\ge2k-2+t\ge5$. So $k=2$. A bipartition is disconnected exactly in the outcomes whose two inner
+components are its two parts. These seven outcomes have seven different
+bipartitions: six of them split off different single vertices $s$, and the
+seventh has no singleton part. So $\mathbb{E}(c_P-1)\le\frac1{14}$, while
+$m_P\ge1$ because $C_7^2-0$ is connected, and $\frac1{14}<\frac3{28}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intro-main}]
+Fix a decomposition whose atoms each have a pair-uniform factor law or are
+isomorphic to $C_7^2$. Taking the factor law in complement-invariant form,
+Proposition~\ref{prop:atom-certificate} with $\zeta=\frac23$ gives every atom of the
+first kind a rooted $(\frac47,\frac3{28})$-certificate at each vertex, and
+Proposition~\ref{prop:c72} does the same for $C_7^2$. Doubled triangles have
+budget $\frac{1-4/7}4=\frac3{28}$. Proposition~\ref{prop:assembly} gives a random
+tour of $H$ with load at most $\frac12+\frac6{28}=\frac57$ on every label, that is,
+ratio $\frac{10}7$, and Lemma~\ref{lem:loads-to-gap} converts it into
+$\mathbb{E}W'_e\le\frac{10}7x_e$. The list of covered classes is
+Proposition~\ref{prop:classes} below.
+\end{proof}
+
+The proof does not bound the depth of the decomposition, the number of
+pieces, or the number of adjacent doubled triangles, and it uses no condition on
+the six-edge cuts of an atom or on the connectivity of the sampled
+$2$-factors. Different atoms may use different factor laws.
+
+\subsection{Atoms with pair-uniform factor laws}\label{subsec:classes}
+
+\begin{lemma}\label{lem:matching-factor}
+Let $M$ be a perfect matching of a $4$-regular graph $H$ such that $H-M$ has no
+bridge. Then $H$ has a pair-uniform factor law.
+\end{lemma}
+
+\begin{proof}
+Each component of the cubic graph $H-M$ is bridgeless, so every cut $\delta(S)$
+with $|S|$ odd has at least three of its edges, and by Edmonds' perfect matching
+polytope theorem~\cite{Edm65} the vector $\frac13\mathbf{1}$ is a convex
+combination of perfect matchings of $H-M$. Let $N$ be a random perfect matching of
+$H-M$ with all marginals $\frac13$. Then $M\cup N$ is a $2$-factor of $H$. At a
+vertex $v$ it contains the edge of $M$ at $v$ and one of the three other edges,
+each with probability $\frac13$. Complementing with probability $\frac12$ gives the
+three complementary pairs with probability $\frac16$ each as well.
+\end{proof}
+
+\begin{lemma}[Line graphs]\label{lem:line-graphs}
+Let $G$ be a simple $3$-edge-connected cubic graph. Then its line graph $L(G)$ is
+an atom and has a pair-uniform factor law.
+\end{lemma}
+
+\begin{proof}
+The line graph is simple and $4$-regular, with $|E(G)|\ge6$ vertices. Its edges
+decompose into the triangles $T_u$, $u\in V(G)$, formed by the three edges of $G$
+at $u$. Let $X$ be a set of edges of $G$, viewed as a vertex set of $L(G)$, with
+$|X|\ge2$ and $|E(G)\setminus X|\ge2$. A vertex $u$ of $G$ with $k$ of its three
+edges in $X$ contributes $k(3-k)$ edges of $T_u$ to the cut, so the cut has twice
+as many edges as there are vertices of $G$ incident with edges both in $X$ and
+outside $X$. Call these vertices mixed. No edge joins a vertex with all edges in
+$X$ to a vertex with no edge in $X$. If both kinds existed and there were at most
+two mixed vertices, these would separate $G$, which is impossible since a
+$3$-edge-connected cubic graph is $3$-connected. If no vertex has all its edges in
+$X$, every edge of $X$ joins two mixed vertices, and $|X|\ge2$ forces at least three
+mixed vertices; the other case is symmetric. So every proper cut has at least six
+edges.
+
+By the argument in Lemma~\ref{lem:matching-factor}, $G$ has a random perfect matching
+$M$ with every edge in $M$ with probability $\frac13$. Given $M$, choose for every
+edge of $M$ one of its ends uniformly and independently and call it \emph{marked}.
+At a marked vertex $u$, whose edge in $M$ is $a$ and whose other edges are $b,c$,
+take the two edges $ab,ac$ of $T_u$; at an unmarked vertex take the edge $bc$. Every
+vertex of $G$ is marked or unmarked, and every edge of $M$ has exactly one marked
+end. An edge $e=uv\in M$ receives degree two from the triangle at its marked end
+and zero from the other. An edge $e\notin M$ receives degree one from each of
+$T_u$ and $T_v$. So the chosen edges form a $2$-factor $F$ of $L(G)$.
+
+At the vertex $e=uv$ of $L(G)$, the pairing that separates its two edges in $T_u$
+from its two edges in $T_v$ is used by $F$ exactly when $e\in M$, with probability
+$\frac13$. If $e\notin M$, the edge of $F$ in $T_u$ at $e$ is determined by whether
+$u$ is marked, and similarly at $v$. The edges of $M$ at $u$ and at $v$ are
+different, so these two marks are independent fair coins given $M$, and each of
+the two remaining pairings is used with conditional probability $\frac12$. Each
+pairing therefore has probability $\frac13$, and complementing $F$ with
+probability $\frac12$ gives a pair-uniform factor law.
+\end{proof}
+
+To treat squares of cycles we encode even sets of $C_n^2$, $n\ge5$, by
+automata. Write $e_i=\{i,i+1\}$ and $f_i=\{i,i+2\}$. The labels passing over the
+gap between $i$ and $i+1$ are $f_{i-1},e_i,f_i$; let $s_i\in\{0,1\}^3$ record their
+membership in an edge set $A$. Consecutive words overlap, since the last bit of
+$s_i$ and the first bit of $s_{i+1}$ both describe $f_i$, and the degree of $A$ at
+$i+1$ is the sum of the first two bits of $s_i$ and the last two bits of $s_{i+1}$.
+So $A$ is even exactly when the parity of $s_i$ is the same for all $i$. Replacing
+$A$ by its complement flips this parity and preserves all classes, so we may
+assume that it is odd. The four odd words are
+\[
+ \mathsf S=010,\quad\mathsf A=001,\quad\mathsf B=111,\quad\mathsf C=100,
+\]
+and the even sets with odd parity are exactly the closed walks of length $n$ in
+the directed graph with the eight arcs below; the arc from $s_i$ to $s_{i+1}$
+records the class of the star at $i+1$, in the terminology of
+Proposition~\ref{prop:c72}.
+\begin{center}
+\begin{tabular}{c|cccc}
+arc & $\mathsf{SS}$ & $\mathsf{SA}$ & $\mathsf{AB}$ & $\mathsf{BC}$\\
+class at $i+1$ & same length & crossed & same side & same side\\ \hline
+arc & $\mathsf{CS}$ & $\mathsf{CA}$ & $\mathsf{AC}$ & $\mathsf{BB}$\rule{0pt}{2.6ex}\\
+class at $i+1$ & crossed & same length & empty & full
+\end{tabular}
+\end{center}
+The simple directed cycles are $[\mathsf S]$, $[\mathsf B]$, $[\mathsf{AC}]$,
+$[\mathsf{ABC}]$, $[\mathsf{SAC}]$ and $[\mathsf{SABC}]$, and the arc multiset of a
+closed walk is a sum of simple cycles.
+
+\begin{lemma}[Squares of cycles]\label{lem:squares}
+For $n\ge5$ the graph $C_n^2$ is an atom. It has a pair-uniform factor law if and
+only if $n\ne7$.
+\end{lemma}
+
+\begin{proof}
+\emph{Atom.} Let $X$ be a shore of a proper cut. The number of edges $e_i$ in
+the cut is even and positive. If it is two, $X$ and its complement are intervals
+of at least two vertices, and the four edges $f_i$ over their two boundaries
+cross. If it is four, an even number of edges $f_i$ cross, since they form one or two
+cycles, and not zero, since otherwise $X$ would be invariant under $i\mapsto i+2$,
+hence $n$ even and $X$ a parity class, and then all $n\ge6$ edges $e_i$ would
+cross. If it is at least six there is nothing to prove.
+
+\emph{Factor laws.} A $2$-factor corresponds to a closed walk avoiding the arcs
+$\mathsf{AC}$ and $\mathsf{BB}$, so its simple cycles are $[\mathsf S]$,
+$[\mathsf{ABC}]$ and $[\mathsf{SABC}]$, with multiplicities $s,t,u$ and
+$s+3t+4u=n$. The numbers of vertices in the classes same length, same side and
+crossed are $s+t$, $2t+2u$ and $2u$. A pair-uniform factor law gives each class
+expected count $\frac n3$, so $\mathbb{E}u=\frac n6$, which is impossible for $n=7$
+because $4u\le7$ forces $u\le1$. Conversely, for $n\ne7$ we have
+$\frac n6\le\lfloor\frac n4\rfloor$. For $0\le u\le\lfloor n/4\rfloor$ the multiset
+with $t=0$, $u$ copies of $[\mathsf{SABC}]$ and $s=n-4u$ copies of $[\mathsf S]$ is
+the arc multiset of a closed walk, because all its cycles pass through $\mathsf S$.
+Choose $u$ at random with mean $\frac n6$, rotate the resulting factor uniformly,
+and complement with probability $\frac12$. Each class then has probability
+$\frac13$ at every vertex, and each pair $\frac16$.
+\end{proof}
+
+\begin{lemma}\label{lem:seven}
+Up to isomorphism the atoms with at most seven vertices are $K_5=C_5^2$, $C_6^2$,
+$C_7^2$ and the complement $H_7'$ of the disjoint union of a triangle and a
+$4$-cycle. The graph $H_7'$ has a pair-uniform factor law.
+\end{lemma}
+
+\begin{proof}
+A simple $4$-regular graph on five, six or seven vertices is the complement of a
+graph that is $0$-, $1$- or $2$-regular, that is, of the empty graph, a perfect
+matching, a $7$-cycle, or a triangle and a $4$-cycle. These complements are $K_5$,
+$C_6^2$, the complement of $C_7$, and $H_7'$. Relabelling $C_7^2$ by $i\mapsto2i$
+turns it into the complement of $C_7$.
+
+Let $T=\{t_1,t_2,t_3\}$ be the triangle and $1\,2\,3\,4$ the $4$-cycle, so that
+$H_7'$ consists of all edges between $T$ and $Q=\{1,2,3,4\}$ and the diagonals
+$13$ and $24$. A set of two or three vertices spans at most one or three edges, so
+every proper cut has at least six edges and $H_7'$ is an atom. In a $2$-factor
+the vertices of $T$ send six edges to $Q$, while $Q$ needs eight incidences, so
+exactly one diagonal is used. With the diagonal $13$, let vertex $2$ miss $t_\alpha$
+and vertex $4$ miss $t_\beta$ among its neighbours in $T$. Take $\alpha=1$,
+$\beta=2$, and let $1$ use $t_1$ and $3$ use $t_2$. Then $t_1$ uses $t_14$ and
+$t_11$, $t_2$ uses $t_22$ and $t_23$, and $t_3$ uses $t_32$ and $t_34$. This is a
+$2$-factor $F_0$. At the vertices of $T$ it takes the pairings
+$\{14|23\}$, $\{14|23\}$ and $\{13|24\}$ of the four labels to $Q$.
+
+Apply to $F_0$ a uniformly random automorphism from the group generated by all
+permutations of $T$ and all permutations of $Q$ preserving $\{13,24\}$, and
+complement with probability $\frac12$. At a vertex of $T$ the pairing $\{13|24\}$ then
+has probability $\frac13$, and the permutations of $Q$ fixing the diagonals and
+exchanging $2$ and $4$ swap the other two pairings, which therefore have
+probability $\frac13$ each. At a vertex $q$ of $Q$ with diagonal partner $q'$, the
+three pairings are indexed by the vertex $t\in T$ for which $\{qq',qt\}$ is a block,
+and this vertex is uniform under the permutations of $T$.
+\end{proof}
+
+\begin{proposition}\label{prop:classes}
+Each of the following atoms has a pair-uniform factor law:
+\begin{enumerate}
+\item[(a)] atoms that are $4$-edge-colourable, in particular bipartite atoms and
+planar atoms of even order;
+\item[(b)] atoms with a perfect matching whose complement has no bridge;
+\item[(c)] line graphs of simple $3$-edge-connected cubic graphs;
+\item[(d)] the squares $C_n^2$, $n\ge5$, $n\ne7$;
+\item[(e)] all atoms with at most seven vertices other than $C_7^2$.
+\end{enumerate}
+Consequently every atom with at most seven vertices satisfies the hypothesis of
+Theorem~\ref{thm:intro-main}.
+\end{proposition}
+
+\begin{proof}
+For (a), given a proper colouring with four colours, choose two of the four colours
+uniformly; their union is a $2$-factor, and at each vertex the four labels have
+distinct colours, so each pair is chosen with probability $\frac16$. A
+$4$-regular bipartite graph is $4$-edge-colourable by K\H{o}nig's
+theorem~\cite{Kon16}. Let $H$ be a planar atom of even order. Every cut
+$\delta(X)$ with $|X|$ odd has at least four edges because $H$ is
+$4$-edge-connected; that is, $H$ is a planar $4$-graph in the sense of Seymour, and
+a theorem of Guenin states that such graphs are $4$-edge-colourable. Guenin's
+proof is an unpublished manuscript~\cite{Gue05}; the result is discussed
+in~\cite{DKK16,CES15}. Part (a) for planar atoms rests on it. Part (b) is Lemma~\ref{lem:matching-factor}, (c) is
+Lemma~\ref{lem:line-graphs}, (d) is Lemma~\ref{lem:squares}, and (e) follows from
+Lemma~\ref{lem:seven} and (d). The last sentence adds
+Proposition~\ref{prop:c72}.
+\end{proof}
+
+Part (a) needs no condition on how the colours meet the six-edge cuts. Part (b)
+connects Theorem~\ref{thm:intro-main} with the matching conjecture
+of~\cite{Kur26Cubic}: every atom of even order satisfying that conjecture is
+covered. Atoms of odd order have no perfect matching, and
+Section~\ref{subsec:apex} shows that pair-uniform factor laws can fail on
+infinitely many of them.
+
+\subsection{The star-parameter curve}\label{subsec:curve}
+
+For atoms without a pair-uniform factor law one can ask for a weaker star law.
+Theorem~\ref{thm:quotient} was proved for every $\zeta\in[\frac{13}{21},\frac23]$,
+and this gives the following conditional bound.
+
+\begin{theorem}\label{thm:curve}
+Let $\frac{13}{21}\le\zeta\le\frac23$ and fix a four-cut decomposition of
+$H(x)$. Suppose every atom of the decomposition either satisfies the hypothesis
+of Theorem~\ref{thm:intro-main}, or has at least seven vertices and a random even
+set with star law $S(\zeta')$ at every vertex for some
+$\zeta'\in[\zeta,\frac23]$. Then $x$ admits a random tour with ratio
+\[
+ \rho(\zeta)=\frac{8-7\zeta}{5-4\zeta}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $z=\frac{2-\zeta}{5-4\zeta}$ and $\beta=\frac{1-z}4$, so that $1+4\beta=2-z=\rho(\zeta)$
+and $\frac12\le z\le\frac47$. For an atom of the second kind, symmetrize its law by
+an independent fair complement, which preserves the star law, and mix it with $U$
+to lower the parameter to exactly $\zeta$. Proposition~\ref{prop:atom-certificate}
+gives a rooted $(z,\beta)$-certificate at each vertex.
+
+For an atom $H$ of the first kind let $X_1$ be the even set used in the proof of
+Theorem~\ref{thm:intro-main}; it has star law $S(\frac47)$ and satisfies the rooted
+inequality with budget $\frac3{28}$. Let $\mu=14z-7\in[0,1]$ and take $X_1$ with
+probability $\mu$ and $U$ otherwise. The star law is
+$S(\frac47\mu+\frac12(1-\mu))=S(z)$, and by Lemma~\ref{lem:uniform-rooted} the
+mixture satisfies the rooted inequality with budget
+$\frac3{28}\mu+\frac18(1-\mu)=\frac{1-z}4=\beta$. Proposition~\ref{prop:completion}
+gives a certificate. Doubled triangles have budget $\frac{1-z}4$ by
+Lemma~\ref{lem:doubled-triangle}, and Proposition~\ref{prop:assembly} completes the
+proof.
+\end{proof}
+
+Atoms of order five and six are covered by Theorem~\ref{thm:intro-main}, so the
+restriction to seven vertices costs nothing. Sample values are
+$\rho(\frac23)=\frac{10}7$, $\rho(\frac{32}{49})=\frac{56}{39}$,
+$\rho(\frac{16}{25})=\frac{88}{61}$ and $\rho(\frac{13}{21})=\frac{77}{53}$;
+see Figure~\ref{fig:ratio-landscape}.
+Theorem~\ref{thm:curve} turns the question of a ratio below $\frac{77}{53}$ into a
+question about one atom at a time: how large a symmetric star law its cycle space
+supports. The next two results show that this quantity can be strictly below
+$\frac23$, and that the answer is governed by global parity constraints rather
+than by local structure.
+
+\input{figures/fig_ratio_landscape}
+
+\subsection{The largest star law on \texorpdfstring{$C_7^2$}{C7 squared}}\label{subsec:c72-zeta}
+
+For an atom $H$ let $\zeta_{\max}(H)$ be the largest $\zeta$ for which $H$ has a
+random even set with star law $S(\zeta)$ at every vertex. The set of such $\zeta$
+is an interval containing $\frac12$, by mixing with $U$, and $\zeta_{\max}(H)=\frac23$
+exactly when $H$ has a pair-uniform factor law.
+
+\begin{proposition}\label{prop:c72-zeta}
+$\zeta_{\max}(C_7^2)=\frac{32}{49}$.
+\end{proposition}
+
+\begin{proof}
+Use the automaton above with $n=7$, and let $\lambda,\sigma,\chi,\varepsilon$ be the
+numbers of vertices of an even set in the classes same length, same side, crossed,
+and empty or full. If the arc multiset of a closed walk contains the simple cycles
+$[\mathsf S],[\mathsf B],[\mathsf{AC}],[\mathsf{ABC}],[\mathsf{SAC}],[\mathsf{SABC}]$
+with multiplicities $s,b,c_1,c_2,c_3,c_4$, then
+\[
+ \chi=2c_3+2c_4,\qquad \varepsilon=b+c_1+c_3,\qquad
+ s+b+2c_1+3c_2+3c_3+4c_4=7 .
+\]
+Hence $\chi-2\varepsilon=2c_4-2b-2c_1\le2c_4\le2$, because $4c_4\le7$. This holds for
+every even set, both parities included. Under a law with star law $S(\zeta)$ at
+every vertex, $\mathbb{E}\chi=7\cdot\frac\zeta2$ and
+$\mathbb{E}\varepsilon=7(1-\frac32\zeta)$, so
+$\frac72\zeta\le2+14-21\zeta$, that is, $\zeta\le\frac{32}{49}$.
+
+For the lower bound take the closed walks
+$\mathsf{SSSSABC}$, $\mathsf{SABCSAC}$ and $\mathsf{SABCABC}$ with probabilities
+$\frac57,\frac17,\frac17$. Their counts $(\lambda,\sigma,\chi,\varepsilon)$ are
+$(3,2,2,0)$, $(0,2,4,1)$ and $(1,4,2,0)$, with averages
+$(\frac{16}7,\frac{16}7,\frac{16}7,\frac17)$. A uniform rotation and a fair complement
+give each pairing probability $\frac{16}{49}=\frac\zeta2$ and each of the empty and
+full stars probability $\frac1{98}=o(\frac{32}{49})$ at every vertex.
+\end{proof}
+
+The value lies strictly between $\frac{19}{29}$ and $\frac{11}{17}$; in particular
+$C_7^2$ does not admit $S(\frac{19}{29})$. Were $C_7^2$ treated through
+Theorem~\ref{thm:curve} instead of Proposition~\ref{prop:c72}, it would cost the
+ratio $\rho(\frac{32}{49})=\frac{56}{39}$. The separate law of
+Proposition~\ref{prop:c72} is what keeps it at $\frac{10}7$.
+
+\subsection{Atoms that are bipartite after deleting a vertex}\label{subsec:apex}
+
+\begin{definition}\label{def:apex}
+An atom $H$ is \emph{apex-over-bipartite} if it has a vertex $v$ such that $H-v$ is
+bipartite.
+\end{definition}
+
+\begin{theorem}\label{thm:apex}
+Let $H$ be an apex-over-bipartite atom of odd order $n$, with $H-v$ bipartite.
+\begin{enumerate}
+\item[(a)] Both sides of $H-v$ have $\frac{n-1}2$ vertices, and each contains exactly
+two neighbours of $v$.
+\item[(b)] Let $a,b$ be the neighbours of $v$ on one side and $c,d$ those on the
+other, and let $\pi^*=\{va,vb\,|\,vc,vd\}$. Every even set $A$ of $H$ satisfies
+\[
+ \mathbf{1}[A\text{ is in class }\pi^*\text{ at }v]\le
+ \bigl|\{w\ne v:\ A\text{ is empty or full at }w\}\bigr| .
+\]
+In particular no $2$-factor of $H$ is in class $\pi^*$ at $v$, and $H$ has no
+pair-uniform factor law.
+\item[(c)] $\zeta_{\max}(H)\le\dfrac{2n-2}{3n-2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $S,T$ be the sides and $p_S,p_T$ the numbers of neighbours of $v$ in them.
+Counting the edges between $S$ and $T$ gives $4|S|-p_S=4|T|-p_T$ with
+$p_S+p_T=4$, so $p_S-p_T\in\{-4,0,4\}$. If all four neighbours were on one side,
+$H$ would be bipartite with sides of equal size, of even order. Hence
+$p_S=p_T=2$ and $|S|=|T|$.
+
+(b) Put $R=S\cup\{v\}$, where $S$ contains $a,b$. The only edges inside $R$ are
+$va$ and $vb$, and there are none inside $T$. For an even set $A$ write
+$\deg_A(w)=2+\delta_w$ with $\delta_w\in\{-2,0,2\}$. Summing degrees over $R$ and
+subtracting the sum over $T$ cancels every edge between $R$ and $T$, so
+\[
+ 2\bigl(\mathbf{1}[va\in A]+\mathbf{1}[vb\in A]\bigr)
+ =2\bigl(|R|-|T|\bigr)+\sum_{w\in R}\delta_w-\sum_{w\in T}\delta_w
+ =2+\sum_{w\in R}\delta_w-\sum_{w\in T}\delta_w .
+\]
+If $A$ is in class $\pi^*$ at $v$, then $\delta_v=0$ and the left side is $0$ or
+$4$, so $\sum_{w\ne v}|\delta_w|\ge2$. Since $|\delta_w|=2$ exactly when $A$ is
+empty or full at $w$, the inequality follows. A $2$-factor has all $\delta_w=0$.
+
+(c) Under a law with star law $S(\zeta)$ the left side has mean $\frac\zeta2$ and
+each indicator on the right has mean $1-\frac32\zeta$. So
+$\frac\zeta2\le(n-1)(1-\frac32\zeta)$, which rearranges to the bound.
+\end{proof}
+
+The bound is $\frac{16}{25}$ for $n=9$ and $\frac{20}{31}$ for $n=11$, and it tends to
+$\frac23$ from below. Exact linear programs over the even sets of the smallest
+members of the family indicate that it is attained for $n=9$ and $n=11$; we do not
+use this. Figure~\ref{fig:apex-bipartite-A9} shows the case $n=9$. The family is
+infinite.
+
+\input{figures/fig_apex_bipartite_A9}
+
+\begin{proposition}\label{prop:apex-examples}
+Let $B$ be a bipartite atom and let $ac$ and $bd$ be two edges of $B$ without a
+common end. Delete them and add a new vertex $v$ adjacent to $a,b,c,d$. The result
+is an apex-over-bipartite atom of order $|V(B)|+1$. The graphs $K_{4,4}$ and
+$C_4\square C_h$ with $h\ge4$ even are bipartite atoms. Consequently there are
+apex-over-bipartite atoms of odd order $9$ and of every order $4h+1$ with $h\ge4$
+even. Up to isomorphism, the one of order nine is the only apex-over-bipartite
+atom of odd order less than eleven.
+\end{proposition}
+
+\begin{proof}
+The new graph $H$ is simple and $4$-regular, and $H-v$ is $B$ minus two edges,
+hence bipartite. Let $\delta_H(X)$ be a proper cut and $X'=X\setminus\{v\}$,
+$Y'=V(B)\setminus X'$. Every edge of $B$ other than $ac,bd$ that crosses $(X',Y')$
+crosses in $H$, and if $ac$ crosses $(X',Y')$, exactly one of $va,vc$ crosses in
+$H$; the same holds for $bd$. Hence $d_H(X)\ge d_B(X')$, which is at least six when
+$|X'|,|Y'|\ge2$. Otherwise one shore of the cut is $\{v,u\}$ for a vertex $u$, and
+$d_H(\{v,u\})\ge8-2=6$.
+
+In $K_{4,4}$ a set of $s\le4$ vertices spans at most $\lfloor s^2/4\rfloor$ edges, so
+a proper cut has at least $4s-2\lfloor s^2/4\rfloor\ge6$ edges. In $C_4\square C_h$,
+call the copies of $C_4$ rows and the four copies of $C_h$ columns; each label
+lies in exactly one row or column, every row meets every column, and a cycle that
+meets both shores of a cut contributes at least two edges to it. If no column meets
+both shores, every row does, and the cut has at least $2h\ge8$ edges; if no row
+does, all four columns do, giving eight. Otherwise at least one row and one column
+meet both shores, and the cut has at least six edges unless exactly one row
+$\varrho$ and one column $\gamma$ do. In that case all other rows and columns lie on
+one side, because each of the other rows meets each of the other columns, so the
+other side is the single vertex $\varrho\cap\gamma$. So proper cuts have at least six
+edges.
+
+Finally, let $H$ have odd order $n$. By (a) of Theorem~\ref{thm:apex} each side of
+$H-v$ has $k=\frac{n-1}2$ vertices. Every vertex of $H-v$ has at least three
+neighbours on the other side, so $k\ge3$, and then a vertex that is not a neighbour
+of $v$ has four, so $k\ge4$. For $k=4$, the four vertices of $H-v$ that
+are not neighbours of $v$ are adjacent to the whole other side, and the four
+neighbours of $v$ each miss exactly one vertex of the other side, which is
+therefore one of the two neighbours of $v$ there. So $H-v$ is $K_{4,4}$ minus a
+perfect matching between the two pairs of neighbours of $v$, and $H$ is the graph
+obtained from $K_{4,4}$ above.
+\end{proof}
+
+Although apex-over-bipartite atoms of odd order have no pair-uniform factor
+law, they do not obstruct the ratio $\frac{10}7$ itself.
+The obstruction in Theorem~\ref{thm:apex}(b) is a parity identity over all
+vertices of $H$. Spreading the defect that it forces uniformly over all stars,
+as Theorem~\ref{thm:curve} requires, costs the ratio
+$\rho(\frac{2n-2}{3n-2})>\frac{10}7$. Section~\ref{sec:atom-tests} instead uses a
+law that is exceptional only at the vertex $v$, and recovers $\frac{10}7$ for all
+these atoms (Theorem~\ref{thm:atom-tests}).

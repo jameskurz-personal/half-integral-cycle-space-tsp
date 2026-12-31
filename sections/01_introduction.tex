@@ -1,0 +1,364 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Half-integral points}\label{subsec:intro-half}
+
+The subtour relaxation of the traveling salesman problem on $n\ge3$ vertices
+is the polytope $\mathrm{SEP}(n)$ of vectors $x\ge0$ on the edges of the complete
+graph with $x(\delta(v))=2$ at every vertex and $x(\delta(S))\ge2$ for every
+nonempty proper subset $S$. For a metric cost $c$, the ratio between the cost of a
+shortest Hamiltonian cycle and the minimum of $c\cdot x$ over $\mathrm{SEP}(n)$ is
+conjectured never to exceed $\frac43$. Wolsey~\cite{Wol80} proved $\frac32$ (see also~\cite{SW90}), and
+Karlin, Klein and Oveis Gharan~\cite{KKO22} proved $\frac32-\varepsilon$ for a
+small $\varepsilon>0$, after their approximation algorithm with a factor below $\frac32$ for metric costs~\cite{KKO24}. Following Goemans~\cite{Goe95} and Carr and
+Vempala~\cite{CV04}, for a fixed point $x$ every metric $c$ has a tour of cost at
+most $\rho\,c\cdot x$ if and only if there is a random tour $W$ in the support of
+$x$ with $\mathbb{E}W_e\le\rho\,x_e$ for every edge $e$; this is the form in which
+we state our results.
+
+A point is \emph{half-integral} if all its coordinates lie in
+$\{0,\frac12,1\}$. Schalekamp, Williamson and van Zuylen~\cite{SWvZ14} conjectured
+that the largest integrality gap is attained at half-integral points, and these
+points have become the main testing ground for the four-thirds conjecture. Karlin,
+Klein and Oveis Gharan~\cite{KKO20} gave a $1.49993$-approximation for them, the
+first improvement over $\frac32$. Gupta, Lee, Li, Mucha, Newman and
+Sarkar~\cite{GLLMNS24} improved the constant to below $1.4985$ by a matroid-based
+rounding, and Klein and Taziki~\cite{KT25} proved $1.49776$ by dual charging.
+Sharper bounds are known on structured subclasses: $\frac43$ for half-triangle
+points by Boyd and Carr~\cite{BC11}, $\frac{10}7$ for square points by Boyd and
+Seb\H{o}~\cite{BS21}, $\frac43$ for cycle-cut instances by Jin, Klein and
+Williamson~\cite{JKW25}, who also showed that the maximum entropy algorithm achieves
+$\frac{10}7$ there~\cite{JKW26}, and $\frac43$ for points with short trail decompositions by
+Bhattacharjee~\cite{Bha26}. Haddadan and Newman~\cite{HN23} glued
+distributions of tours across tight cuts. For points whose only tight cuts are the
+degree cuts, Wu and Peng~\cite{WP26} proved $\frac{5841}{4000}$, and $\frac{13}9$
+when the support is bipartite, and the companion paper~\cite[Theorem~1.2]{Kur26Cubic} proved
+$\frac{11}8-\frac5{8n}$ for $n\ge5$ with a uniformly random even subgraph. In a separate
+preprint~\cite{Kur26Half} the author gives a rounding of every half-integral point
+with factor below $1.45725$.
+
+\subsection{The method}\label{subsec:intro-method}
+
+Let $x$ be half-integral and let $H=H(x)$ be the multigraph with $2x_e$ parallel
+copies, called \emph{labels}, of each edge $e$. It is $4$-regular and
+$4$-edge-connected, and a random tour of $H$ with expected multiplicity at most
+$\rho/2$ on every label gives the ratio $\rho$ at $x$.
+
+Most rounding schemes for $\mathrm{SEP}(n)$ follow Christofides and
+Serdyukov~\cite{Chr76,Ser78}: they sample a connected structure and then correct its parity. We reverse the
+order. We first sample an \emph{even} set $A$ of labels, so that the parity is
+already right, and then connect the components of $A$ by a doubled spanning tree
+$D$ chosen after $A$. The tour is $\mathbf{1}_A+2\cdot\mathbf{1}_D$. Its cost is
+governed by one number per partition of the vertex set: the expected number of
+components of $A$ after contracting the parts, compared with the number of labels
+between parts (Proposition~\ref{prop:completion}).
+
+The local behaviour of $A$ at a vertex is captured by its \emph{star law}, the
+distribution of the set of selected labels among the four labels at the vertex.
+We use the symmetric laws $S(z)$, $\frac12\le z\le\frac23$, which give each of the
+six pairs probability $z/4$ and the empty and the full star probability
+$\frac12-\frac34z$ each. A uniformly random even set has $S(\frac12)$ everywhere. On a
+chain of parallel pairs, a \emph{doubled cycle}, it is expensive: a pair left empty
+must be bought twice, and with $S(z)$ this happens with probability
+$\frac{1-z}2$, so the ratio on such a chain is $2-z$, which is $\frac32$ for the
+uniform law. Larger $z$ means more vertices of degree two. At $z=\frac23$ there are
+no vertices of degree zero or four, and the even set is a random $2$-factor that
+uses every pair at every vertex with probability $\frac16$. We call such a random
+$2$-factor a \emph{pair-uniform factor law}. A $2$-factor, however, may have many
+cycles, all of which must be joined.
+
+Two observations organize the paper. First, the multigraph $H$ splits along its
+four-edge cuts into doubled triangles and \emph{atoms}, simple $4$-regular graphs in
+which every cut with at least two vertices on each side has at least six edges
+(Section~\ref{sec:prelim}). Random even sets of the pieces with a \emph{common} star
+law can be glued along these cuts by conditioning on the shared star, to any depth.
+Second, a doubled triangle supports $S(z)$ only for $z\le\frac47$
+(Theorem~\ref{thm:intro-floor}), and the mixture of the uniform law and a
+pair-uniform factor law in proportion $4:3$ has exactly the star law $S(\frac47)$.
+The main work is a discharging argument showing that this mixture can be completed
+at cost $\frac3{28}$ per label inside every atom, which gives the ratio
+$1+4\cdot\frac3{28}=\frac{10}7$.
+
+\subsection{Main results}\label{subsec:intro-results}
+
+Splitting $H$ repeatedly along four-edge cuts with at least two vertices on each
+side ends with pieces that are doubled triangles or atoms. We call the latter the
+\emph{atoms of the decomposition}; the decomposition need not be unique, and our
+hypotheses refer to some fixed decomposition.
+
+\begin{theorem}\label{thm:intro-main}
+Let $x\in\mathrm{SEP}(n)$ be half-integral. Suppose that $H(x)$ has a four-cut
+decomposition each of whose atoms has a pair-uniform factor law or is isomorphic to
+the square $C_7^2$ of the $7$-cycle. Then there is a random tour $W$ of the complete
+graph, supported on the support of $x$, with
+\[
+ \mathbb{E}W_e\le\tfrac{10}7\,x_e\qquad\text{for every edge }e .
+\]
+In particular some Hamiltonian cycle costs at most $\frac{10}7\,c\cdot x$ for every
+metric $c$. The hypothesis holds for every atom that
+\begin{enumerate}
+\item[(a)] is $4$-edge-colourable, in particular every bipartite atom and every
+planar atom of even order;
+\item[(b)] has a perfect matching whose complement has no bridge;
+\item[(c)] is the line graph of a simple $3$-edge-connected cubic graph;
+\item[(d)] is the square $C_n^2$ of a cycle, $n\ge5$;
+\item[(e)] has at most seven vertices.
+\end{enumerate}
+\end{theorem}
+
+There is no restriction on the number of pieces, the depth of the decomposition,
+the joins between atoms, or the six-edge cuts inside an atom, and different atoms
+may use different laws. The point $x$ need not be a vertex of $\mathrm{SEP}(n)$ or
+an optimal solution. Part (a) for planar atoms uses Guenin's edge-colouring
+theorem, whose proof is an unpublished manuscript~\cite{Gue05}. Part (b) connects
+the theorem with the matching conjecture of~\cite{Kur26Cubic}, which asserts that every atom of even order has a perfect
+matching whose complement is $3$-edge-connected. The square $C_7^2$ has no
+pair-uniform factor law, but a law of its own
+(Proposition~\ref{prop:c72}). The number $\frac{10}7$ is also the ratio of the maximum
+entropy algorithm on cycle-cut instances~\cite{JKW26}, where $\frac43$ was already
+known~\cite{JKW25}; here the decomposition may contain atoms of all the types above.
+
+The hypothesis is not universal. An atom is \emph{apex-over-bipartite} if deleting
+some vertex leaves a bipartite graph. Such atoms of odd order exist in every order
+$4h+1$ with $h\ge4$ even, the smallest has nine vertices, and none of them has a
+pair-uniform factor law: a parity identity
+(Theorem~\ref{thm:apex}) shows that every symmetric star law $S(\zeta)$ on such an
+atom of order $n$ has $\zeta\le\frac{2n-2}{3n-2}$. For $C_7^2$ the largest
+symmetric star law is $S(\frac{32}{49})$ (Proposition~\ref{prop:c72-zeta}). For
+atoms that support only a weaker law, Theorem~\ref{thm:curve} gives the ratio
+$\frac{8-7\zeta}{5-4\zeta}$ whenever every remaining atom supports $S(\zeta)$ with
+$\frac{13}{21}\le\zeta\le\frac23$.
+
+On bipartite atoms the symmetric law can be abandoned in favour of laws adapted to
+the joins, and this goes below $\frac{10}7$.
+
+\begin{theorem}\label{thm:intro-bipartite}
+Let $x\in\mathrm{SEP}(n)$ be half-integral, and suppose that $H(x)$ has a four-cut
+decomposition all of whose atoms are bipartite. Then $x$ admits a random tour with
+$\mathbb{E}W_e\le\frac75\,x_e$ for every edge $e$. If, in addition, every atom has
+girth at least six and no doubled triangle of the reduced decomposition is joined
+to three atoms, the bound improves to $\frac{43}{31}$.
+\end{theorem}
+
+The joins between atoms are again unrestricted. The value $\frac75$ also occurs for
+unweighted graph metrics, by Seb\H{o} and Vygen~\cite{SV14}; here the metric is
+arbitrary and the assumption is on $x$.
+
+Our constructions are \emph{rooted}: every piece is completed so that it stays
+connected after its root is removed, which is what allows gluing to any depth. The
+ratio $\frac{10}7$ is the limit of rooted constructions with one symmetric star law,
+as the following statement about a single doubled triangle shows.
+
+\begin{theorem}\label{thm:intro-floor}
+Let $A$ be a random even set of a doubled triangle with star law $S(z)$ at each of
+its three vertices. Then $z\le\frac47$. Moreover, if $r$ is one of the vertices,
+$L$ is the pair of labels joining the other two vertices, and $D$ is a random set
+of labels, then
+\[
+ \mathbb{E}\bigl(|A\cap L|+2|D\cap L|\bigr)\ge2-z\ge\tfrac{10}7 .
+\]
+Here $D$ may be any random set, coupled with $A$ in any way, such that the labels
+of $A\cup D$ that are not at $r$ join the other two vertices.
+\end{theorem}
+
+Theorem~\ref{thm:intro-main} attains this floor, and
+Theorem~\ref{thm:intro-bipartite} passes it by using laws that are not symmetric at
+the joins. The floor concerns this way of gluing, not the integrality gap.
+
+Finally we determine how far the uniform law itself goes. A \emph{bundle} is a pair
+of labels, two bundles are equivalent if their symmetric difference is a cut, and a
+partition is \emph{reduced} if no bundle from a class of at least three equivalent
+bundles has both labels between the same two parts (Section~\ref{sec:prelim}).
+Merging the parts across such bundles is the step that requires a change of law;
+on reduced partitions the uniform law is the natural benchmark.
+
+\begin{theorem}\label{thm:intro-uniform}
+Let $H$ be a loopless $4$-regular $4$-edge-connected multigraph and let $U$ be a
+uniformly random even set of $H$.
+\begin{enumerate}
+\item[(a)] For every reduced connected partition $P$ with at least three parts,
+\[
+ \mathbb{E}\bigl(\kappa(P,U)-1\bigr)\le\tfrac{13}{128}\,|\delta P|-\tfrac{13}{32},
+\]
+where $\kappa(P,U)$ is the number of components of $U$ after contracting the parts.
+\item[(b)] The slope $\frac{13}{128}$ is best possible. Join two copies of $K_5$
+through a chain of $L\ge2$ doubled squares with transverse joins. On the resulting
+simple graph the singleton partition is reduced and has ratio
+\[
+ \frac{52L+143}{512(L+4)}>\frac{26L+70}{64(4L+16)} .
+\]
+Both sides tend to $\frac{13}{128}$. The right side exceeds $\frac1{10}$ for
+$L\ge82$, and the exact ratio does so if and only if $L\ge78$.
+\item[(c)] For single-atom flat instances the bound improves to
+$\frac3{32}|\delta P|-\frac5{16}$, and for flat simple necklaces to
+$\frac{37}{384}|\delta P|-\frac9{32}$, in the sense of
+Section~\ref{sec:uniform-excess}.
+\end{enumerate}
+\end{theorem}
+
+The three slopes satisfy $\frac3{32}<\frac{37}{384}<\frac1{10}<\frac{13}{128}<\frac3{28}$.
+The completion budgets for the ratios $\frac75$ and $\frac{10}7$ are $\frac1{10}$ and
+$\frac3{28}$ per label. So on reduced partitions the uniform law alone fits the
+$\frac{10}7$ budget, while part (b) shows that no argument based on the uniform law
+on reduced partitions can reach $\frac75$ in general, although it can on the flat
+classes of part (c). The graphs in (b) exceed $\frac1{10}$ only from $164$
+vertices on, far beyond the reach of exhaustive searches over small graphs.
+
+\subsection{Exceptional vertices, planar supports and all half-integral points}\label{subsec:intro-exceptional}
+
+A pair-uniform factor law may fail to exist because of a parity condition that
+can be charged to a single vertex. Section~\ref{sec:atom-tests} allows a law that
+is exceptional at one vertex of each atom and corrects the uniform law at the
+same vertex. This covers many more atoms.
+
+\begin{theorem}\label{thm:intro-tests}
+The conclusion of Theorem~\ref{thm:intro-main} holds whenever every atom of the
+decomposition satisfies the hypothesis of that theorem, or is planar, or is
+apex-over-bipartite, or has even order at most $18$ or odd order at most $11$, or
+has odd order and a vertex $w$ such that $H-w$ has a perfect matching $M$ for
+which $H-M$ has no bridge. Different atoms may satisfy different conditions.
+\end{theorem}
+
+In particular the ratio $\frac{10}7$ holds at every half-integral point on at most
+twelve vertices, since no atom of the decomposition has more vertices than
+$H(x)$. The proof for small orders is by hand (Appendix~\ref{sec:small-orders}).
+
+\begin{theorem}\label{thm:intro-planar}
+Every half-integral point $x\in\mathrm{SEP}(n)$ with planar support admits a
+random tour $W$ with $\mathbb{E}W_e\le\frac{10}7x_e$ for every edge $e$.
+\end{theorem}
+
+This uses the theorem of Guenin~\cite{Gue05} that planar $4$-regular multigraphs
+whose odd cuts have at least four edges are $4$-edge-colourable. It is a statement
+about the relaxation, and is not implied by the approximation scheme for shortest
+path metrics of planar graphs~\cite{Kle08}, which compares with an optimal tour;
+see Section~\ref{subsec:planar}.
+
+The next result connects the ratio $\frac{10}7$ at \emph{all} half-integral points
+with a question about perfect matchings.
+
+\begin{theorem}\label{thm:intro-matching}
+Suppose that every atom of even order has a perfect matching whose complement has
+no bridge. Then every half-integral point $x\in\mathrm{SEP}(n)$ admits a random
+tour $W$ with $\mathbb{E}W_e\le\frac{10}7x_e$ for every edge $e$. In particular
+this follows from the matching conjecture~\cite[Conjecture~1.5]{Kur26Cubic}, in
+which the complement is required to be $3$-edge-connected.
+\end{theorem}
+
+The point $x$ need not minimize any metric cost. For half-integral points that do
+minimize a metric cost and have only degree cuts tight, the matching conjecture
+gives $\frac43$~\cite[Proposition~1.6]{Kur26Cubic}. The hypothesis of
+Theorem~\ref{thm:intro-matching} is open; by Theorem~\ref{thm:small-orders} it
+holds for all atoms of even order at most $18$. Two further results need no
+hypothesis on the atoms. \emph{Flat instances with cubic skeleton} are defined in
+Section~\ref{sec:uniform-excess}: there the necklaces are simple paths of doubled
+edges that join arbitrary connected hubs in the pattern of a cubic graph.
+
+\begin{theorem}\label{thm:intro-flat}
+Every half-integral point whose quartic multigraph is a flat instance with cubic
+skeleton admits a random tour $W$ with $\mathbb{E}W_e\le\frac{10}7x_e$ for every
+edge $e$. The number and the lengths of the necklaces are arbitrary.
+\end{theorem}
+
+\begin{theorem}\label{thm:intro-global}
+Every half-integral point $x\in\mathrm{SEP}(n)$ admits a random tour $W$ with
+$\mathbb{E}W_e\le\frac{1041}{719}\,x_e$ for every edge $e$, where
+$\frac{1041}{719}<1.4479$.
+\end{theorem}
+
+Theorem~\ref{thm:intro-global} improves the bounds $1.49776$ of~\cite{KT25} and
+$1.45725$ of~\cite{Kur26Half}. Its proof replaces the pair-uniform factor law by a
+weaker law that exists on every atom, and bounds the number of its components by a
+rank argument (Appendix~\ref{sec:weighted-rank}).
+
+\subsection{Organization}\label{subsec:intro-organization}
+
+Section~\ref{sec:prelim} sets up the four-cut decomposition, random even sets and
+their star laws, the completion by a doubled spanning tree, and the bound
+$C(H)\le\frac n{16}+\frac{11}{16}$ on the expected number of nonempty components of a
+uniform even set of an atom of order $n$, together with its extension to quotients
+of atoms. Section~\ref{sec:ten-sevenths} proves Theorem~\ref{thm:intro-main}, the
+star-parameter curve, and the results on $C_7^2$ and apex-over-bipartite atoms.
+Section~\ref{sec:bipartite} proves Theorem~\ref{thm:intro-bipartite}
+(Theorems~\ref{thm:bipartite} and~\ref{thm:long-circuits}), extends it to atoms with
+few joins (Proposition~\ref{prop:sparse-joins}), and proves
+Theorem~\ref{thm:intro-floor} (Theorem~\ref{thm:symmetric-floor}).
+Section~\ref{sec:uniform-excess} proves Theorem~\ref{thm:intro-uniform}
+(Theorems~\ref{thm:reduced-uniform} and~\ref{thm:flat-uniform}) and
+Theorem~\ref{thm:intro-flat} (Theorem~\ref{thm:flat-cubic}).
+Section~\ref{sec:atom-tests} proves Theorems~\ref{thm:intro-tests},
+\ref{thm:intro-planar}, \ref{thm:intro-matching} and~\ref{thm:intro-global}
+(Theorems~\ref{thm:atom-tests}, \ref{thm:planar}, \ref{thm:matching-conditional}
+and~\ref{thm:unrestricted}) and lists open questions.
+Appendix~\ref{sec:technical-appendix} collects certificates and auxiliary
+estimates, Appendix~\ref{sec:weighted-rank} contains the atom estimate for
+Theorem~\ref{thm:intro-global}, and Appendix~\ref{sec:small-orders} treats atoms of
+small order.
+
+\subsection{Use of AI systems and verification}\label{subsec:intro-ai}
+
+James Kurz chose the problem and its subgoals, directed and coordinated the work,
+and decided which results to present. Under the author's direction, AI systems
+developed most of the mathematical arguments and drafted the text. AI systems are not
+authors, and the author takes full responsibility for the content.
+
+An OpenAI model produced the discharging argument behind
+Theorems~\ref{thm:intro-main} and~\ref{thm:quotient}, the tree expansion of
+Lemma~\ref{lem:tree-expansion}, the uniform baseline of
+Proposition~\ref{prop:baseline}, Theorems~\ref{thm:intro-bipartite}
+and~\ref{thm:intro-floor}, and Theorem~\ref{thm:intro-uniform}(a),(b) with its
+extremal family and the bound $\frac{37}{384}$ in part (c). It also produced the
+exceptional-star correction, the reduction to bridgeless complements in
+Theorem~\ref{thm:intro-matching}, the results on small orders, and
+Theorems~\ref{thm:intro-flat} and~\ref{thm:intro-global}. An Anthropic (Claude)
+model found the law on $C_7^2$ in Proposition~\ref{prop:c72}, the value
+$\zeta_{\max}(C_7^2)=\frac{32}{49}$, the law on the second atom of order seven, the
+bound $\frac3{32}$ in Theorem~\ref{thm:intro-uniform}(c), the connection with
+the matching conjecture of~\cite{Kur26Cubic}, and Proposition~\ref{prop:sparse-joins}.
+Theorem~\ref{thm:intro-planar} was proved independently by OpenAI and
+Anthropic/Claude models. The parity bound of Theorem~\ref{thm:apex} was found
+independently by OpenAI and Google/Gemini models. The range
+$\frac{13}{21}\le\zeta\le\frac23$ in Theorem~\ref{thm:curve} was determined
+independently by Anthropic/Claude and Google/Gemini models. An Anthropic/Claude
+model drafted Sections~1 to~3 from these sources and, in doing so, wrote the short
+arguments for line graphs and squares of cycles (Lemmas~\ref{lem:line-graphs}
+and~\ref{lem:squares}) and for the examples in
+Proposition~\ref{prop:apex-examples}.
+
+Theorem~\ref{thm:intro-main} was checked line by line by models from both of the
+families that did not produce it. Both also checked Theorem~\ref{thm:quotient} at
+$\zeta=\frac23$ and $\zeta=\frac{19}{29}$ and the constraints behind
+Theorem~\ref{thm:curve} over $[\frac{13}{21},\frac23]$; the uniform write-up for
+general $\zeta$ given here was checked by a further Anthropic/Claude model.
+Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-floor} were checked by a model
+from one family other than the one that produced them. The short
+arguments written during drafting have so far been checked only within one family.
+
+Theorems~\ref{thm:intro-planar} and~\ref{thm:intro-global} were checked by models
+from all three families. The remaining parts of Theorem~\ref{thm:intro-tests},
+Theorems~\ref{thm:intro-matching}, \ref{thm:small-orders} and~\ref{thm:intro-flat},
+and Proposition~\ref{prop:sparse-joins} were checked by a model from at least one
+family other than the one that produced them. Many of these initial checks were made
+on longer working manuscripts, from which the text here was condensed.
+Theorem~\ref{thm:intro-uniform} (including the upper bound $\frac{13}{128}$ and its
+supporting Appendix~\ref{sec:technical-appendix} lemmas), together with
+Theorem~\ref{thm:intro-flat} and Appendix~\ref{sec:weighted-rank}, was read line by
+line by an Anthropic/Claude model during assembly and independently refereed in the
+condensed text by a Google/Gemini model; an exact computation also confirmed the
+values for the graphs in part~(b). An Anthropic/Claude model condensed the proofs in
+Section~\ref{sec:atom-tests} and Appendix~\ref{sec:small-orders}, and the condensed
+proofs in Section~\ref{sec:atom-tests}, Appendix~\ref{sec:small-orders}, and
+Section~\ref{subsec:square-chain} received an additional independent cold review by
+an OpenAI model.
+
+No human referee has read the manuscript. An accompanying Lean~4 library in the
+directory \texttt{lean/} verifies selected components: the parity identity and the
+bound of Theorem~\ref{thm:apex}, the numerical identities behind the ratios stated
+above, the star laws of Lemma~\ref{lem:one-star}, the cut conditions used for planar
+atoms, the values in \eqref{eq:square-chain-exact}, and parts of the arguments for
+Theorems~\ref{thm:intro-bipartite} and~\ref{thm:intro-flat}. None of the theorems on
+tours has been formalized in full. No proof
+uses a computation. The computed values for the graphs in
+Theorem~\ref{thm:intro-uniform}(b), the sharpness observation after
+Theorem~\ref{thm:apex}, and the search over small atoms mentioned in
+Section~\ref{subsec:matching-reduction} are labelled as computational and are not
+used.

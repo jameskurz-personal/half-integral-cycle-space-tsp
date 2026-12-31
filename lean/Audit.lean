@@ -1,0 +1,136 @@
+module
+import HalfIntegralTSP
+
+/-!
+# Axiom and Target Audit for `HalfIntegralTSP`
+
+Run `lake build && lake env lean Audit.lean` to verify that all 113 selected
+audited theorems across all 6 modules compile cleanly with zero warnings and
+depend strictly on standard Lean 4 axioms (`propext`, `Classical.choice`,
+`Quot.sound`), with zero `sorryAx` and zero custom axioms.
+-/
+
+-- Module 1: RationalLedgerAndCurves (21 theorems)
+#print axioms HalfIntegralTSP.RationalLedger.star_law_identities
+#print axioms HalfIntegralTSP.RationalLedger.ten_sevenths_coupling
+#print axioms HalfIntegralTSP.RationalLedger.symmetric_floor_doubled_triangle
+#print axioms HalfIntegralTSP.RationalLedger.rhoCurve_coupling_identities
+#print axioms HalfIntegralTSP.RationalLedger.rhoCurve_exact_values
+#print axioms HalfIntegralTSP.RationalLedger.rhoCurve_strictAnti
+#print axioms HalfIntegralTSP.RationalLedger.rhoCurve_validity_window
+#print axioms HalfIntegralTSP.RationalLedger.ratio_hierarchy
+#print axioms HalfIntegralTSP.RationalLedger.bipartite_seven_fifths_ledger
+#print axioms HalfIntegralTSP.RationalLedger.girth_five_forty_three_thirty_firsts_ledger
+#print axioms HalfIntegralTSP.RationalLedger.girth_three_ten_sevenths_ledger
+#print axioms HalfIntegralTSP.RationalLedger.flat_cubic_skeleton_cancellation
+#print axioms HalfIntegralTSP.RationalLedger.chainLB_algebraic_forms
+#print axioms HalfIntegralTSP.RationalLedger.chainLB_thresholds
+#print axioms HalfIntegralTSP.RationalLedger.chainExact_algebraic_forms
+#print axioms HalfIntegralTSP.RationalLedger.chainExact_thresholds
+#print axioms HalfIntegralTSP.RationalLedger.chain_converges_to_thirteen_over_128
+#print axioms HalfIntegralTSP.RationalLedger.global_1041_719_mixture
+#print axioms HalfIntegralTSP.RationalLedger.global_1041_719_budget_combination
+#print axioms HalfIntegralTSP.RationalLedger.global_rank_squares_constants
+#print axioms HalfIntegralTSP.RationalLedger.circuit_debit_slack_all
+
+-- Module 2: ApexBipartiteObstruction (13 theorems)
+#print axioms HalfIntegralTSP.ApexBipartite.sum_degree_subset
+#print axioms HalfIntegralTSP.ApexBipartite.exact_parity_identity_int
+#print axioms HalfIntegralTSP.ApexBipartite.exact_parity_identity_rat
+#print axioms HalfIntegralTSP.ApexBipartite.OddNearBipartite.card_Y_eq_card_X_add_one
+#print axioms HalfIntegralTSP.ApexBipartite.OddNearBipartite.pointwise_lock
+#print axioms HalfIntegralTSP.ApexBipartite.OddNearBipartite.no_two_factor_uses_locked_pairing
+#print axioms HalfIntegralTSP.ApexBipartite.OddNearBipartite.zeta_ceiling
+#print axioms HalfIntegralTSP.ApexBipartite.A9_four_regular
+#print axioms HalfIntegralTSP.ApexBipartite.A9_edge_count
+#print axioms HalfIntegralTSP.ApexBipartite.A9_no_K4
+#print axioms HalfIntegralTSP.ApexBipartite.A9_is_quartic_atom
+#print axioms HalfIntegralTSP.ApexBipartite.A9_no_locked_two_factor
+#print axioms HalfIntegralTSP.ApexBipartite.A9_zeta_le_sixteen_over_twentyfive
+
+-- Module 3: PlanarSplitAndOneStar (19 theorems)
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.UCond_is_conditional_uniform
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.one_star_U_prime_masses
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.one_star_X_exact_S_four_sevenths
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.one_star_ordinary_vertex_S_four_sevenths
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.one_star_component_excess_monotonicity
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.two_coloring_exceptional_masses
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_card_eq_add_one
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_four_regular
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_cut_same_side
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_cut_separated_formula
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_cut_separated_nontrivial_ge_six
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_cut_nontrivial_ge_six_of_ne_pair
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_four_edge_connected
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.color_parity_equation
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.port_color_even_of_odd_order
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.two_available_colors_of_diff_ports
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.monochromatic_cut_separates_diff_ports
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.facial_triangle_no_separating_monochromatic_cut
+#print axioms HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.facial_triangle_exists_good_available_color
+
+-- Module 4: DoubledSquareChain (25 theorems)
+#print axioms HalfIntegralTSP.DoubledSquareChain.card_evenSet2C4
+#print axioms HalfIntegralTSP.DoubledSquareChain.sum_nonEmptyComps2C4
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquare_exact_64C
+#print axioms HalfIntegralTSP.DoubledSquareChain.sNat_2C4_eq
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledCycleC_four
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledCycleSplitNat_four
+#print axioms HalfIntegralTSP.DoubledSquareChain.k5_exact_64C
+#print axioms HalfIntegralTSP.DoubledSquareChain.s_K5_eq
+#print axioms HalfIntegralTSP.DoubledSquareChain.toVec_attachDoubledSquare_trans
+#print axioms HalfIntegralTSP.DoubledSquareChain.toVec_chainPrefix_eq_matrix_pow
+#print axioms HalfIntegralTSP.DoubledSquareChain.chainPrefix_exact
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_C_exact
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_DU_exact
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_ratio_exact
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_lowerBound_eq
+#print axioms HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_lowerBound_lt_exact
+#print axioms HalfIntegralTSP.DoubledSquareChain.lowerBound_gt_three_thirtyseconds
+#print axioms HalfIntegralTSP.DoubledSquareChain.lowerBound_le_three_thirtyseconds
+#print axioms HalfIntegralTSP.DoubledSquareChain.lowerBound_gt_one_tenth
+#print axioms HalfIntegralTSP.DoubledSquareChain.lowerBound_le_one_tenth
+#print axioms HalfIntegralTSP.DoubledSquareChain.exactRatio_gt_one_tenth
+#print axioms HalfIntegralTSP.DoubledSquareChain.exactRatio_le_one_tenth
+#print axioms HalfIntegralTSP.DoubledSquareChain.refutes_unrestricted_one_tenth
+#print axioms HalfIntegralTSP.DoubledSquareChain.lowerBound_tendsto_13_128
+#print axioms HalfIntegralTSP.DoubledSquareChain.exactRatio_tendsto_13_128
+
+-- Module 5: BipartiteTwoOffers (20 theorems)
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.bipartite_path_two_offers
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.eulerAltColor_succ_mod_ne
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.euler_circuit_alternation_avoids
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.sparse_join_two_offers
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.two_offers_subtree_induction
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.two_offers_tree_gluing
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.girthRow_identities
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.heavy_complement_charge_le_three_halves
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.iso_pow_le_one_sixtyfourth
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.atom_discharging_g3_p_ge_3
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.atom_discharging_g4_p_ge_4
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.atom_discharging_g5_p_ge_4
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.atom_discharging_p_eq_3
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.three_bit_even_coupling
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.three_bit_odd_coupling
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.cycle_filling_feasible_g4
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.cycle_filling_feasible_g5
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.bipartite_seven_fifths_tour_ratio
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.girth_five_43_31_tour_ratio
+#print axioms HalfIntegralTSP.BipartiteTwoOffers.symmetric_star_floor_ten_sevenths
+
+-- Module 6: FlatSkeletonTenSevenths (15 theorems)
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.partialDel_le_one
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.sum_mul_partialDel_eq
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.hasDerivAt_deletionExpect_along
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.monotoneOn_of_hasDerivAt_nonneg_off_finset
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.continuous_integration_deletion_ineq
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.compCount_insert_eq
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.graph_independent_deletion_bound
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.quadratic_decoupling_ineq
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.bead_change_decoupling_sum
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.three_terminals_table_bounds
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.tight_uniform_potential_constants
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_assembly_quarter
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_assembly_half
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_two_parts
+#print axioms HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_bundle_merge_pullback

@@ -1,0 +1,594 @@
+\section{Exceptional stars, planar supports and a global bound}\label{sec:atom-tests}
+
+A pair-uniform factor law can fail to exist because of a single vertex, as
+Theorem~\ref{thm:apex} shows. In this section we allow an exception at one
+fixed vertex of each atom and compensate for it in the uniform part of the
+mixture. This extends the ratio $\frac{10}7$ to every half-integral point
+with planar support, to apex-over-bipartite atoms, and to all atoms of small
+order, and it reduces the ratio $\frac{10}7$ at all half-integral points to a
+question about perfect matchings in atoms of even order. We then prove an
+unconditional bound for all half-integral points and close with open
+questions.
+
+\subsection{Correcting one star}\label{subsec:one-star}
+
+At any vertex, class $0$ consists of the empty and full stars.
+Class $i$, for $1\le i\le3$, consists of the two blocks of pairing
+$i$. Suppose a complement-invariant law $Y$ on $\mathcal C(H)$ in an
+atom $H$ has pair-uniform stars off $w$ and at $w$ has class masses
+\begin{equation}\label{eq:exceptional-masses}
+             (1/3,b_1,b_2,b_3),\qquad
+             b_i\ge0,\qquad \sum_i b_i=2/3 .
+\end{equation}
+We call $Y$ an \emph{exceptional-star law} at $w$. The extreme masses
+$(1/3,2/3,0,0)$ are allowed. Let $L_i$ be the parity on
+one block of pairing $i$ at $w$. Define
+\begin{equation}\label{eq:corrected-uniform}
+ U'=\sum_i\frac{3b_i}{2}\,U(\,\cdot\mid L_i=1),\qquad
+ X=\frac{4U'+3Y}{7}.
+\end{equation}
+
+\begin{lemma}\label{lem:one-star}
+The law $X$ has stars $S(4/7)$ everywhere. On every connected-parts
+partition $P$, writing $D_\mu=\mathbb E_\mu[\kappa(P,A)-1]$, we have
+$D_{U'}\le D_U$.
+\end{lemma}
+\begin{proof}
+Deleting any two vertices of an atom leaves a connected graph, as noted
+after Definition~\ref{def:atom}. Fix the star at another vertex. At $w$ the remaining
+bits are uniform subject to evenness and the possible common edge,
+by parity routing on the connected remainder. Thus $L_i$ stays fair.
+At $w$ it vanishes exactly on classes $0,i$. Consequently $U'$ has
+class masses zero at $0$ and $1/2-3b_i/4$ at $i$. Mixing gives
+$(1,2,2,2)/7$ at every star, with each class split equally.
+
+Count the components other than the one containing the part of $w$.
+For a specified nonempty collection of other parts to form one whole
+component its boundary must be absent, and connectivity inside is
+an interior event. Given these conditions the exterior is uniform
+even. There $L_i$ is a homogeneous linear form, so the conditional
+probability of one is zero or $1/2$. Conditioning on one therefore
+cannot increase the probability of this component. Sum over collections
+and average over $i$.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional-budget}
+For a connected partition $P$ with $p=|P|\ge3$ and $m=|E(H/P)|$, the corrected law satisfies
+\[
+                          7D_X\le3(m-4)/4 .
+\]
+\end{lemma}
+\begin{proof}
+As before, lights are original singletons and heavies have even degrees
+at least six. Any three labels of $H$ are independent fair bits under $U$,
+since deleting them leaves a connected graph. Their joint absence is a
+homogeneous linear condition, on which each $L_i$ is fair or zero, so $U'$
+misses all three with probability at most $1/8$.
+
+Let $p=3$, so that there are at most two lights. We use $D_{U'}\le D_U$ and
+bound $D_U$ by the expected number of isolated vertices, with probability
+$1/8$ at a light and at most $1/32$ at a heavy.
+\begin{itemize}
+\item \emph{No light.} Here $m\ge9$ and $D_U\le3/32$. The selected part of a
+fixed spanning tree with two labels has expected size one and is a forest,
+so $D_Y\le1$. Thus $7D_X\le27/8\le15/4$.
+\item \emph{Two lights.} Here $m\ge7$. By simplicity and evenness an active
+light reaches the heavy, so $D_X$ is at most the expected number of empty
+lights. This is $2/14$, and $7D_X\le1\le9/4$.
+\item \emph{One light.} Here $m\ge8$ and it suffices that $D_X\le3/7$.
+Suppose the light sends two labels to each heavy. Both labels of such a pair
+are absent under $X$ when the star is empty or is the other pair, with
+probability $1/14+1/7=3/14$. The two pairs together contain a spanning tree
+when each is represented, so $D_X\le3/7$. Otherwise the light sends at least
+three labels to one heavy, and the heavies share at least five labels by
+their degrees. The three labels are absent only at an empty star, with
+probability $1/14$. The labels between the heavies are all absent with
+probability at most $\frac47\cdot\frac18+\frac37\cdot\frac12=\frac27$. So
+$D_X\le5/14$.
+\end{itemize}
+
+For $p\ge4$ merge two parts joined by $a\ge3$ labels, or by $a=2$
+if one end is light. Undoing the merge costs at most one component,
+only if all joining labels are absent. For $a\ge3$ the cost in $7D_X$ is
+at most $4/8+3/2=2\le3a/4$. For a pair at a light the mixed miss probability is $1/14+1/7=3/14$,
+again sufficient. All merges keep the same original laws. We may thus
+assume multiplicity at most two and four distinct neighbours at every
+light.
+
+For a $Y$-sample put charge $1/4$ on every light. At a heavy with
+residual (unselected) degree $r$ put
+\[
+ h(r)=r/6+\gamma(r)/12,\qquad
+ \gamma(0)=1,\quad \gamma(2)=\gamma(4)=1/2,\quad
+ \gamma(r)=0\quad(r\ge6).
+\]
+Let $T$ be the total charge. Since $\gamma(r)+\gamma(d-r)\le1$ at
+each heavy, complementation gives
+\begin{equation}\label{eq:exceptional-charge}
+                   \mathbb E_Y T\le l/4+\sum_{d\ge6}(d/12+1/24),
+\end{equation}
+with one summand per heavy. We show that
+$\mathbb E_Y(\kappa-T)\le5/12$.
+
+An active all-light component has charge at least one unless it is
+a triangle, which has charge $3/4$. Consider a component with $q\ge1$ heavies, $s$ lights and
+boundary at least six. Write $R$ for its total heavy residual degree.
+All its lights are active, so $2s+R\ge6$. The basic charge $s/4+R/6$
+suffices unless $2s+R=6$ and $1\le s\le3$, when the deficit is $s/12$.
+A sole heavy would have at least $2s$ selected incidences but at most
+$s$ contacts with the lights. Two heavies would have at least $6+2s$
+selected incidences but at most $4+2s$, counting the two possible
+mutual edges twice. For $q\ge3$ the bonuses in twelfths are at least
+$q,q-1/2,q-1$ for $s=3,2,1$ respectively. These cover the deficit.
+
+On a triangle the number of agreements between consecutive membership
+bits is one or three. At an ordinary corner the agreement probability
+is $1/3$. Thus an all-ordinary triangle cannot be fully selected.
+If $w$ is inside a heavy, a disconnected sample now pays for every
+component, since a four-cut would require an isolated light. In a
+connected sample $\kappa-T\le1-p/12\le2/3$. When both complementary
+samples are connected their charges sum to at least $p/2\ge2$ by
+the charge formula. Pairing complements therefore bounds the mean
+deficit by $1/3$.
+
+Suppose $w$ is light, so $p\ge5$. Isolation at $w$ costs
+$(3/4)(1/6)=1/8$ in expectation. A component with just that isolated
+light outside it has $2s+R\ge4$, hence charge at least $1/2$ and
+expected shortfall at most $1/12$. This exhausts the four-cuts.
+For a triangle through $w$ whose corner there belongs to class $i$,
+the agreement probability there is $1/3+b_i$. Hence three agreements
+have probability $b_i/2$, and all three edges are selected with
+probability $b_i/4$. Each class occurs on at most two possible corners
+at $w$. Charging $1/4$ per such triangle costs at most
+$\sum_i2b_i/16=1/12$, and costs zero if $l<3$.
+
+It remains to bound the contribution from connected samples. Recall that
+$p\ge5$.
+For $l\ge3$ the minimum charge is at least $3/4+2/12=11/12$.
+For $l=2$ it is at least $3/4$, and pairing complements bounds
+the connected contribution by $1/8$, retaining negative deficits
+when both samples are connected. For $l=1$ the minimum is $7/12$.
+If $l=1$, all neighbours of $w$ are heavy. At selected degree two one of them
+therefore has positive residual degree,
+improving this by at least $h(2)-h(0)=7/24$. The full star has
+probability $1/6$. Thus the total bounds, including disconnected
+samples, are
+\[
+\begin{array}{c|c}
+ l&\mathbb E_Y(\kappa-T)\ \text{at most}\\ \hline
+ \ge3&1/8+1/12+1/12+1/12=3/8\\
+ 2&1/8+1/12+1/8=1/3\\
+ 1&1/8+1/12+1/8+7/144=55/144
+\end{array}
+\]
+All are at most $5/12$. We can therefore subtract $7/12$ from
+\eqref{eq:exceptional-charge} to bound $D_Y$.
+
+By Corollary~\ref{cor:uniform-quotient} the uniform coefficient at a heavy
+is at most $d/32-1/32$. In $4D_U+3D_Y$ the light coefficient is
+$3/2$, the heavy coefficient at most
+$4(d/32-1/32)+3(d/12+1/24)=3d/8$, and the constant is
+$-4(5/16)-3(7/12)=-3$. Sum degrees and use Lemma~\ref{lem:one-star}.
+\end{proof}
+
+\begin{proposition}\label{prop:exceptional-certificate}
+An atom with an exceptional-star law has a rooted
+$(\frac47,\frac3{28})$-certificate at each of its vertices.
+\end{proposition}
+\begin{proof}
+Let $r$ be the root and $P$ a partition of $V(H)\setminus\{r\}$ into at least
+two connected parts. The law $X$ is complement-invariant, so
+Lemma~\ref{lem:root-deletion} and Lemma~\ref{lem:exceptional-budget} for
+$P^+$ give $\mathbb E_X(c_P-1)\le D_X(P^+)\le\frac3{28}m_P$. This is the
+rooted inequality. By Lemma~\ref{lem:one-star} all stars are $S(\frac47)$, and
+Proposition~\ref{prop:completion} supplies the certificate.
+\end{proof}
+
+\subsection{Matching and colouring tests}\label{subsec:tests}
+
+\begin{lemma}\label{lem:near-matching}
+Let $H$ be an atom of odd order and $w$ a vertex. If $H-w$ has a perfect
+matching $M$ such that $H-M$ has no bridge, then $H$ has an
+exceptional-star law at $w$.
+\end{lemma}
+\begin{proof}
+Put $G=H-M$. The vertex $w$ has degree four in $G$ and all others have
+degree three. A component of $G-w$ that contains neighbours of $w$ receives
+at least two of the four labels at $w$, since a single one would be a bridge.
+So there are one or two such components, and if there are two, each receives
+two labels. We can therefore split $w$ into two adjacent cubic vertices with
+two of the four labels each, so that some component of $G-w$ meets both
+groups. The new link lies on a circuit through that component. Every other
+edge lies on a circuit of $G$, which can be routed over the link if it
+passes through $w$ from one group to the other. So the resulting cubic graph
+has no bridge, and by Lemma~\ref{lem:app-matching} it has a random perfect
+matching with all marginals $\frac13$.
+
+Take the complement of this matching, contract the link, and replace the
+resulting even set of $H$ by its complement in $H$ with probability $\frac12$.
+At a vertex other than $w$ the set contains two of the three edges outside
+$M$, each pair with probability $\frac13$ before the last step, so after it
+the six pairs are equally likely. At $w$ all four labels are used before the
+last step if the link was matched, with probability $\frac13$; otherwise one
+label of each group is used. So class $0$ has mass $\frac13$ and the other
+classes have total mass $\frac23$.
+\end{proof}
+
+\begin{lemma}\label{lem:one-colouring}
+Let $w$ be a vertex of an atom $H$. Suppose that the edges of $H$ have a
+colouring with four colours that is proper at every vertex other than $w$
+and uses two colours twice each at $w$. Then $H$ has an exceptional-star
+law at $w$.
+\end{lemma}
+\begin{proof}
+Take the union of two colours chosen uniformly at random. At a vertex other
+than $w$ the six pairs are equally likely. At $w$ the union is full or empty
+for two of the six choices, and for the other four it is one of the two
+pairs of equally coloured edges. The class masses are
+$(\frac13,\frac23,0,0)$, up to the order of the pairings.
+\end{proof}
+
+\begin{theorem}[Tests for atoms]\label{thm:atom-tests}
+Let $x\in\mathrm{SEP}(n)$ be half-integral and fix a four-cut decomposition
+of $H(x)$. Suppose that every atom of the decomposition satisfies at least
+one of the following conditions.
+\begin{enumerate}
+\item[(T1)] It has a pair-uniform factor law, or it is $C_7^2$.
+\item[(T2)] It has odd order, and for some vertex $w$ there is a perfect
+matching $M$ of $H-w$ such that $H-M$ has no bridge.
+\item[(T3)] It is apex-over-bipartite.
+\item[(T4)] It is planar.
+\item[(T5)] It has even order at most $18$ or odd order at most $11$.
+\end{enumerate}
+Then $x$ admits a random tour $W$ with $\mathbb EW_e\le\frac{10}7x_e$ for
+every edge $e$.
+\end{theorem}
+\begin{proof}
+By Propositions~\ref{prop:atom-certificate}, \ref{prop:c72}
+and~\ref{prop:exceptional-certificate} it suffices to show that every such
+atom $H$ satisfies (T1) or has an exceptional-star law. All pieces then have
+rooted $(\frac47,\frac3{28})$-certificates, and
+Proposition~\ref{prop:assembly} and Lemma~\ref{lem:loads-to-gap} apply. For
+(T2) this is Lemma~\ref{lem:near-matching}. By
+Theorem~\ref{thm:small-orders}, an atom as in (T5) satisfies the condition
+of Lemma~\ref{lem:matching-factor} or (T2).
+
+\emph{Condition (T3).} Let $H-w$ be bipartite with sides $L,R$. If all
+neighbours of $w$ lie on one side, $H$ is bipartite and
+Proposition~\ref{prop:classes} applies. Otherwise, as in the proof of
+Theorem~\ref{thm:apex}(a), counting edges shows that each side contains exactly two
+neighbours of $w$.
+Delete $w$ and join its neighbours in $L$ to those in $R$ by two disjoint new
+edges $e,f$. The result is a $4$-regular bipartite multigraph. The graph
+$H-w$ is connected, so a path in it between the ends of $e$ closes to an even
+circuit through $e$ that avoids $f$. Perturb the constant vector $\frac14$
+alternately along this circuit, increasing it on $e$. The perturbed vector is
+a convex combination of perfect matchings, by Lemma~\ref{lem:app-matching} or
+the theorem of Birkhoff and von Neumann, and its value on $e$ exceeds its
+value on $f$. So some perfect matching contains $e$ but not $f$. The
+remaining $3$-regular bipartite graph decomposes into three perfect
+matchings~\cite{Kon16}. We obtain a proper colouring in which $e$ and $f$ have
+different colours. Give the colour of $e$ to the two edges of $H$ at $w$ that
+$e$ replaced, and similarly for $f$, and apply
+Lemma~\ref{lem:one-colouring}.
+
+\emph{Condition (T4).} A planar atom of even order is $4$-edge-colourable by
+Proposition~\ref{prop:classes}. Let $H$ be a plane atom of odd order and $w$
+a vertex with neighbours $a,b,c,d$ in cyclic order. Replace $w$ by two
+vertices $w',w''$ joined by two parallel edges, with $w'$ adjacent to $a,b$
+and $w''$ adjacent to $c,d$. The new graph is planar, $4$-regular and of even
+order. A cut that keeps $w',w''$ together is a cut of $H$. A cut that
+separates them contains the two parallel edges. If it does not isolate $w'$
+or $w''$, it also splits $H-w$ into two nonempty sets, and at least three
+edges of $H-w$ join these: a single vertex has degree at least three in
+$H-w$, and if both sets have at least two vertices, one of them has at most
+two neighbours of $w$ and at least six edges leaving it in $H$. So all cuts
+have at least four edges. By Guenin's theorem~\cite{Gue05} the new graph is
+$4$-edge-colourable. The parallel edges have two different colours, and the
+other two colours both occur at $w'$ and at $w''$. Contracting the parallel
+edges gives a colouring of $H$ as in Lemma~\ref{lem:one-colouring}.
+\end{proof}
+
+In the odd-order cases of (T3) and (T4), the colouring at $w$ realizes a single
+pairing, so all of the mass $\frac23$ in \eqref{eq:exceptional-masses} lies on
+one class. In (T4) every vertex of an odd-order atom may serve as $w$.
+
+\subsection{Planar supports}\label{subsec:planar}
+
+\begin{theorem}\label{thm:planar}
+Let $x\in\mathrm{SEP}(n)$ be a half-integral point whose support is a planar
+graph. Then $x$ admits a random tour $W$ with $\mathbb EW_e\le\frac{10}7x_e$
+for every edge $e$.
+\end{theorem}
+\begin{proof}
+Drawing parallel labels next to each other shows that $H(x)$ is planar. Let
+$G$ be a planar, $4$-regular and $4$-edge-connected multigraph with a proper
+cut $\delta(X)$ of size four. Both shores induce connected subgraphs, since
+two parts of a shore without edges between them would have at least eight
+edges leaving them. So the graphs $G/\overline X$ and $G/X$ arise by
+contracting connected subgraphs and are planar. By induction all atoms of the
+decomposition are planar, and Theorem~\ref{thm:atom-tests} applies with (T4).
+\end{proof}
+
+The planar argument uses Guenin's edge-colouring theorem~\cite{Gue05}, cited
+here in manuscript form. It states that a planar $4$-regular multigraph, with
+parallel edges allowed, is $4$-edge-colourable if every cut with an odd number
+of vertices on one side has at least four edges. The published
+papers~\cite{DKK16,CES15} on further cases of Seymour's
+conjecture~\cite{Sey79} credit this case to Guenin.
+
+Theorem~\ref{thm:planar} compares a tour with the value $c\cdot x$ of the
+relaxation. It is of a different kind from the approximation scheme of
+Klein~\cite{Kle08} for shortest path metrics of planar graphs, which compares
+with the cost of an optimal tour and gives no information about the
+integrality gap. The familiar examples whose integrality ratio tends to
+$\frac43$ are half-integral with planar support, so $\frac{10}7$ cannot be
+replaced by a constant below $\frac43$ in Theorem~\ref{thm:planar}. Indeed,
+join two unit-edge triangles at corresponding vertices by three disjoint
+unit-edge paths of length $k\ge2$, assigning weight $1$ to the path edges and
+weight $\frac12$ to the triangle edges; this planar point is feasible in
+$\mathrm{SEP}$ of cost $3k+3$. In any spanning Eulerian walk the path
+multiplicities have constant parity along each path and the three parities sum
+to zero modulo two, so at least one path has even multiplicity and can omit at
+most one edge, forcing cost at least $4k-2$ (even after expanding metric
+shortcuts).
+
+\subsection{A reduction to even order}\label{subsec:matching-reduction}
+
+The matching conjecture of the companion paper
+\cite[Conjecture~1.5]{Kur26Cubic} states that every atom of even order has a
+perfect matching whose complement is $3$-edge-connected. We need only a
+weaker property.
+
+\begin{conjecture}\label{conj:bridgeless}
+Every atom of even order has a perfect matching whose complement has no
+bridge.
+\end{conjecture}
+
+\begin{theorem}\label{thm:matching-conditional}
+If Conjecture~\ref{conj:bridgeless} holds, then every half-integral point
+$x\in\mathrm{SEP}(n)$, whether or not it minimizes a metric cost, admits a
+random tour $W$ with $\mathbb EW_e\le\frac{10}7x_e$ for every edge $e$. In
+particular the conclusion follows from~\cite[Conjecture~1.5]{Kur26Cubic}.
+\end{theorem}
+
+Under Conjecture~\ref{conj:bridgeless}, atoms of even order satisfy (T1) by
+Lemma~\ref{lem:matching-factor}. So the theorem follows from
+Theorem~\ref{thm:atom-tests} and Proposition~\ref{prop:odd-reduction}, which
+gives (T2) for atoms of odd order.
+
+\begin{proposition}\label{prop:odd-reduction}
+Let $H$ be an atom of odd order $n$ and $uv$ an edge of $H$. Suppose that
+every atom of order $4n-2$ has a perfect matching whose complement has no
+bridge. Then for some $w\in\{u,v\}$ the graph $H-w$ has a perfect matching
+$M$ such that $H-M$ has no bridge.
+\end{proposition}
+\begin{proof}
+Let $B=H-\{u,v\}$. Three edges join $u$ to $B$ and three join $v$ to $B$. We
+call them $U$-ports and $V$-ports. The ends in $B$ of the three $U$-ports are
+distinct, and so are those of the three $V$-ports.
+
+\emph{Construction.} Take four copies $B_1,\dots,B_4$ of $B$ and six further
+vertices $a,a_{12},a_{34}$ and $b,b_{13},b_{24}$, called junctions. In each
+copy $B_i$ attach one $U$-port to $a$ and the other two to the junction
+$a_{jk}$ with $i\in\{j,k\}$, and attach one $V$-port to $b$ and the other two
+to the junction $b_{jk}$ with $i\in\{j,k\}$. The resulting graph $R$ is
+simple and $4$-regular, and has the even order $4(n-2)+6=4n-2$. The junctions
+are pairwise nonadjacent. Two copies that share the junction $a_{jk}$ do not
+share a junction $b_{jk}$.
+
+\emph{$R$ is an atom.} Let $X$ be a nonempty proper vertex subset of $R$ whose
+cut $\delta(X)$ has at most four edges. We show that it isolates a vertex. If a
+copy $B_i$ is split into nonempty sets $Z,Z'$, then
+$d_H(Z)+d_H(Z')=2e(Z,Z')+6$. So $e(Z,Z')\ge3$ if both have at least two
+vertices. If one is a single vertex with $q\le2$ ports, then
+$e(Z,Z')=4-q\ge2$. Thus
+\begin{equation}\label{eq:block-split}
+ \parbox{.82\linewidth}{a split copy contributes at least two edges, and
+ exactly two only if one of $Z,Z'$ is a single vertex with port counts
+ $(1,1)$ and the other side has port counts $(2,2)$.}
+\end{equation}
+So at most two copies are split.
+
+Suppose no copy is split. If all copies lie on one side, each junction on the
+other side contributes four edges, so the cut isolates a junction. If one copy
+is separated from the other three, $a$ and $b$ contribute at least one edge
+each and the two other junctions at this copy two each, at least six in total.
+If two copies are separated from the other two, $a$ and $b$ contribute at
+least two each, and at least two of the other junctions see a copy on each
+side and contribute two each, at least eight in total.
+
+Suppose exactly one copy $B_i$ is split. If the other three are not on one
+side, one of them, $B_j$, is separated from the other two. Then $a$ and $b$
+contribute at least one edge each, and one of the two copies sharing a
+junction with $B_j$ is intact and on the other side, which contributes two
+more edges. With \eqref{eq:block-split} this is at least six. So the three
+intact copies are on one side, say outside $X$. A junction in $X$ contributes
+its edges to intact copies. There are three at $a$ and at $b$, four at a
+junction not seeing $B_i$, and two at the other two junctions. So $X$ contains
+at most one junction. If it contains one, this junction sees $B_i$ through two
+ports of one type, no other edge between $B_i$ and the junctions crosses, and
+$B_i$ contributes exactly two edges. The part of $B_i$ in $X$ then has these
+two ports and no others, contrary to \eqref{eq:block-split}. If $X$ contains
+no junction, $X$ is a set of vertices of $B_i$ with $d_H(X)\le4$, a single
+vertex.
+
+Suppose two copies are split. Each contributes exactly two edges and nothing
+else crosses. So $a$, $b$ and the two intact copies are on one side, say
+outside $X$. A split copy shares a junction with an intact copy, since its two
+partners are different. This junction is outside $X$, so all three ports of
+the corresponding type end outside $X$, contrary to \eqref{eq:block-split}.
+
+\emph{Extraction.} Let $N$ be a perfect matching of $R$ such that $G=R-N$ has
+no bridge. The six junctions are matched to six ports, and each copy contains
+an odd number of their ends because $n-2$ is odd. So three copies have one
+matched port and one copy has three. In the latter copy the three matched
+ports are not all of one type, because the ports of one type lead to only two
+junctions.
+
+For a copy $B_i$ and $Z\subseteq V(B_i)$ let $q_i(Z)$ be the number of edges of
+$G$ in $B_i$ between $Z$ and its complement, plus the number of unmatched
+$U$-ports of $B_i$ ending outside $Z$ and of unmatched $V$-ports ending in
+$Z$. Let $q_i$ be the minimum of $q_i(Z)$. Choosing a minimizing set $Z_i$ in
+every copy, we see that $\sum_iq_i$ is the size in $G$ of the cut around
+$\{a,a_{12},a_{34}\}\cup\bigcup_iZ_i$, so it is not one. In the copy with
+three matched ports the three unmatched ports, of which one or two are
+$U$-ports, end in the same component of its part of $G$, since otherwise a
+component with exactly one of them would be cut off by a bridge. So $q_i\ge1$
+there, and taking $Z$ empty or full shows $q_i=1$. Hence some copy with one
+matched port has $q_i\ge1$.
+
+Suppose the matched port of this copy is a $U$-port. Transfer the edges of $N$
+inside the copy to $B$ and add the edge of $H$ at $u$ corresponding to the
+matched port. This is a perfect matching $M$ of $H-v$. A cut of $H-M$ that
+keeps $u$ and $v$ together has the same size as a cut of $G$, hence not one. A
+cut that separates them contains the edge $uv$ and at least $q_i\ge1$ further
+edges. So $H-M$ has no bridge. If the matched port is a $V$-port, exchange $u$
+and $v$.
+\end{proof}
+
+By Theorem~\ref{thm:small-orders} a smallest counterexample to
+Conjecture~\ref{conj:bridgeless} has at least $20$ vertices. The companion
+paper~\cite[Lemma~6.2 and Section~6.4]{Kur26Cubic} reports a computer search
+over small atoms, exhaustive through order $12$ and extended by the author's
+own runs through order $15$, which found no counterexample to its stronger
+conjecture in even order or to the existence, for each prescribed vertex, of a
+matching missing only it with $3$-edge-connected complement in odd order. We
+mention this as evidence only; no result of this paper depends on a computation.
+
+\subsection{An unconditional bound}\label{subsec:unconditional}
+
+The results so far depend on the atoms. The following bound holds at every
+half-integral point.
+
+\begin{theorem}\label{thm:unrestricted}
+Every loopless $4$-regular $4$-edge-connected multigraph with at least three
+vertices has a random tour with expected multiplicity at most $1041/1438$ on
+each label. Hence every half-integral $x\in\mathrm{SEP}(n)$ admits a random
+tour $W$ with $\mathbb EW_e\le\frac{1041}{719}x_e$ for every edge $e$, where
+$\frac{1041}{719}<1.4479$.
+\end{theorem}
+\begin{proof}
+Every such multigraph is $H(x)$ for a half-integral point $x$, since a pair of
+vertices joined by $k$ labels gives a cut of size $8-2k\ge4$. We give the mixture
+here and the atom estimate in Appendix~\ref{sec:weighted-rank}. Fix a root in an atom and take
+a partition off the root into $k+1\ge2$ connected parts, $t$ of
+them nonsingletons. Put $m_{\rm in}=2k+b$. In the full quotient
+with the root separate there are $k+2-t$ lights and the heavy degrees
+sum to $4t+2b$, so $b\ge t$. For an even law $Y$ write
+\[
+ G_Y=k-2\mathbb E_Y(c-1),
+\]
+where $c$ counts projected components off the root. By
+Lemma~\ref{lem:root-deletion} and Lemma~\ref{lem:app-expansion}, using $d/2$
+vertices per heavy and isolation at most $1/32$ there,
+\[
+ \mathbb E_U(c-1)\le (3k+1+b)/16-t/32 .
+\]
+Lemma~\ref{lem:rank-input} gives a complement-invariant law $L$
+with stars $S(8/13)$ satisfying
+$1.3G_L\ge .603k+.45-.52t-.023b$. All terminating decimals here
+and in the proof of that lemma denote exact rationals. Use
+\[
+   X=\frac{1.576U+1.3L}{2.876},\qquad
+   z=\frac{.788+.8}{2.876}=\frac{397}{719}.
+\]
+The stars are $S(z)$, and
+\begin{align*}
+ 2.876G_X&\ge .985k-.197-.197b+.0985t
+                  +.603k+.45-.52t-.023b\\
+          &\ge1.588k+.253-.6415b\ge1.588k-.644b.
+\end{align*}
+This is $G_X\ge zk-(1-z)b/2$, or
+$\mathbb E_X(c-1)\le(1-z)m_{\rm in}/4$.
+This is the rooted inequality with budget $\beta=\frac{1-z}4$. Since
+$\frac12\le z\le\frac47$, Proposition~\ref{prop:completion} gives every atom a
+rooted $(z,\beta)$-certificate at each vertex, and
+Proposition~\ref{prop:assembly} gives a random tour with load at most
+$\frac12+2\beta=1-\frac z2=\frac{1041}{1438}$ on every label. Apply
+Lemma~\ref{lem:loads-to-gap}.
+\end{proof}
+
+\subsection{Open questions}\label{subsec:questions}
+
+\emph{Matchings.} Does Conjecture~\ref{conj:bridgeless} hold? By
+Theorem~\ref{thm:matching-conditional} a positive answer gives the ratio
+$\frac{10}7$ at every half-integral point. The condition on proper cuts cannot
+be dropped: there are $4$-regular $4$-edge-connected graphs of even order
+without two disjoint perfect matchings~\cite{Riz99,MS22}, while the complement
+of a matching as in the conjecture contains a second perfect matching, by
+Petersen's theorem~\cite{Pet91}. The examples we are aware of have proper cuts
+with four edges and are therefore not atoms; for related results
+see~\cite{Maz13,MMSW23,MMSW24}.
+
+\emph{Odd order.} In an atom of odd order, is there always a vertex $w$ and a
+perfect matching $M$ of $H-w$ such that $H-M$ has no bridge and the four
+neighbours of $w$ lie in one component of $(H-M)-w$? This is more than (T2)
+asks for.
+
+\emph{Smoothings.} At a vertex of a plane atom of odd order, a smoothing joins
+the two neighbours in each block of a noncrossing pairing directly. Can one
+choose the vertex so that each of the two planar smoothings has a proper
+colouring with four colours that gives different colours to its two new edges?
+
+\emph{Entropy.} For an atom let $\mu_*$ maximize entropy on $\mathcal C(H)$ subject
+to the full set of star constraints $S(4/7)$.
+Feasibility follows by mixing the law of Lemma~\ref{lem:rank-input}
+with $U$, since $1/2<4/7<8/13$.
+Strict concavity gives uniqueness and hence complement
+symmetry. Does the aggregate inequality
+\[
+           \mathbb E_{\mu_*}\kappa(P,A)\le\mathbb E_U\kappa(P,A)
+\]
+hold for every connected-parts partition? Even for the simpler tilt
+$\mu_\theta(A)\propto\exp(\theta N_2(A))$, where $N_2$ counts vertices
+of selected degree two, the first derivative alone gives little
+control at positive $\theta$. Indeed $2N_2=\sum_{v,i}L_{v,i}$, where
+$L_{v,i}$ is the parity on a block of pairing $i$ at $v$. For each
+summand count components away from the part of $v$. Prescribing any
+one of them leaves the exterior uniform even, so $L_{v,i}$ is then
+zero or fair. Since it was fair unconditionally, summation gives
+\[
+ \left.\frac{d}{d\theta}\mathbb E_{\mu_\theta}\kappa(P,A)
+       \right|_{\theta=0}
+       =\operatorname{Cov}_U(\kappa(P,A),N_2)\le0 .
+\]
+The single parameter need not calibrate the individual stars.
+
+For a different constraint, mark a pairing at each of $d$ vertices
+and record its block parity. If the bit map is onto $\mathbb F_2^d$, the
+maximum-entropy law with common marginal $p$ is the product law on the
+bits lifted uniformly inside fibres. Indeed the fibres have equal
+size, and the entropy deficit on the bits is the relative entropy
+from the product measure. Adding independent marks can increase the
+rooted excess for a fixed partition. In $K_5$ with root $r$ and other
+vertices $x,y,z,w$,
+use $\{z\},\{x,y,w\}$ and mark the triangle pairs at $x,y$. The
+six inner bits are free. The two marks are
+$A_{xy}+A_{xz},A_{xy}+A_{yz}$ modulo two. Given the marks, isolating
+$z$ has probability $1/4$ if they agree and zero otherwise. The
+expectations with zero, one and two biased marks are therefore
+$1/8,1/8,(1+(2p-1)^2)/8$.
+
+There is a further limitation to estimates based only on single parity
+constraints. Write $y=2p-1>0$. Under the product law, requiring $q+1$
+bits to agree multiplies the uniform probability by
+$\big((1+y)^{q+1}+(1-y)^{q+1}\big)/2$. Even for arbitrary dependence,
+if $\mu$ has these marginals and $\widehat\mu(S)$ denotes the mean
+of $(-1)^{\sum_{i\in S}b_i}$, then
+\[
+           \sum_{|S|\ge2}\widehat\mu(S)=2^d\mu(0)-1+dy .
+\]
+For $dy>1$ some parity-zero event must gain mass.
+
+Even aggregate bounds need information beyond first moments. Fix
+$0<u<M$ and let $Z=\sum_i(-1)^{b_i}$. Under the uniform bit law
+the event $A=\{|Z|\ge d^{3/4}\}$ has probability $\alpha\le d^{-1/2}$
+by the second moment. Put $g=M$ there and $g=(u-M\alpha)/(1-\alpha)$
+elsewhere. For large $d$, $0\le g\le M$, its uniform mean is $u$,
+and its first Fourier coefficients vanish by bit complementation.
+Yet $\mathbb E_\mu Z=-yd$ implies
+$\mu(A)\ge(yd-d^{3/4})/(d-d^{3/4})$, so
+$\liminf_{d\to\infty}\mathbb E_\mu g\ge(1-y)u+yM$.
+The function need not be a component count. The question is which
+additional constraints follow from the graph.

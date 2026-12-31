@@ -1,0 +1,159 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=.079\linewidth,y=.92cm,line cap=round,line join=round,font=\small,
+  edge/.style={draw=black!72,line width=.65pt},
+  hi/.style={draw=teal!68!black,line width=1.35pt},
+  cut/.style={draw=black!55,dash pattern=on 2.5pt off 2pt,line width=.55pt},
+  capv/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=5.6pt,line width=.85pt}]
+
+  % --- Panel (a): The transverse doubled-square chain G_L ---
+  \node at (0,2.78) {(a)\enspace Transverse doubled-square chain $G_L$ ($2L+8$ vertices, $4L+16$ edges)};
+
+  % Subtle highlight around layer 2
+  \fill[teal!6,rounded corners=4pt] (-1.75,-0.22) rectangle (-0.70,1.82);
+
+  % Left K_4 cap
+  \coordinate (L1) at (-5.20,1.45);
+  \coordinate (L2) at (-5.20,0.15);
+  \coordinate (L3) at (-4.15,1.65);
+  \coordinate (L4) at (-4.15,-0.05);
+  \draw[edge] (L1)--(L2)--(L4)--(L3)--(L1) (L1)--(L4);
+  \draw[edge,preaction={draw=white,line width=2.8pt}] (L2)--(L3);
+
+  % Layers 1, 2, ..., L-1, L
+  \coordinate (u1) at (-2.75,1.45);
+  \coordinate (v1) at (-2.75,0.15);
+  \coordinate (u2) at (-1.10,1.45);
+  \coordinate (v2) at (-1.10,0.15);
+  \coordinate (u3) at (1.10,1.45);
+  \coordinate (v3) at (1.10,0.15);
+  \coordinate (u4) at (2.75,1.45);
+  \coordinate (v4) at (2.75,0.15);
+
+  % Right K_4 cap
+  \coordinate (R1) at (4.15,1.65);
+  \coordinate (R2) at (4.15,-0.05);
+  \coordinate (R3) at (5.20,1.45);
+  \coordinate (R4) at (5.20,0.15);
+  \draw[edge] (R1)--(R2)--(R4)--(R3)--(R1) (R1)--(R4);
+  \draw[edge,preaction={draw=white,line width=2.8pt}] (R2)--(R3);
+
+  % Left cap attachments: {L1,L3} -> u1, {L2,L4} -> v1
+  \draw[edge] (L1) .. controls (-4.40,1.98) and (-3.35,1.88) .. (u1);
+  \draw[edge] (L3)--(u1);
+  \draw[edge] (L2) .. controls (-4.40,-0.38) and (-3.35,-0.28) .. (v1);
+  \draw[edge] (L4)--(v1);
+
+  % K_{2,2} between layer 1 and layer 2 (highlighted teal on layer 2)
+  \draw[hi] (u1)--(u2) (v1)--(v2) (u1)--(v2);
+  \draw[hi,preaction={draw=white,line width=2.8pt}] (v1)--(u2);
+
+  % Stubs toward ellipsis from layer 2 and layer L-1
+  \draw[hi] (u2)--(-0.42,1.45) (u2)--(-0.42,1.02) (v2)--(-0.42,0.15) (v2)--(-0.42,0.58);
+  \draw[edge] (u3)--(0.42,1.45) (u3)--(0.42,1.02) (v3)--(0.42,0.15) (v3)--(0.42,0.58);
+  \node at (0,0.80) {$\cdots$};
+
+  % K_{2,2} between layer L-1 and layer L
+  \draw[edge] (u3)--(u4) (v3)--(v4) (u3)--(v4);
+  \draw[edge,preaction={draw=white,line width=2.8pt}] (v3)--(u4);
+
+  % Right cap attachments: {R1,R3} -> u4, {R2,R4} -> v4
+  \draw[edge] (u4)--(R1);
+  \draw[edge] (u4) .. controls (3.35,1.88) and (4.40,1.98) .. (R3);
+  \draw[edge] (v4)--(R2);
+  \draw[edge] (v4) .. controls (3.35,-0.28) and (4.40,-0.38) .. (R4);
+
+  % Vertical dashed 4-cuts framing layer 2
+  \draw[cut] (-1.92,-0.45)--(-1.92,2.10);
+  \draw[cut] (-0.55,-0.45)--(-0.55,2.10);
+
+  % Vertices
+  \foreach \v in {L1,L2,L3,L4,u1,v1,u2,v2,u3,v3,u4,v4,R1,R2,R3,R4}
+    \fill (\v) circle (2pt);
+
+  % Labels in Panel (a)
+  \node[above=3pt,font=\footnotesize] at (u1) {$u_1$};
+  \node[below=3pt,font=\footnotesize] at (v1) {$v_1$};
+  \node[above=3pt,font=\footnotesize,text=teal!68!black] at (u2) {$u_2$};
+  \node[below=3pt,font=\footnotesize,text=teal!68!black] at (v2) {$v_2$};
+  \node[above=3pt,font=\footnotesize] at (u3) {$u_{L-1}$};
+  \node[below=3pt,font=\footnotesize] at (v3) {$v_{L-1}$};
+  \node[above=3pt,font=\footnotesize] at (u4) {$u_L$};
+  \node[below=3pt,font=\footnotesize] at (v4) {$v_L$};
+  \node[font=\footnotesize] at (-4.68,-0.62) {$K_4$ cap};
+  \node[font=\footnotesize] at (4.68,-0.62) {$K_4$ cap};
+  \node[font=\footnotesize,text=teal!68!black] at (-1.10,-0.62) {layer $2$};
+
+  % Excess formula line
+  \node[font=\footnotesize] at (0,-1.28)
+    {$\dfrac{\mathbb{E}_U[\kappa(G_L)-1]}{4L+16} \ge \dfrac{13L+35}{128(L+4)}
+     \quad\Bigl(>\tfrac{3}{32}\text{ for }L\ge 14,\quad >\tfrac{1}{10}\text{ for }L\ge 82,\quad \to\tfrac{13}{128}\Bigr)$};
+
+  % Horizontal divider
+  \draw[black!25] (-5.55,-1.88)--(5.55,-1.88);
+
+  % --- Panel (b): Single doubled square 2C_4 and transverse join ---
+  \node at (0,-2.35) {(b)\enspace Single doubled-square piece $2C_4$ and transverse $4$-cut splice};
+
+  % Left subdiagram: single 2C_4
+  \begin{scope}[shift={(-3.15,-4.22)}]
+    \coordinate (wL) at (-1.35,0);
+    \coordinate (wR) at (1.35,0);
+    \coordinate (ut) at (0,0.92);
+    \coordinate (vb) at (0,-0.92);
+    \draw[hi] (wL) to[bend left=16] (ut);
+    \draw[hi] (wL) to[bend right=16] (ut);
+    \draw[hi] (ut) to[bend left=16] (wR);
+    \draw[hi] (ut) to[bend right=16] (wR);
+    \draw[hi] (wL) to[bend left=16] (vb);
+    \draw[hi] (wL) to[bend right=16] (vb);
+    \draw[hi] (vb) to[bend left=16] (wR);
+    \draw[hi] (vb) to[bend right=16] (wR);
+    \fill (ut) circle (2pt);
+    \fill (vb) circle (2pt);
+    \node[capv] at (wL) {};
+    \node[capv] at (wR) {};
+    \node[above=3pt,font=\footnotesize] at (ut) {$u_i$};
+    \node[below=3pt,font=\footnotesize] at (vb) {$v_i$};
+    \node[left=3pt,font=\footnotesize] at (wL) {$w_L$};
+    \node[right=3pt,font=\footnotesize] at (wR) {$w_R$};
+    \node[font=\footnotesize] at (0,-1.78) {$64\,C(2C_4)=66$};
+  \end{scope}
+
+  % Arrow between left and right
+  \draw[->,line width=.75pt] (-0.88,-4.22)--(0.45,-4.22);
+  \node[above=2pt,font=\scriptsize,align=center] at (-0.22,-4.18) {transverse\\splice};
+
+  % Right subdiagram: two layers spliced transversely into K_{2,2}
+  \begin{scope}[shift={(3.15,-4.22)}]
+    \coordinate (lu) at (-1.55,0.88);
+    \coordinate (lv) at (-1.55,-0.88);
+    \coordinate (ru) at (1.55,0.88);
+    \coordinate (rv) at (1.55,-0.88);
+    \draw[cut] (0,-1.20)--(0,1.22);
+    % Natural left pairing: {top two} from lu, {bottom two} from lv
+    % Transverse matching: one edge from lu to ru, one from lu to rv; same for lv
+    \draw[hi] (lu)--(ru) (lv)--(rv) (lu)--(rv);
+    \draw[hi,preaction={draw=white,line width=3pt}] (lv)--(ru);
+    % Outer stubs
+    \draw[edge] (lu)--(-2.15,1.08) (lu)--(-2.15,0.68);
+    \draw[edge] (lv)--(-2.15,-0.68) (lv)--(-2.15,-1.08);
+    \draw[edge] (ru)--(2.15,1.08) (ru)--(2.15,0.68);
+    \draw[edge] (rv)--(2.15,-0.68) (rv)--(2.15,-1.08);
+    \foreach \v in {lu,lv,ru,rv} \fill (\v) circle (2pt);
+    \node[above=3pt,font=\footnotesize] at (lu) {$u_i$};
+    \node[below=3pt,font=\footnotesize] at (lv) {$v_i$};
+    \node[above=3pt,font=\footnotesize] at (ru) {$u_{i+1}$};
+    \node[below=3pt,font=\footnotesize] at (rv) {$v_{i+1}$};
+    \node[font=\footnotesize] at (0,-1.78) {bundles cross $\Rightarrow K_{2,2}$ (simple)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The chain $G_L$, whose uniform excess per label tends to the supremum $13/128$.
+In (a), two $K_4$ caps bound $L$ two-vertex layers linked by $K_{2,2}$ interfaces. Omitting
+the end-join terms gives the lower bound $(13L+35)/(128(L+4))$, which exceeds $1/10$ for
+$L\ge 82$; the exact value \eqref{eq:square-chain-exact} exceeds $1/10$ for $L\ge78$. In (b),
+$G_L$ arises by joining $L$ doubled squares $2C_4$ transversely, so that the natural pairings
+disagree at each inter-square join. The graph is simple and its singleton partition is reduced.}
+\label{fig:doubled-square-chain}
+\end{figure}

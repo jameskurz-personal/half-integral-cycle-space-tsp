@@ -1,0 +1,45 @@
+# Working notes and pre-release backups (never stage or publish)
+notes/
+
+# LaTeX intermediate and build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+
+# Lean 4 / Lake build caches and scratch logs (if present)
+.lake/
+**/.lake/
+*.olean
+*.ilean
+*.trace
+audit.out
+
+# Python bytecode and local caches
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Compiled verifier binaries
+*.o
+*.so
+*.dylib
+
+# OS and editor temporary files
+.DS_Store
+*.swp
+*.swo
+*~
