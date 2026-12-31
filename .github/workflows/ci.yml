@@ -50,6 +50,7 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             texlive-fonts-recommended \
+            lmodern \
             texlive-pictures \
             texlive-bibtex-extra \
             latexmk
@@ -71,15 +72,17 @@ jobs:
             echo "BibTeX warnings or errors detected in main.blg" >&2
             exit 1
           fi
-          cp main.pdf "$GITHUB_WORKSPACE/main.pdf"
+          mkdir -p "$GITHUB_WORKSPACE/build-artifacts"
+          cp main.pdf "$GITHUB_WORKSPACE/build-artifacts/main.pdf"
+          test -s "$GITHUB_WORKSPACE/build-artifacts/main.pdf"
           echo "LaTeX build succeeded with zero warnings and zero overfull boxes."
       - name: Upload compiled PDF artifact
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: manuscript-pdf
-          path: main.pdf
-          if-no-files-found: ignore
+          path: build-artifacts/main.pdf
+          if-no-files-found: error
 
   lean:
     name: Lean 4.37.0 verification and axiom audit
