@@ -1,6 +1,6 @@
 name = "HalfIntegralTSP"
 version = "2.0.0"
-defaultTargets = ["HalfIntegralTSP", "Audit"]
+defaultTargets = ["HalfIntegralTSP", "Audit", "PalomarSolution"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,9 @@ name = "HalfIntegralTSP"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"

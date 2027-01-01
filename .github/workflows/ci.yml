@@ -116,8 +116,29 @@ jobs:
             echo "Warnings or errors detected during lake build" >&2
             exit 1
           fi
+          lake build PalomarChallenge 2>&1 | tee challenge.out
+          if grep -iE "error:" challenge.out; then
+            echo "Errors detected during lake build PalomarChallenge" >&2
+            exit 1
+          fi
           lake env lean Audit.lean 2>&1 | tee audit.out
+          lake env lean --stdin <<'LEAN' 2>&1 | tee palomar_audit.out
+          import PalomarSolution
+          #print axioms PalomarHalfIntegralTSP.exact_parity_identity_rat
+          #print axioms PalomarHalfIntegralTSP.odd_near_bipartite_no_locked_two_factor
+          #print axioms PalomarHalfIntegralTSP.odd_near_bipartite_zeta_ceiling
+          #print axioms PalomarHalfIntegralTSP.A9_is_quartic_atom
+          #print axioms PalomarHalfIntegralTSP.A9_zeta_le_sixteen_over_twentyfive
+          #print axioms PalomarHalfIntegralTSP.vertex_split_preserves_connectivity_and_six_cuts
+          #print axioms PalomarHalfIntegralTSP.two_offers_tree_gluing
+          #print axioms PalomarHalfIntegralTSP.graph_independent_deletion_bound
+          #print axioms PalomarHalfIntegralTSP.paired_complement_heavy_charge_le_B
+          #print axioms PalomarHalfIntegralTSP.planar_87_61_full_assembly
+          #print axioms PalomarHalfIntegralTSP.Tp_rooted_ceiling
+          #print axioms PalomarHalfIntegralTSP.corner_transfer_penalty_bound
+          LEAN
           python3 - <<'PY'
+          import json
           import re
           import sys
           from pathlib import Path
@@ -148,5 +169,27 @@ jobs:
                   print(f"Unexpected axiom(s) in {name}: {sorted(axs)}", file=sys.stderr)
                   sys.exit(1)
           print(f"Verified all {len(audited)} audited theorems match Audit.lean and depend strictly on {sorted(allowed)}.")
+
+          ptext = Path("palomar_audit.out").read_text(encoding="utf-8")
+          if re.search(r"\b(?:sorryAx|ofReduceBool|Lean\.trustCompiler)\b", ptext):
+              print("Forbidden axiom token detected in PalomarSolution audit output.", file=sys.stderr)
+              sys.exit(1)
+          if re.search(r"(?:warning:|error:)", ptext, re.IGNORECASE):
+              print("Warnings or errors detected in PalomarSolution audit output.", file=sys.stderr)
+              sys.exit(1)
+          comp = json.loads(Path("comparator.json").read_text(encoding="utf-8"))
+          pexpected = comp["theorem_names"]
+          pentries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]+)\]", ptext, re.S)
+          pno_ax = re.findall(r"'([^']+)' does not depend on any axioms", ptext)
+          paudited = [name for name, _ in pentries] + pno_ax
+          if len(paudited) != len(pexpected) or set(paudited) != set(pexpected):
+              print(f"PalomarSolution audited set mismatch: {len(paudited)}/{len(pexpected)}", file=sys.stderr)
+              sys.exit(1)
+          for name, ax_str in pentries:
+              axs = {a.strip() for a in ax_str.split(",") if a.strip()}
+              if not axs.issubset(allowed):
+                  print(f"Unexpected axiom(s) in PalomarSolution {name}: {sorted(axs)}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"Verified all {len(paudited)} PalomarSolution theorems match comparator.json and depend strictly on {sorted(allowed)}.")
           PY
-          rm -f build.out audit.out
+          rm -f build.out challenge.out audit.out palomar_audit.out

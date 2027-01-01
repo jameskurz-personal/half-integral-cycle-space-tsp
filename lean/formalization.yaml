@@ -1,0 +1,416 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "HalfIntegralTSP: Cycle-Space Couplings, Planar 87/61, Global 677/468 Corner Transfer, Bipartite Two-Offers, Doubled-Square Necklaces, and Flat Cubic-Skeleton 10/7 Engines"
+  description: >-
+    Lean 4.37.0 + Mathlib v4.37.0 formalization of selected structural lemmas,
+    exact rational ledgers, finite counts, corner-transfer inequalities, and
+    obstruction theorems from "Cycle-Space Couplings, Four-Cut Decompositions,
+    and the Ten-Sevenths Barrier in Half-Integral TSP" (version 2.0.0) by James
+    Kurz (8 core modules plus root, audit, and Palomar Challenge/Solution files
+    in lean/, with 160 audited theorems in Audit.lean and 12 selected headline
+    theorems exported in PalomarChallenge.lean / PalomarSolution.lean via
+    lean/comparator.json). Covers: (1) exact rational coupling curves, star-law
+    identities, doubled-triangle symmetric 10/7 floor arithmetic,
+    rho(zeta) = (8 - 7*zeta)/(5 - 4*zeta) monotonicity and [13/21, 2/3]
+    validity window, bipartite 7/5 and Theorem 4.2 43/31 rational ledgers, and
+    version 1 1041/719 mixture constants (RationalLedgerAndCurves, 21 audited
+    theorems); (2) exact bipartition parity identity, infinite odd
+    near-bipartite parity lock and upper bound zeta <= 2(n-1)/(3n-2), and the
+    explicit 9-vertex simple quartic atom A_9 with upper bound zeta <= 16/25
+    (ApexBipartiteObstruction, 13 audited theorems); (3) rational one-star
+    U'-correction algebra, two-parallel-edge vertex-split 4-edge-connectivity
+    and nontrivial 6-cut preservation off {s, t} (Theorem 6.6 (T4)), and a
+    supplementary facial-triangle monochromatic-cut parity lemma
+    (PlanarSplitAndOneStar, 19 audited theorems); (4) exact finite counts on
+    2C_4 and K_5, 5x5 affine transfer matrix calculation for the doubled-square
+    chain recurrence, closed forms C(G_L) = (20L+143)/128 and
+    D_U(G_L) = (52L+143)/128, exact thresholds L >= 13 (3/32) and L >= 78
+    (1/10), and convergence to 13/128 (DoubledSquareChain, 25 audited
+    theorems); (5) conditional tree-selection and arithmetic lemmas for
+    bipartite two-offers, sparse-join Euler alternation, heavy-complement
+    discharging, three-bit parity coupling, cycle-filling feasibility, and
+    load-formula evaluations for 7/5 and 43/31 (BipartiteTwoOffers, 20 audited
+    theorems); (6) continuous-integration independent-deletion bounds on finite
+    multigraphs, quadratic bead-change decoupling, three-terminal hub bounds,
+    and conditional arithmetic inequalities to D_P <= (3/28)m
+    (FlatSkeletonTenSevenths, 15 audited theorems); (7) plane star law P(z, t),
+    Edmonds Z_E triangle-cut uniqueness and 36-outcome diamond-edge law, heavy
+    charge and merger bounds, lambda = 27/61 assembly to 87/61 = 10/7 - 1/427,
+    and T_p ceilings 17/12, 612/431, and 64/45 (PlanarEightySevenSixtyFirsts,
+    27 audited theorems); and (8) real local quadratic corner-transfer
+    inequality (B.6), all six rows of Table (B.9), 677/468 < 1041/719 mixture
+    combination, fixed-flow 35/24 dilution floor, order-20 block arithmetic and
+    88 = 62 + 26 census, and exhaustive kernel-checked 8/11 shapes for the
+    n/2 - 1 class (GlobalCornerTransferAndOrder20, 20 audited theorems). All
+    160 audited library theorems and all 12 PalomarSolution declarations compile
+    with zero warnings, zero sorry, zero admit, zero native_decide, and strictly
+    standard axioms [propext, Classical.choice, Quot.sound]. End-to-end tour
+    constructions, discharging topology proofs, Guenin's theorem, small-order
+    matching inductions, and the finite order-20 checks remain manuscript-only.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 90C27
+    - 05C45
+    - 05C70
+    - 68W25
+
+sources:
+  - title: "Cycle-Space Couplings, Four-Cut Decompositions, and the Ten-Sevenths Barrier in Half-Integral TSP"
+    authors:
+      - James Kurz
+    id: "10.5281/zenodo.25826086"
+    type: paper
+    location: "https://github.com/jameskurz-personal/half-integral-cycle-space-tsp"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Preprint version 2.0.0 by James Kurz (ORCID 0009-0005-1784-7675,
+      Independent Researcher; Zenodo concept DOI 10.5281/zenodo.25826086,
+      version 1 DOI 10.5281/zenodo.25826087, Hexagon Math 2612.13093).
+      Formalizes selected components across all eight sections and three
+      appendices (6,910 lines across 8 core modules plus root and audit files,
+      160 audited theorems). End-to-end tour constructions, graph discharging
+      topology proofs, Guenin's theorem, small-order matching inductions, and
+      the finite order-20 checks remain outside Lean.
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - large-language-models
+      tool_setup: >-
+        Human-directed mathematical formulation and Lean 4.37.0 formalization
+        orchestrated by James Kurz and checked by the Lean 4.37.0 kernel over
+        Mathlib v4.37.0.
+  notes: >-
+    Developed by James Kurz with extensive AI assistance. Every audited Lean
+    declaration depends strictly on standard axioms [propext, Classical.choice,
+    Quot.sound]. The manuscript has not yet undergone external human peer review.
+
+review:
+  status: self-assessed
+  notes: >-
+    Prepared with extensive AI assistance and cross-family adversarial
+    auditing. The manuscript has not undergone external human peer review.
+
+status:
+  scope: >-
+    Unified 8-module Lean 4.37.0 library (12 module-headed files in lean/,
+    160 audited theorems in Audit.lean, plus 12 selected headline theorems in
+    the standalone Mathlib-only PalomarChallenge.lean / PalomarSolution.lean
+    pair) formalizing exact rational ledgers and rho(zeta) coupling curves, the
+    odd near-bipartite parity lock and A_9 upper bound (zeta <= 16/25),
+    one-star U'-correction algebra and two-parallel-edge split-cut estimates,
+    doubled-square chain recurrence closed forms (thresholds L >= 13 and
+    L >= 78, limit 13/128), bipartite two-offers (7/5 and 43/31), flat
+    cubic-skeleton independent-deletion and assembly inequalities, planar 87/61
+    plane star law, Z_E diamond-edge law, heavy/merger bounds, and T_p ceilings,
+    plus global 677/468 local quadratic corner-transfer inequalities, Table
+    (B.9), fixed-flow 35/24 dilution floor, order-20 block arithmetic and
+    88 = 62 + 26 census, and the 8/11 shapes theorem for the n/2 - 1 class.
+    End-to-end tour constructions, discharging topology proofs, Guenin's
+    theorem, small-order matching inductions, and the finite order-20 checks
+    remain manuscript-only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+
+statements:
+  # --- Module 1: RationalLedgerAndCurves (21 audited theorems) ---
+  - name: "HalfIntegralTSP.RationalLedger.ten_sevenths_coupling"
+    file: "lean/HalfIntegralTSP/RationalLedgerAndCurves.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3 (10/7 Symmetric-Star Coupling)"
+    status: proved
+    note: "Exact mixture (4/7) U + (3/7) Y = S(4/7), completion rate beta = 3/28, label load 5/7, and edge approximation ratio 10/7."
+  - name: "HalfIntegralTSP.RationalLedger.symmetric_floor_doubled_triangle"
+    file: "lean/HalfIntegralTSP/RationalLedgerAndCurves.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.3 & Section 4.5 (Doubled-Triangle Symmetric-Star 10/7 Floor Arithmetic)"
+    status: proved
+    note: "Arithmetic consequence of the doubled-triangle feasibility inequality 3z/2 <= 2(1 - z) iff z <= 4/7, forcing 2 - z >= 10/7 for any rooted symmetric star law supported on a doubled triangle."
+  - name: "HalfIntegralTSP.RationalLedger.rhoCurve_validity_window"
+    file: "lean/HalfIntegralTSP/RationalLedgerAndCurves.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.6 (Star-Parameter Ratio Curve rho(zeta))"
+    status: proved
+    note: "Sharp validity window [13/21, 2/3] for rho(zeta) = (8 - 7*zeta)/(5 - 4*zeta) and exact crossover against version 1's 1041/719."
+  - name: "HalfIntegralTSP.RationalLedger.ratio_hierarchy"
+    file: "lean/HalfIntegralTSP/RationalLedgerAndCurves.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 1 & Section 6 (Exact Ratio Hierarchy)"
+    status: proved
+    note: "Exact rational ordering 4/3 < 43/31 < 7/5 < 10/7 < 56/39 < 88/61 < 13/9 < 1041/719 < 5841/4000 < 3/2."
+  - name: "HalfIntegralTSP.RationalLedger.global_1041_719_budget_combination"
+    file: "lean/HalfIntegralTSP/RationalLedgerAndCurves.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Version 1, Theorem 1.9 & Section 6.5 (Version 1 Unconditional 1041/719 Mixture)"
+    status: proved
+    note: "Version 1 exact rational mixture z = 397/719, ratio 2 - z = 1041/719, and weighted-rank budget combination constants (superseded in version 2 by 677/468 in GlobalCornerTransferAndOrder20)."
+
+  # --- Module 2: ApexBipartiteObstruction (13 audited theorems) ---
+  - name: "HalfIntegralTSP.ApexBipartite.exact_parity_identity_rat"
+    file: "lean/HalfIntegralTSP/ApexBipartiteObstruction.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.8 (Exact Bipartition Parity Identity)"
+    status: proved
+    note: "For any finite simple graph and vertex bipartition V = X u Y, a(E(Y)) - a(E(X)) = |Y| - |X| + (1/2)(sum_Y eps_v - sum_X eps_v)."
+  - name: "HalfIntegralTSP.ApexBipartite.OddNearBipartite.no_two_factor_uses_locked_pairing"
+    file: "lean/HalfIntegralTSP/ApexBipartiteObstruction.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.8 (Odd Near-Bipartite Lock Theorem)"
+    status: proved
+    note: "On every odd near-bipartite 4-regular graph, no 2-factor realizes the locked non-crossing pairing at the apex vertex."
+  - name: "HalfIntegralTSP.ApexBipartite.OddNearBipartite.zeta_ceiling"
+    file: "lean/HalfIntegralTSP/ApexBipartiteObstruction.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.8 (Odd Near-Bipartite Star-Law Upper Bound)"
+    status: proved
+    note: "Every S(zeta) even-subgraph law on an odd near-bipartite 4-regular graph of order n satisfies the upper bound zeta <= 2(n - 1)/(3n - 2)."
+  - name: "HalfIntegralTSP.ApexBipartite.A9_is_quartic_atom"
+    file: "lean/HalfIntegralTSP/ApexBipartiteObstruction.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.8 (Explicit 9-Vertex Simple Quartic Atom A_9)"
+    status: proved
+    note: "Explicit construction of the 9-vertex, 18-edge simple quartic atom A_9 with every proper nontrivial cut of size at least 6."
+  - name: "HalfIntegralTSP.ApexBipartite.A9_zeta_le_sixteen_over_twentyfive"
+    file: "lean/HalfIntegralTSP/ApexBipartiteObstruction.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 3.8 (A_9 Upper Bound zeta <= 16/25)"
+    status: proved
+    note: "Every S(zeta) even-subgraph law on A_9 satisfies the upper bound zeta <= 16/25 < 2/3."
+
+  # --- Module 3: PlanarSplitAndOneStar (19 audited theorems) ---
+  - name: "HalfIntegralTSP.PlanarSplitAndOneStar.one_star_X_exact_S_four_sevenths"
+    file: "lean/HalfIntegralTSP/PlanarSplitAndOneStar.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 6.1 (One-Star U'-Correction Algebra)"
+    status: proved
+    note: "Reweighted conditional uniform law U' mixes with Y via (4 U' + 3 Y)/7 to restore exact S(4/7) at an exceptional vertex; companion lemma one_star_component_excess_monotonicity compares expected component excess of U' against U."
+  - name: "HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_four_edge_connected"
+    file: "lean/HalfIntegralTSP/PlanarSplitAndOneStar.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 6.2, Theorem 6.6 (T4) (Two-Parallel-Edge Vertex-Split Connectivity)"
+    status: proved
+    note: "Splitting any vertex of a simple quartic atom into two vertices s, t joined by two parallel edges preserves 4-regularity, flips order parity, and preserves 4-edge-connectivity."
+  - name: "HalfIntegralTSP.PlanarSplitAndOneStar.VertexSplitSpec.split_cut_nontrivial_ge_six_of_ne_pair"
+    file: "lean/HalfIntegralTSP/PlanarSplitAndOneStar.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 6.2, Theorem 6.6 (T4) (Two-Parallel-Edge Split Nontrivial 6-Cuts)"
+    status: proved
+    note: "Every nontrivial cut of the two-parallel-edge vertex split other than the cut isolating {s, t} has size at least 6."
+  - name: "HalfIntegralTSP.PlanarSplitAndOneStar.ColoringOff.facial_triangle_exists_good_available_color"
+    file: "lean/HalfIntegralTSP/PlanarSplitAndOneStar.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Supplementary (Planar Facial-Triangle Monochromatic-Cut Parity)"
+    status: proved
+    note: "Supplementary lemma: in an odd-order quartic graph with a 4-edge-coloring off w giving distinct colors to two adjacent ports, an available color avoids any separating monochromatic cut."
+
+  # --- Module 4: DoubledSquareChain (25 audited theorems) ---
+  - name: "HalfIntegralTSP.DoubledSquareChain.doubledSquare_exact_64C"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 5.2 (Exact 2C_4 Cycle-Space Count)"
+    status: proved
+    note: "Exact combinatorial verification on the 8-edge doubled 4-cycle 2C_4: |C(2C_4)| = 32, sum c_+ = 33, 64 * C(2C_4) = 66, and natural split probability 3/4."
+  - name: "HalfIntegralTSP.DoubledSquareChain.k5_exact_64C"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Appendix A.1 (Exact K_5 Cycle-Space Count)"
+    status: proved
+    note: "Exact combinatorial verification on K_5 via the cycle-space bijection Fin 6 -> Bool: 64 * C(K_5) = 63 and split probability 1/8 on every port pairing."
+  - name: "HalfIntegralTSP.DoubledSquareChain.toVec_chainPrefix_eq_matrix_pow"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 5.2 (Auxiliary 5x5 Affine Transfer Matrix for Doubled-Square Chain Recurrence)"
+    status: proved
+    note: "Auxiliary formal calculation equating iterative opposite-vertex 2C_4 join recurrence states with powers of a 5x5 rational affine transfer matrix."
+  - name: "HalfIntegralTSP.DoubledSquareChain.doubledSquareChain_ratio_exact"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.4 & Section 5.2 (Closed Form for Doubled-Square Chain Recurrence)"
+    status: proved
+    note: "Closed forms C(G_L) = (20L + 143)/128, D_U(G_L) = (52L + 143)/128, and ratio (52L + 143)/(512(L + 4)) for the formalized join recurrence (L >= 2)."
+  - name: "HalfIntegralTSP.DoubledSquareChain.refutes_unrestricted_one_tenth"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.4 & Section 5.2 (Exact Thresholds 13 Layers for 3/32 and 78 Layers for 1/10)"
+    status: proved
+    note: "Proves the recurrence ratio exceeds 1/10 iff L >= 78 (and exceeds 3/32 iff L >= 13 in RationalLedgerAndCurves.chainExact_thresholds)."
+  - name: "HalfIntegralTSP.DoubledSquareChain.exactRatio_tendsto_13_128"
+    file: "lean/HalfIntegralTSP/DoubledSquareChain.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.4 & Section 5.2 (Convergence of Chain Family to 13/128)"
+    status: proved
+    note: "Filter.Tendsto convergence of both the exact chain-recurrence ratio and pairing-free lower bound to 13/128."
+
+  # --- Module 5: BipartiteTwoOffers (20 audited theorems) ---
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.bipartite_path_two_offers"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 4.1 (Bipartite Path Two-Offers Lemma)"
+    status: proved
+    note: "Realized port pairings avoiding a path-end pairing always offer at least two distinct valid pairings."
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.sparse_join_two_offers"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 4.4 (Sparse-Join Euler Alternation)"
+    status: proved
+    note: "Euler-circuit alternation along even-length sparse joins yields at least two distinct valid port pairings."
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.two_offers_tree_gluing"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 4.1 (Conditional Tree-Gluing Selection Lemma)"
+    status: proved
+    note: "Given local two-offer hypotheses at every node, selects forbidden pairings consistently across an arbitrary-depth, arbitrary-branching decomposition tree."
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.bipartite_seven_fifths_tour_ratio"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.2 & Section 4.2-4.3 (Bipartite 7/5 Load-Formula Evaluation)"
+    status: proved
+    note: "Exact rational evaluation of the inner atom, inner cycle, and top root load formulas at (z, y, beta) = (3/5, 1/5, 1/10), giving label load <= 7/10 and edge factor 7/5."
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.girth_five_43_31_tour_ratio"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 4.2 & Theorem 1.2 (43/31 Load-Formula Evaluation)"
+    status: proved
+    note: "Exact rational evaluation of the load formulas at (z, y, beta) = (19/31, 7/31, 3/31) for Theorem 4.2, giving label load <= 43/62 and edge factor 43/31."
+  - name: "HalfIntegralTSP.BipartiteTwoOffers.symmetric_star_floor_ten_sevenths"
+    file: "lean/HalfIntegralTSP/BipartiteTwoOffers.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.3 & Section 4.5 (Doubled-Triangle Symmetric-Star Floor Arithmetic)"
+    status: proved
+    note: "Conditional arithmetic lemma: assuming the doubled-triangle feasibility inequality (3/2)z <= 2(1 - z) and rho >= 2 - z, proves z <= 4/7 and rho >= 10/7."
+
+  # --- Module 6: FlatSkeletonTenSevenths (15 audited theorems) ---
+  - name: "HalfIntegralTSP.FlatSkeletonTenSevenths.continuous_integration_deletion_ineq"
+    file: "lean/HalfIntegralTSP/FlatSkeletonTenSevenths.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 5.5 (Continuous-Integration Independent-Deletion Inequality)"
+    status: proved
+    note: "Piecewise-smooth antiderivative and MVT proof of the abstract multilinear independent-deletion upper bound."
+  - name: "HalfIntegralTSP.FlatSkeletonTenSevenths.graph_independent_deletion_bound"
+    file: "lean/HalfIntegralTSP/FlatSkeletonTenSevenths.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 5.5 (Multigraph Independent-Deletion Bound)"
+    status: proved
+    note: "Finite-multigraph instantiation proving expected component excess F(q) <= (2/k) sum_e q_e^(k/2) for minimum edge-cut k >= 2."
+  - name: "HalfIntegralTSP.FlatSkeletonTenSevenths.quadratic_decoupling_ineq"
+    file: "lean/HalfIntegralTSP/FlatSkeletonTenSevenths.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 5.5 (Quadratic Bead-Change Decoupling)"
+    status: proved
+    note: "Exact quadratic decoupling inequality (x + y - xy)^2 - xy <= max(x^2, x/2) + max(y^2, y/2) on [0, 1]^2."
+  - name: "HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_assembly_half"
+    file: "lean/HalfIntegralTSP/FlatSkeletonTenSevenths.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.8 & Section 5.5 (Conditional Flat Cubic-Skeleton Excess Arithmetic)"
+    status: proved
+    note: "Conditional arithmetic lemma combining assumed uniform core-potential and bead-change deletion bounds to derive (4/7) D_U + (3/7)(D_U + Delta) <= (3/28) m - 51/448 and label-load arithmetic 5/7."
+  - name: "HalfIntegralTSP.FlatSkeletonTenSevenths.flat_skeleton_bundle_merge_pullback"
+    file: "lean/HalfIntegralTSP/FlatSkeletonTenSevenths.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.8 & Section 5.5 (Conditional Bundle-Merge Pullback to D_P <= 3m/28)"
+    status: proved
+    note: "Conditional arithmetic pullback proving D_P <= (3/28) m from an assumed reduced-partition bound and single-merge step."
+
+  # --- Module 7: PlanarEightySevenSixtyFirsts (27 audited theorems) ---
+  - name: "HalfIntegralTSP.PlanarEightySevenSixtyFirsts.edmonds_triangle_cut_uniqueness"
+    file: "lean/HalfIntegralTSP/PlanarEightySevenSixtyFirsts.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 7.2 (Edmonds Z_E Triangle-Cut Uniqueness)"
+    status: proved
+    note: "Proves p_0 = p_1 = p_2 = 1/3 uniquely on every diagonal triangle under 2/3 cut marginals, making the six nonconstant bit triples equiprobable."
+  - name: "HalfIntegralTSP.PlanarEightySevenSixtyFirsts.diamond_edge_mark_joint_law"
+    file: "lean/HalfIntegralTSP/PlanarEightySevenSixtyFirsts.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 7.3 (Exact 36-Outcome Diamond-Edge Mark Law)"
+    status: proved
+    note: "Exact 36-outcome distribution on a diamond edge confirming crossing probability 2/9, directional mark probability 1/9, and double-crossing probability 1/18."
+  - name: "HalfIntegralTSP.PlanarEightySevenSixtyFirsts.paired_complement_heavy_charge_le_B"
+    file: "lean/HalfIntegralTSP/PlanarEightySevenSixtyFirsts.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 7.3, Proposition 7.5 (Heavy-Vertex Complement Charge Bound)"
+    status: proved
+    note: "Paired-complement mean heavy charge bound <= B(d) for all even heavy degrees d >= 6."
+  - name: "HalfIntegralTSP.PlanarEightySevenSixtyFirsts.planar_87_61_full_assembly"
+    file: "lean/HalfIntegralTSP/PlanarEightySevenSixtyFirsts.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.6 & Theorem 7.1 (Planar 87/61 = 10/7 - 1/427 Assembly)"
+    status: proved
+    note: "Full lambda = 27/61 mixture assembly combining Corollary 2.21 and Proposition 7.5 to derive D_F <= (13/122)(m - 4), label load 87/122, and ratio 87/61 = 10/7 - 1/427."
+  - name: "HalfIntegralTSP.PlanarEightySevenSixtyFirsts.Tp_rooted_ceiling"
+    file: "lean/HalfIntegralTSP/PlanarEightySevenSixtyFirsts.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 7.4 (Arbitrary Cut-Law Ceilings on T_p)"
+    status: proved
+    note: "Exact rooted and full test thresholds on the obstruction family T_p (lambda <= 1/2 giving 17/12 rooted; lambda <= 207/431 giving 612/431 full; companion theorem proves the 64/45 analytic-U ceiling)."
+
+  # --- Module 8: GlobalCornerTransferAndOrder20 (20 audited theorems) ---
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.corner_transfer_quadratic_ineq"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Appendix B.3, Eq. (B.6) (Local Quadratic Corner-Transfer Inequality)"
+    status: proved
+    note: "Real-valued proof of u T_ij^2 - h P_ij - 4 C T_ij x_i x_j >= -h/2 - (C p - h)^2 / (u - 2h) for all u >= 4h > 0."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.table_nine_all_six_rows"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Appendix B.3, Table (B.9) (All Six Circuit-Type Corner Bounds)"
+    status: proved
+    note: "Exact rational verification of all six rows (SS, SB, SL, BB, BL, LL) and the credit-adjusted floor > 0.3745."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.global_677_468_mixture_and_combination"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Theorem 1.9 & Appendix B.4, Theorem B.1 (Global 677/468 Mixture and Combination)"
+    status: proved
+    note: "Proves z = 259/468, ratio 2 - z = 677/468 < 1041/719, and the rooted target combination for k >= 2."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.fixed_flow_dilution_floor"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Appendix B.5, Proposition B.4 (Fixed-Flow 35/24 Dilution Floor)"
+    status: proved
+    note: "Exact dilution ceiling lambda <= 7/12 and ratio floor 35/24 for a fixed nowhere-zero four-flow mixed with the uniform law."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_block_arithmetic"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 8.1, Lemma 8.2 (Order-20 Block Decomposition Arithmetic)"
+    status: proved
+    note: "Arithmetic classification of order-20 leaf counts and block-order partitions: (7, 7, 6) disconnected, (7, 4, 9) or (7, 6, 7) with two bridges, and (7, 13) or (9, 11) with one bridge."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_three_vertex_bridge_criterion"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 8.1, Theorem 8.1 (Order-20 Three-Vertex Contracted Bridge Criterion)"
+    status: proved
+    note: "In the 3-vertex contraction with d_0 >= 5 and even d_2, having a bridge is equivalent to d_1 = 1; moreover d_G(C) = 3 and d_M(C) = 1 imply d_H(C) = 4."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.order20_shore_census_counts"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 8.1, Theorem 8.1 (Order-20 Shore-Pair Census Arithmetic)"
+    status: proved
+    note: "Shore-pair census arithmetic: 18*2 + 4*13 = 88, 18 + 11*4 = 62, and 88 - 62 = 26 = 18 + 4 + 4."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.near_bipartite_bridge_shore_equation"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 8.2, Theorem 8.3 (Near-Bipartite n/2 - 1 Bridge-Shore Equation)"
+    status: proved
+    note: "Proves the bridge-shore equation 3(a - b) = 2j +- 1."
+  - name: "HalfIntegralTSP.GlobalCornerTransferAndOrder20.near_bipartite_eight_of_eleven_shapes"
+    file: "lean/HalfIntegralTSP/GlobalCornerTransferAndOrder20.lean"
+    source_id: "10.5281/zenodo.25826086"
+    source_label: "Section 8.2, Theorem 8.3: finite shape-case verification"
+    status: proved
+    note: "Kernel-checked classification of the 8 covered shapes among all 11 simple 4-edge graphs without isolated vertices."

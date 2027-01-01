@@ -8,9 +8,10 @@ project:
     exact rational ledgers, finite counts, corner-transfer inequalities, and
     obstruction theorems from "Cycle-Space Couplings, Four-Cut Decompositions,
     and the Ten-Sevenths Barrier in Half-Integral TSP" (version 2.0.0) by James
-    Kurz (6,910 lines across 10 module-headed Lean files in lean/: 8 core
-    modules plus HalfIntegralTSP.lean and Audit.lean, 160 audited theorems in
-    Audit.lean). Covers: (1) exact rational coupling curves, star-law
+    Kurz (8 core modules plus root, audit, and Palomar Challenge/Solution files
+    in lean/, with 160 audited theorems in Audit.lean and 12 selected headline
+    theorems exported in PalomarChallenge.lean / PalomarSolution.lean via
+    lean/comparator.json). Covers: (1) exact rational coupling curves, star-law
     identities, doubled-triangle symmetric 10/7 floor arithmetic,
     rho(zeta) = (8 - 7*zeta)/(5 - 4*zeta) monotonicity and [13/21, 2/3]
     validity window, bipartite 7/5 and Theorem 4.2 43/31 rational ledgers, and
@@ -43,11 +44,11 @@ project:
     combination, fixed-flow 35/24 dilution floor, order-20 block arithmetic and
     88 = 62 + 26 census, and exhaustive kernel-checked 8/11 shapes for the
     n/2 - 1 class (GlobalCornerTransferAndOrder20, 20 audited theorems). All
-    160 audited theorems compile with zero warnings, zero sorry, zero admit,
-    zero native_decide, and strictly standard axioms [propext,
-    Classical.choice, Quot.sound]. End-to-end tour constructions, discharging
-    topology proofs, Guenin's theorem, small-order matching inductions, and the
-    finite order-20 checks remain manuscript-only.
+    160 audited library theorems and all 12 PalomarSolution declarations compile
+    with zero warnings, zero sorry, zero admit, zero native_decide, and strictly
+    standard axioms [propext, Classical.choice, Quot.sound]. End-to-end tour
+    constructions, discharging topology proofs, Guenin's theorem, small-order
+    matching inductions, and the finite order-20 checks remain manuscript-only.
   authors:
     - James Kurz
   responsible_maintainers:
@@ -104,20 +105,22 @@ review:
 
 status:
   scope: >-
-    Unified 8-module Lean 4.37.0 library (6,910 lines across 10 module-headed
-    files, 160 audited theorems in Audit.lean) formalizing exact rational
-    ledgers and rho(zeta) coupling curves, the odd near-bipartite parity lock
-    and A_9 upper bound (zeta <= 16/25), one-star U'-correction algebra and
-    two-parallel-edge split-cut estimates, doubled-square chain recurrence
-    closed forms (thresholds L >= 13 and L >= 78, limit 13/128), bipartite
-    two-offers (7/5 and 43/31), flat cubic-skeleton independent-deletion and
-    assembly inequalities, planar 87/61 plane star law, Z_E diamond-edge law,
-    heavy/merger bounds, and T_p ceilings, plus global 677/468 local quadratic
-    corner-transfer inequalities, Table (B.9), fixed-flow 35/24 dilution floor,
-    order-20 block arithmetic and 88 = 62 + 26 census, and the 8/11 shapes
-    theorem for the n/2 - 1 class. End-to-end tour constructions, discharging
-    topology proofs, Guenin's theorem, small-order matching inductions, and the
-    finite order-20 checks remain manuscript-only.
+    Unified 8-module Lean 4.37.0 library (12 module-headed files in lean/,
+    160 audited theorems in Audit.lean, plus 12 selected headline theorems in
+    the standalone Mathlib-only PalomarChallenge.lean / PalomarSolution.lean
+    pair) formalizing exact rational ledgers and rho(zeta) coupling curves, the
+    odd near-bipartite parity lock and A_9 upper bound (zeta <= 16/25),
+    one-star U'-correction algebra and two-parallel-edge split-cut estimates,
+    doubled-square chain recurrence closed forms (thresholds L >= 13 and
+    L >= 78, limit 13/128), bipartite two-offers (7/5 and 43/31), flat
+    cubic-skeleton independent-deletion and assembly inequalities, planar 87/61
+    plane star law, Z_E diamond-edge law, heavy/merger bounds, and T_p ceilings,
+    plus global 677/468 local quadratic corner-transfer inequalities, Table
+    (B.9), fixed-flow 35/24 dilution floor, order-20 block arithmetic and
+    88 = 62 + 26 census, and the 8/11 shapes theorem for the n/2 - 1 class.
+    End-to-end tour constructions, discharging topology proofs, Guenin's
+    theorem, small-order matching inductions, and the finite order-20 checks
+    remain manuscript-only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

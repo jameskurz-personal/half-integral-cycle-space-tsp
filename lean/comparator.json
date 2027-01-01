@@ -1,0 +1,24 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PalomarHalfIntegralTSP.exact_parity_identity_rat",
+    "PalomarHalfIntegralTSP.odd_near_bipartite_no_locked_two_factor",
+    "PalomarHalfIntegralTSP.odd_near_bipartite_zeta_ceiling",
+    "PalomarHalfIntegralTSP.A9_is_quartic_atom",
+    "PalomarHalfIntegralTSP.A9_zeta_le_sixteen_over_twentyfive",
+    "PalomarHalfIntegralTSP.vertex_split_preserves_connectivity_and_six_cuts",
+    "PalomarHalfIntegralTSP.two_offers_tree_gluing",
+    "PalomarHalfIntegralTSP.graph_independent_deletion_bound",
+    "PalomarHalfIntegralTSP.paired_complement_heavy_charge_le_B",
+    "PalomarHalfIntegralTSP.planar_87_61_full_assembly",
+    "PalomarHalfIntegralTSP.Tp_rooted_ceiling",
+    "PalomarHalfIntegralTSP.corner_transfer_penalty_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

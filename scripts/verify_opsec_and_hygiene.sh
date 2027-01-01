@@ -144,7 +144,10 @@ for rel, p in public_files:
 
 # 3. Lean 4 static hygiene (if any Lean files are present)
 lean_files = [(rel, p) for rel, p in public_files if rel.suffix == ".lean"]
+# Palomar Challenge stub is intentionally sorry-proved for Comparator statement checking.
+palomar_challenge_files = {Path("lean/PalomarChallenge.lean")}
 bad_tok_re = re.compile(r"\b(?:sorry|admit|native_decide)\b")
+bad_tok_challenge_re = re.compile(r"\b(?:admit|native_decide)\b")
 custom_ax_re = re.compile(
     r"^\s*(?:(?:private|protected|public|noncomputable|unsafe)\s+)*axiom\s+([A-Za-z_][A-Za-z0-9_'.]*)"
 )
@@ -153,9 +156,10 @@ for rel, p in lean_files:
     first_nonempty = next((ln.strip() for ln in raw.splitlines() if ln.strip()), "")
     if first_nonempty != "module" and not first_nonempty.startswith("module "):
         failures.append(f"[LEAN-MODULE] {rel}: missing leading `module` header (found {first_nonempty!r})")
+    tok_re = bad_tok_challenge_re if rel in palomar_challenge_files else bad_tok_re
     for lineno, line in enumerate(raw.splitlines(), 1):
         code_part = line.split("--", 1)[0]
-        m = bad_tok_re.search(code_part)
+        m = tok_re.search(code_part)
         if m:
             failures.append(f"[LEAN-SORRY] {rel}:{lineno}: forbidden token `{m.group(0)}`")
         m_ax = custom_ax_re.search(code_part)
@@ -219,6 +223,8 @@ else:
 yaml_targets = [root / "CITATION.cff", root / ".github" / "workflows" / "ci.yml"]
 if (root / "palomar" / "formalization.yaml").is_file():
     yaml_targets.append(root / "palomar" / "formalization.yaml")
+if (root / "lean" / "formalization.yaml").is_file():
+    yaml_targets.append(root / "lean" / "formalization.yaml")
 for yf in yaml_targets:
     if not yf.is_file():
         failures.append(f"[YAML-MISSING] {yf.relative_to(root)} not found")
