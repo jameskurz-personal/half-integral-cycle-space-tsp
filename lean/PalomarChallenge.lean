@@ -325,7 +325,7 @@ inductive ValidSubtree {α : Type*}
   | mk {a : α} {cs : List (DecompTree α)} {p : Option Pairing}
       (f : Fin cs.length → Pairing)
       (hloc : localValid a cs.length p f)
-      (hch : ∀ i : Fin cs.length, ValidSubtree localValid cs[i] (some (f i))) :
+      (hch : ∀ i : Fin cs.length, ValidSubtree localValid (cs.get i) (some (f i))) :
       ValidSubtree localValid (.node a cs) p
 
 /-- A node label `a` has the Two-Offers Extension Property if for every arity `k`

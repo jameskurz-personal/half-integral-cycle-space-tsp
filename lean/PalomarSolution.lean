@@ -330,7 +330,7 @@ inductive ValidSubtree {α : Type*}
   | mk {a : α} {cs : List (DecompTree α)} {p : Option Pairing}
       (f : Fin cs.length → Pairing)
       (hloc : localValid a cs.length p f)
-      (hch : ∀ i : Fin cs.length, ValidSubtree localValid cs[i] (some (f i))) :
+      (hch : ∀ i : Fin cs.length, ValidSubtree localValid (cs.get i) (some (f i))) :
       ValidSubtree localValid (.node a cs) p
 
 /-- A node label `a` has the Two-Offers Extension Property if for every arity `k`
@@ -389,14 +389,14 @@ private lemma ofLibValidSubtree {α : Type*}
       have hloc' : localValid a cs.length p f' := localValid_cast localValid hlen hloc
       refine ValidSubtree.mk f' hloc' fun i => ?_
       have hchi := hch (i.cast hlen.symm)
-      have hget : (cs.map toLibTree)[i.cast hlen.symm] = toLibTree cs[i] := by
+      have hget : (cs.map toLibTree)[i.cast hlen.symm] = toLibTree (cs.get i) := by
         simp
       rw [hget] at hchi
-      exact ofLibValidSubtree localValid cs[i] (some (f' i)) hchi
+      exact ofLibValidSubtree localValid (cs.get i) (some (f' i)) hchi
 termination_by sizeOf t
 decreasing_by
-  have hmem : cs[i] ∈ cs := List.getElem_mem i.isLt
-  have hlt : sizeOf cs[i] < sizeOf cs := List.sizeOf_lt_of_mem hmem
+  have hmem : cs.get i ∈ cs := List.get_mem cs i
+  have hlt : sizeOf (cs.get i) < sizeOf cs := List.sizeOf_lt_of_mem hmem
   simp only [DecompTree.node.sizeOf_spec]
   omega
 

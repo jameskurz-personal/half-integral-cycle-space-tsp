@@ -121,6 +121,11 @@ jobs:
             echo "Errors detected during lake build PalomarChallenge" >&2
             exit 1
           fi
+          lake comparator --inadvisably-no-sandbox --config comparator.json 2>&1 | tee comparator.out
+          if ! grep -q "Your solution is okay!" comparator.out; then
+            echo "Comparator check did not report 'Your solution is okay!'" >&2
+            exit 1
+          fi
           lake env lean Audit.lean 2>&1 | tee audit.out
           lake env lean --stdin <<'LEAN' 2>&1 | tee palomar_audit.out
           import PalomarSolution
@@ -192,4 +197,4 @@ jobs:
                   sys.exit(1)
           print(f"Verified all {len(paudited)} PalomarSolution theorems match comparator.json and depend strictly on {sorted(allowed)}.")
           PY
-          rm -f build.out challenge.out audit.out palomar_audit.out
+          rm -f build.out challenge.out comparator.out audit.out palomar_audit.out
